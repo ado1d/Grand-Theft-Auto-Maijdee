@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://vegetation-material"]
+[gd_resource type="StandardMaterial3D" format=3 id="uid://vegetation-material"]
 
 albedo_color = Color(0.3, 0.5, 0.2, 1.0)
 roughness = 0.9

@@ -43,16 +43,16 @@ func _input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	# Gamepad camera control
-	var right_stick_x = Input.get_joy_axis(0, JOY_AXIS_RIGHT_LEFT)
-	var right_stick_y = Input.get_joy_axis(0, JOY_AXIS_RIGHT_UP_DOWN)
+	var right_stick_x = Input.get_joy_axis(0, 2)
+	var right_stick_y = Input.get_joy_axis(0, 3)
 	if abs(right_stick_x) > 0.15 or abs(right_stick_y) > 0.15:
 		current_yaw += right_stick_x * rotation_speed * delta
 		current_pitch -= right_stick_y * rotation_speed * delta
 		current_pitch = clamp(current_pitch, -80.0, -10.0)
 	
 	# Zoom with gamepad triggers
-	var left_trigger = Input.get_joy_axis(0, JOY_AXIS_L2_LEFT_TRIGGER)
-	var right_trigger = Input.get_joy_axis(0, JOY_AXIS_R2_RIGHT_TRIGGER)
+	var left_trigger = Input.get_joy_axis(0, 4)
+	var right_trigger = Input.get_joy_axis(0, 5)
 	if left_trigger > 0.5:
 		desired_distance -= zoom_speed * delta
 	if right_trigger > 0.5:

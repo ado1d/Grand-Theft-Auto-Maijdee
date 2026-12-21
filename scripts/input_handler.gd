@@ -65,19 +65,19 @@ func _process(delta: float) -> void:
 func _joy_button_from_name(name: String) -> int:
 	# Map named joy buttons to Godot joy button constants
 	var mapping = {
-		"joy_cross": JOY_BUTTON_0,
-		"joy_circle": JOY_BUTTON_1,
-		"joy_square": JOY_BUTTON_2,
-		"joy_triangle": JOY_BUTTON_3,
-		"joy_l1": JOY_BUTTON_4,
-		"joy_r1": JOY_BUTTON_5,
-		"joy_l2": JOY_BUTTON_6,
-		"joy_r2": JOY_BUTTON_7,
-		"joy_start": JOY_BUTTON_11,
-		"joy_up": JOY_DPAD_UP,
-		"joy_down": JOY_DPAD_DOWN,
-		"joy_left": JOY_DPAD_LEFT,
-		"joy_right": JOY_DPAD_RIGHT,
+		"joy_cross": 0,
+		"joy_circle": 1,
+		"joy_square": 2,
+		"joy_triangle": 3,
+		"joy_l1": 4,
+		"joy_r1": 5,
+		"joy_l2": 6,
+		"joy_r2": 7,
+		"joy_start": 11,
+		"joy_up": 12,
+		"joy_down": 13,
+		"joy_left": 14,
+		"joy_right": 15,
 	}
 	return mapping.get(name, -1)
 
