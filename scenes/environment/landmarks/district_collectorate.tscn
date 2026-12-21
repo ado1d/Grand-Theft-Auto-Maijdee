@@ -1,0 +1,19 @@
+[gd_scene load_steps=1 format=3 uid="uid://district-collectorate-scene"]
+
+[node name="DistrictCollectorate" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="MainBuilding" type="MeshInstance3D" parent="."]
+mesh = ExtResource("uid://collectorate-mesh")
+material_override = ExtResource("uid://concrete-material")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = ExtResource("uid://collectorate-collision")
+
+[ext_resource type="BoxMesh" uid="uid://collectorate-mesh"]
+size = Vector3(15, 8, 20)
+
+[ext_resource type="StandardMaterial3D" uid="uid://concrete-material"]
+[ext_resource type="BoxShape3D" uid="uid://collectorate-collision"]
+size = Vector3(15, 8, 20)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://main-scene"]
+[gd_scene load_steps=9 format=3 uid="uid://main-scene"]
 
 [ext_resource type="PackedScene" uid="uid://player-scene" path="res://scenes/player/player.tscn"]
 [ext_resource type="PackedScene" uid="uid://camera-scene" path="res://scenes/camera/camera.tscn"]
@@ -13,6 +13,12 @@ script = ExtResource("uid://input-handler-script")
 [node name="WorldTime" type="WorldTime" parent="."]
 script = ExtResource("uid://world-time-script")
 
+[node name="LODManager" type="LODManager" parent="."]
+script = ExtResource("uid://lod-manager-script")
+
+[node name="EnvironmentStreaming" type="EnvironmentStreaming" parent="."]
+script = ExtResource("uid://environment-streaming-script")
+
 [node name="Player" parent="." instance=ExtResource("uid://player-scene")]
 [node name="Camera3D" parent="." instance=ExtResource("uid://camera-scene")]
 [node name="StreetEnvironment" parent="." instance=ExtResource("uid://street-scene")]
@@ -26,3 +32,5 @@ shadow_split_2_offset = 40.0
 [ext_resource type="Script" uid="uid://main-script" path="res://scripts/main.gd"]
 [ext_resource type="Script" uid="uid://input-handler-script" path="res://scripts/input_handler.gd"]
 [ext_resource type="Script" uid="uid://world-time-script" path="res://scripts/world_time.gd"]
+[ext_resource type="Script" uid="uid://lod-manager-script" path="res://scripts/lod_manager.gd"]
+[ext_resource type="Script" uid="uid://environment-streaming-script" path="res://scripts/environment_streaming_enhanced.gd"]

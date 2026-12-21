@@ -1,0 +1,32 @@
+[gd_scene load_steps=1 format=3 uid="uid://road-intersection-scene"]
+
+[node name="RoadIntersection" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = ExtResource("uid://intersection-mesh")
+material_override = ExtResource("uid://asphalt-material")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = ExtResource("uid://intersection-collision")
+
+[node name="SnapPointNorth" type="Marker3D" parent="."]
+translation = Vector3(0, 0, -10)
+
+[node name="SnapPointSouth" type="Marker3D" parent="."]
+translation = Vector3(0, 0, 10)
+
+[node name="SnapPointEast" type="Marker3D" parent="."]
+translation = Vector3(10, 0, 0)
+
+[node name="SnapPointWest" type="Marker3D" parent="."]
+translation = Vector3(-10, 0, 0)
+
+[ext_resource type="PlaneMesh" uid="uid://intersection-mesh"]
+size = Vector3(20, 20)
+
+[ext_resource type="StandardMaterial3D" uid="uid://asphalt-material"]
+
+[ext_resource type="BoxShape3D" uid="uid://intersection-collision"]
+size = Vector3(20, 0.2, 20)

@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://residential-chunk-scene"]
+
+[ext_resource type="PackedScene" uid="uid://building-scene" path="res://scenes/environment/building.tscn"]
+[ext_resource type="PackedScene" uid="uid://tea-stall-scene" path="res://scenes/environment/urban_assets/tea_stall.tscn"]
+[ext_resource type="PackedScene" uid="uid://electric-pole-scene" path="res://scenes/environment/urban_assets/electric_pole.tscn"]
+
+[node name="ResidentialChunk" type="Node3D"]
+
+[node name="House1" parent="." instance=ExtResource("uid://building-scene")]
+translation = Vector3(5, 0, 5)
+
+[node name="House2" parent="." instance=ExtResource("uid://building-scene")]
+translation = Vector3(-5, 0, 5)
+
+[node name="House3" parent="." instance=ExtResource("uid://building-scene")]
+translation = Vector3(5, 0, -5)
+
+[node name="House4" parent="." instance=ExtResource("uid://building-scene")]
+translation = Vector3(-5, 0, -5)
+
+[node name="TeaStall" parent="." instance=ExtResource("uid://tea-stall-scene")]
+translation = Vector3(0, 0, 10)
+
+[node name="ElectricPole1" parent="." instance=ExtResource("uid://electric-pole-scene")]
+translation = Vector3(10, 0, 0)
+
+[node name="ElectricPole2" parent="." instance=ExtResource("uid://electric-pole-scene")]
+translation = Vector3(-10, 0, 0)

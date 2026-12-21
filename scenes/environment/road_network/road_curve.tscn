@@ -1,0 +1,26 @@
+[gd_scene load_steps=1 format=3 uid="uid://road-curve-scene"]
+
+[node name="RoadCurve" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = ExtResource("uid://curve-mesh")
+material_override = ExtResource("uid://asphalt-material")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = ExtResource("uid://curve-collision")
+
+[node name="SnapPointStart" type="Marker3D" parent="."]
+translation = Vector3(0, 0, -10)
+
+[node name="SnapPointEnd" type="Marker3D" parent="."]
+translation = Vector3(10, 0, 0)
+
+[ext_resource type="PlaneMesh" uid="uid://curve-mesh"]
+size = Vector3(14.14, 14.14)
+
+[ext_resource type="StandardMaterial3D" uid="uid://asphalt-material"]
+
+[ext_resource type="BoxShape3D" uid="uid://curve-collision"]
+size = Vector3(14.14, 0.2, 14.14)

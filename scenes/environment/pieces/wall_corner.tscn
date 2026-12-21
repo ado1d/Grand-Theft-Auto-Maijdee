@@ -1,0 +1,26 @@
+[gd_scene load_steps=1 format=3 uid="uid://wall-corner-scene"]
+
+[node name="WallCorner" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = ExtResource("uid://corner-mesh")
+material_override = ExtResource("uid://concrete-material")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = ExtResource("uid://corner-collision")
+
+[node name="SnapPointFront" type="Marker3D" parent="."]
+translation = Vector3(2, 0, 2)
+
+[node name="SnapPointBack" type="Marker3D" parent="."]
+translation = Vector3(-2, 0, -2)
+
+[ext_resource type="BoxMesh" uid="uid://corner-mesh"]
+size = Vector3(4, 4, 4)
+
+[ext_resource type="StandardMaterial3D" uid="uid://concrete-material"]
+
+[ext_resource type="BoxShape3D" uid="uid://corner-collision"]
+size = Vector3(4, 4, 4)

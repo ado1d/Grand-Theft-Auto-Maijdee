@@ -1,0 +1,40 @@
+[gd_scene load_steps=1 format=3 uid="uid://road-straight-scene"]
+
+[node name="RoadStraight" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = ExtResource("uid://road-straight-mesh")
+material_override = ExtResource("uid://asphalt-material")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = ExtResource("uid://road-straight-collision")
+
+[node name="SnapPointStart" type="Marker3D" parent="."]
+translation = Vector3(0, 0, -10)
+
+[node name="SnapPointEnd" type="Marker3D" parent="."]
+translation = Vector3(0, 0, 10)
+
+[node name="RoadMarkings" type="MeshInstance3D" parent="."]
+mesh = ExtResource("uid://road-markings-mesh")
+material_override = ExtResource("uid://road-markings-material")
+translation = Vector3(0, 0.02, 0)
+
+[ext_resource type="PlaneMesh" uid="uid://road-straight-mesh"]
+size = Vector3(8, 20)
+
+[ext_resource type="StandardMaterial3D" uid="uid://asphalt-material"]
+
+[ext_resource type="BoxShape3D" uid="uid://road-straight-collision"]
+size = Vector3(8, 0.2, 20)
+
+[ext_resource type="PlaneMesh" uid="uid://road-markings-mesh"]
+size = Vector3(0.5, 20)
+
+[ext_resource type="StandardMaterial3D" uid="uid://road-markings-material"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.5
+metallic = 0.0
+use_specular_ambient_occlusion = false

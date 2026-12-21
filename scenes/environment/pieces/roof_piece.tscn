@@ -1,0 +1,20 @@
+[gd_scene load_steps=1 format=3 uid="uid://roof-piece-scene"]
+
+[node name="RoofPiece" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = ExtResource("uid://roof-mesh")
+material_override = ExtResource("uid://roof-material")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = ExtResource("uid://roof-collision")
+
+[ext_resource type="BoxMesh" uid="uid://roof-mesh"]
+size = Vector3(4, 0.4, 4)
+
+[ext_resource type="StandardMaterial3D" uid="uid://roof-material"]
+
+[ext_resource type="BoxShape3D" uid="uid://roof-collision"]
+size = Vector3(4, 0.4, 4)
