@@ -1,4 +1,5 @@
 extends Node
+class_name LODManager
 
 # LOD (Level of Detail) Manager
 # Switches between high and low detail models based on distance from player

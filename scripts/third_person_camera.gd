@@ -1,4 +1,5 @@
 extends Camera3D
+class_name ThirdPersonCamera
 
 # Third-person camera following the player
 # Phase 1: Windows KB/Mouse + gamepad support

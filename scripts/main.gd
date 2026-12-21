@@ -1,4 +1,5 @@
 extends Node3D
+class_name Main
 
 # Main game scene controller
 # Phase 1: Initialize systems, manage game state

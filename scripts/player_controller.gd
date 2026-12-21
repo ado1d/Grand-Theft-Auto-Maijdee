@@ -1,4 +1,5 @@
 extends CharacterBody3D
+class_name PlayerController
 
 # Third-person player controller
 # Phase 1: Walk, sprint, jump, interact, enter/exit vehicles

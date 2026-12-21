@@ -1,4 +1,5 @@
 extends Node
+class_name InputHandler
 
 # Unified input handler for Windows PC (Keyboard/Mouse + Gamepad)
 # Phase 1: Windows-only input map

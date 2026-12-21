@@ -1,5 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3 id="uid://concrete-material"]
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3 id="uid://concrete-material"]
 
+[resource]
 albedo_color = Color(0.7, 0.7, 0.72, 1.0)
 roughness = 0.8
 metallic = 0.1

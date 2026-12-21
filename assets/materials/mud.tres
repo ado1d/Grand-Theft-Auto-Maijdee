@@ -1,5 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3 id="uid://mud-material"]
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3 id="uid://mud-material"]
 
+[resource]
 albedo_color = Color(0.4, 0.3, 0.25, 1.0)
 roughness = 0.95
 metallic = 0.0

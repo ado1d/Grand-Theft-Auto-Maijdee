@@ -1,4 +1,5 @@
 extends VehicleBody3D
+class_name VehicleController
 
 # Arcade-style vehicle controller
 # Phase 1: Motorcycle and car with basic physics

@@ -1,4 +1,5 @@
 extends Node
+class_name WorldTime
 
 # Day/night cycle system
 # Phase 1: Time progression, sky lighting, streetlight control

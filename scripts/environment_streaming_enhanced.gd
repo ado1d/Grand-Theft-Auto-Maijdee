@@ -1,4 +1,5 @@
 extends Node
+class_name EnvironmentStreaming
 
 # Enhanced Chunk-Based Environment Streaming Manager
 # Loads/unloads environment chunks around the player for memory efficiency
