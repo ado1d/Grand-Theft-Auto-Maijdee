@@ -1,11 +1,11 @@
 [gd_scene load_steps=2 format=3 id="uid://chowrasta-scene"]
 
+[sub_resource type="BoxShape3D" id="uid://plaza-collision"]
+
 [node name="Chowrasta" type="Node3D"]
 
 [node name="CenterPlaza" type="StaticBody3D" parent="."]
 translation = Vector3(0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Chowrasta/CenterPlaza"]
-shape = ExtResource("uid://plaza-collision")
-
-[ext_resource type="BoxShape3D" id="uid://plaza-collision"]
+shape = SubResource("uid://plaza-collision")

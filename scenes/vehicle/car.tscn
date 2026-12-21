@@ -1,11 +1,17 @@
 [gd_scene load_steps=4 format=3 id="uid://car-scene"]
 
+[sub_resource type="BoxShape3D" id="uid://car-collision"]
+
+[sub_resource type="BoxMesh" id="uid://car-mesh"]
+
+[sub_resource type="StandardMaterial3D" id="uid://car-material"]
+
 [node name="Car" type="VehicleBody3D"]
 collision_layer = 4
 collision_mask = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = ExtResource("uid://car-collision")
+shape = SubResource("uid://car-collision")
 
 [node name="WheelFL" type="VehicleWheel3D" parent="."]
 translation = Vector3(-0.9, 0.4, 1.1)
@@ -20,11 +26,5 @@ translation = Vector3(-0.9, 0.4, -1.1)
 translation = Vector3(0.9, 0.4, -1.1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = ExtResource("uid://car-mesh")
-material_override = ExtResource("uid://car-material")
-
-[script type="VehicleController" path="res://scripts/vehicle_controller.gd"]
-
-[ext_resource type="BoxShape3D" id="uid://car-collision"]
-[ext_resource type="BoxMesh" id="uid://car-mesh"]
-[ext_resource type="StandardMaterial3D" id="uid://car-material"]
+mesh = SubResource("uid://car-mesh")
+material_override = SubResource("uid://car-material")

@@ -1,7 +1,9 @@
 [gd_scene load_steps=4 format=3 id="uid://residential-chunk-scene"]
 
 [ext_resource type="PackedScene" id="uid://building-scene" path="res://scenes/environment/building.tscn"]
+
 [ext_resource type="PackedScene" id="uid://tea-stall-scene" path="res://scenes/environment/urban_assets/tea_stall.tscn"]
+
 [ext_resource type="PackedScene" id="uid://electric-pole-scene" path="res://scenes/environment/urban_assets/electric_pole.tscn"]
 
 [node name="ResidentialChunk" type="Node3D"]

@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" id="uid://road-scene" path="res://scenes/environment/road.tscn"]
 
+[sub_resource type="BoxShape3D" id="uid://ground-shape"]
+
 [node name="StreetEnvironment" type="Node3D"]
 
 [node name="Road" parent="." instance=ExtResource("uid://road-scene")]
@@ -10,6 +12,4 @@ translation = Vector3(0, 0, 0)
 [node name="StaticBody3D_Ground" type="StaticBody3D" parent="."]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StreetEnvironment/StaticBody3D_Ground"]
-shape = ExtResource("uid://ground-shape")
-
-[ext_resource type="BoxShape3D" id="uid://ground-shape"]
+shape = SubResource("uid://ground-shape")

@@ -1,19 +1,21 @@
 [gd_scene load_steps=4 format=3 id="uid://building-scene"]
 
+[sub_resource type="BoxMesh" id="uid://building-mesh"]
+
+[sub_resource type="StandardMaterial3D" id="uid://building-material"]
+
+[sub_resource type="BoxShape3D" id="uid://building-collision"]
+
 [node name="Building" type="StaticBody3D"]
 collision_layer = 1
 collision_mask = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = ExtResource("uid://building-mesh")
-material_override = ExtResource("uid://building-material")
+mesh = SubResource("uid://building-mesh")
+material_override = SubResource("uid://building-material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = ExtResource("uid://building-collision")
+shape = SubResource("uid://building-collision")
 
 [node name="EntranceMarker" type="Marker3D" parent="."]
 translation = Vector3(0, 0, 2)
-
-[ext_resource type="BoxMesh" id="uid://building-mesh"]
-[ext_resource type="StandardMaterial3D" id="uid://building-material"]
-[ext_resource type="BoxShape3D" id="uid://building-collision"]

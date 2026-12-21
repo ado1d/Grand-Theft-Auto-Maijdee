@@ -1,8 +1,11 @@
 [gd_scene load_steps=5 format=3 id="uid://open-world-scene"]
 
 [ext_resource type="PackedScene" id="uid://city-center-scene" path="res://scenes/environment/zone/city_center.tscn"]
+
 [ext_resource type="PackedScene" id="uid://outskirts-zone-scene" path="res://scenes/environment/zone/outskirts.tscn"]
+
 [ext_resource type="PackedScene" id="uid://residential-chunk-scene" path="res://scenes/environment/chunks/residential_chunk.tscn"]
+
 [ext_resource type="PackedScene" id="uid://institutional-chunk-scene" path="res://scenes/environment/chunks/institutional_chunk.tscn"]
 
 [node name="OpenWorld" type="Node3D"]

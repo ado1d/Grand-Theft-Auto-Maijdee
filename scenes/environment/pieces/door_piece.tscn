@@ -1,20 +1,22 @@
 [gd_scene load_steps=4 format=3 id="uid://door-piece-scene"]
 
+[sub_resource type="BoxMesh" id="uid://door-mesh"]
+
+[sub_resource type="BoxMesh" id="uid://doorframe-mesh"]
+
+[sub_resource type="StandardMaterial3D" id="uid://metal-material"]
+
 [node name="DoorPiece" type="StaticBody3D"]
 collision_layer = 1
 collision_mask = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = ExtResource("uid://door-mesh")
-material_override = ExtResource("uid://metal-material")
+mesh = SubResource("uid://door-mesh")
+material_override = SubResource("uid://metal-material")
 
 [node name="DoorFrame" type="MeshInstance3D" parent="."]
-mesh = ExtResource("uid://doorframe-mesh")
-material_override = ExtResource("uid://metal-material")
+mesh = SubResource("uid://doorframe-mesh")
+material_override = SubResource("uid://metal-material")
 
 [node name="EntranceMarker" type="Marker3D" parent="."]
 translation = Vector3(0, 0, 0.1)
-
-[ext_resource type="BoxMesh" id="uid://door-mesh"]
-[ext_resource type="BoxMesh" id="uid://doorframe-mesh"]
-[ext_resource type="StandardMaterial3D" id="uid://metal-material"]

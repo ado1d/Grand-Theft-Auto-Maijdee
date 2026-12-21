@@ -1,12 +1,19 @@
 [gd_scene load_steps=9 format=3 id="uid://city-center-scene"]
 
 [ext_resource type="PackedScene" id="uid://road-straight-scene" path="res://scenes/environment/road_network/road_straight.tscn"]
+
 [ext_resource type="PackedScene" id="uid://road-curve-scene" path="res://scenes/environment/road_network/road_curve.tscn"]
+
 [ext_resource type="PackedScene" id="uid://road-intersection-scene" path="res://scenes/environment/road_network/road_intersection.tscn"]
+
 [ext_resource type="PackedScene" id="uid://building-scene" path="res://scenes/environment/building.tscn"]
+
 [ext_resource type="PackedScene" id="uid://chowrasta-scene" path="res://scenes/environment/landmarks/chowrasta.tscn"]
+
 [ext_resource type="PackedScene" id="uid://bus-terminal-scene" path="res://scenes/environment/landmarks/bus_terminal.tscn"]
+
 [ext_resource type="PackedScene" id="uid://tea-stall-scene" path="res://scenes/environment/urban_assets/tea_stall.tscn"]
+
 [ext_resource type="PackedScene" id="uid://electric-pole-scene" path="res://scenes/environment/urban_assets/electric_pole.tscn"]
 
 [node name="CityCenterZone" type="Node3D"]
