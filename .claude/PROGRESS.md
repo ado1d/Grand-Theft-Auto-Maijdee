@@ -61,6 +61,19 @@
 | 10 | Main scene wiring | [done] Complete | main.tscn instances open_world.tscn |
 | 11 | Godot 4.8 .tscn format repairs | [done] Complete | ext id refs, load_steps, gd_scene id= attribute |
 
+## Phase 4 Tasks (Living City)
+
+| # | Task | Status | Notes |
+|---|------|--------|-------|
+| 1 | Pedestrian AI (state machine) | [done] Complete | scripts/npc_base.gd, scripts/pedestrian_ai.gd |
+| 2 | Traffic AI | [done] Complete | scripts/traffic_ai.gd (car + motorcycle waypoint routes) |
+| 3 | NPC daily routines | [done] Complete | scripts/npc_data.gd, scripts/npc_routines.gd |
+| 4 | Shop interactions | [done] Complete | scripts/shop_interaction.gd |
+| 5 | Day/night cycle integration | [done] Complete | WorldTime integration; NpcBase.is_night(); night return |
+| 6 | Police patrols | [done] Complete | scripts/police_patrol.gd + patrol routes in npc_data |
+| 7 | Random encounters/events | [done] Complete | scripts/random_encounter.gd |
+| 8 | Main scene wiring | [done] Complete | main.gd instantiates the Phase 4 systems |
+
 ## How to View Progress
 
 ### 1. View Current Branch Status
