@@ -1,0 +1,39 @@
+[gd_scene load_steps=9 format=3 id="uid://city-center-scene"]
+
+[ext_resource type="PackedScene" id="uid://road-straight-scene" path="res://scenes/environment/road_network/road_straight.tscn"]
+[ext_resource type="PackedScene" id="uid://road-curve-scene" path="res://scenes/environment/road_network/road_curve.tscn"]
+[ext_resource type="PackedScene" id="uid://road-intersection-scene" path="res://scenes/environment/road_network/road_intersection.tscn"]
+[ext_resource type="PackedScene" id="uid://building-scene" path="res://scenes/environment/building.tscn"]
+[ext_resource type="PackedScene" id="uid://chowrasta-scene" path="res://scenes/environment/landmarks/chowrasta.tscn"]
+[ext_resource type="PackedScene" id="uid://bus-terminal-scene" path="res://scenes/environment/landmarks/bus_terminal.tscn"]
+[ext_resource type="PackedScene" id="uid://tea-stall-scene" path="res://scenes/environment/urban_assets/tea_stall.tscn"]
+[ext_resource type="PackedScene" id="uid://electric-pole-scene" path="res://scenes/environment/urban_assets/electric_pole.tscn"]
+
+[node name="CityCenterZone" type="Node3D"]
+
+[node name="RoadMain" parent="." instance=ExtResource("uid://road-straight-scene")]
+translation = Vector3(0, 0, 0)
+
+[node name="RoadTurn" parent="." instance=ExtResource("uid://road-curve-scene")]
+translation = Vector3(0, 0, -20)
+
+[node name="RoadCross" parent="." instance=ExtResource("uid://road-intersection-scene")]
+translation = Vector3(0, 0, -10)
+
+[node name="CityShop1" parent="." instance=ExtResource("uid://building-scene")]
+translation = Vector3(10, 0, 5)
+
+[node name="Chowrasta" parent="." instance=ExtResource("uid://chowrasta-scene")]
+translation = Vector3(-12, 0, 0)
+
+[node name="BusTerminal" parent="." instance=ExtResource("uid://bus-terminal-scene")]
+translation = Vector3(12, 0, 0)
+
+[node name="TeaStall" parent="." instance=ExtResource("uid://tea-stall-scene")]
+translation = Vector3(5, 0, 10)
+
+[node name="ElectricPole1" parent="." instance=ExtResource("uid://electric-pole-scene")]
+translation = Vector3(-8, 0, 0)
+
+[node name="ElectricPole2" parent="." instance=ExtResource("uid://electric-pole-scene")]
+translation = Vector3(8, 0, 0)

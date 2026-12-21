@@ -1,21 +1,11 @@
-[gd_scene load_steps=4 format=3 id="uid://street-scene"]
+[gd_scene load_steps=3 format=3 id="uid://street-scene"]
 
-[ext_resource type="PackedScene" id="uid://building-scene" path="res://scenes/environment/building.tscn"]
 [ext_resource type="PackedScene" id="uid://road-scene" path="res://scenes/environment/road.tscn"]
 
 [node name="StreetEnvironment" type="Node3D"]
 
 [node name="Road" parent="." instance=ExtResource("uid://road-scene")]
 translation = Vector3(0, 0, 0)
-
-[node name="Building1" parent="." instance=ExtResource("uid://building-scene")]
-translation = Vector3(10, 0, 0)
-
-[node name="Building2" parent="." instance=ExtResource("uid://building-scene")]
-translation = Vector3(-10, 0, 0)
-
-[node name="Building3" parent="." instance=ExtResource("uid://building-scene")]
-translation = Vector3(0, 0, 15)
 
 [node name="StaticBody3D_Ground" type="StaticBody3D" parent="."]
 

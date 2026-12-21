@@ -18,6 +18,8 @@ func _ready() -> void:
 	_chunk_scenes["residential"] = preload("res://scenes/environment/chunks/residential_chunk.tscn")
 	_chunk_scenes["commercial"] = preload("res://scenes/environment/chunks/commercial_chunk.tscn")
 	_chunk_scenes["institutional"] = preload("res://scenes/environment/chunks/institutional_chunk.tscn")
+	_chunk_scenes["city_center"] = preload("res://scenes/environment/zone/city_center.tscn")
+	_chunk_scenes["outskirts"] = preload("res://scenes/environment/zone/outskirts.tscn")
 
 func _process(delta: float) -> void:
 	if has_node("/root/Main/Player"):
@@ -85,11 +87,13 @@ func _get_zone_type(chunk_x: int, chunk_z: int) -> String:
 	# In production, this would use OSM zoning data
 	var dist_from_center = Vector2(chunk_x, chunk_z).length()
 	if dist_from_center < 2:
-		return "commercial"  # City center
+		return "city_center"  # City Center zone
 	elif dist_from_center < 5:
 		return "residential"  # Residential area
+	elif dist_from_center < 8:
+		return "institutional"  # Institutional area
 	else:
-		return "institutional"  # Outskirts/institutional
+		return "outskirts"  # City Outskirts
 
 func get_chunk_size() -> float:
 	return chunk_size

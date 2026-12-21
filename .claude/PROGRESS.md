@@ -45,6 +45,22 @@
 
 ---
 
+## Phase 3 Tasks (Open-World Map)
+
+| # | Task | Status | Notes |
+|---|------|--------|-------|
+| 1 | City Center zone scene | [done] Complete | scenes/environment/zone/city_center.tscn |
+| 2 | Outskirts zone scene | [done] Complete | scenes/environment/zone/outskirts.tscn |
+| 3 | Residential zone | [done] Complete | residential_chunk.tscn (existing) |
+| 4 | Institutional zone | [done] Complete | institutional_chunk.tscn (existing) + Govt College instance |
+| 5 | Open-world assembly scene | [done] Complete | scenes/environment/zone/open_world.tscn |
+| 6 | Landmarks placed | [done] Complete | All 5 landmarks instanced once each |
+| 7 | Traffic routes defined | [done] Complete | road_straight/road_curve/road_intersection instanced in zones |
+| 8 | Enterable buildings (5-10) | [done] Complete | 10 building instances total |
+| 9 | Environment streaming registration | [done] Complete | city_center/outskirts zone scenes registered |
+| 10 | Main scene wiring | [done] Complete | main.tscn instances open_world.tscn |
+| 11 | Godot 4.8 .tscn format repairs | [done] Complete | ext id refs, load_steps, gd_scene id= attribute |
+
 ## How to View Progress
 
 ### 1. View Current Branch Status

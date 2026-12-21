@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 id="uid://institutional-chunk-scene"]
+[gd_scene load_steps=4 format=3 id="uid://institutional-chunk-scene"]
 
 [ext_resource type="PackedScene" id="uid://building-scene" path="res://scenes/environment/building.tscn"]
 [ext_resource type="PackedScene" id="uid://district-collectorate-scene" path="res://scenes/environment/landmarks/district_collectorate.tscn"]
+[ext_resource type="PackedScene" id="uid://govt-college-scene" path="res://scenes/environment/landmarks/govt_college.tscn"]
 
 [node name="InstitutionalChunk" type="Node3D"]
 
@@ -13,3 +14,6 @@ translation = Vector3(-5, 0, 0)
 
 [node name="Collectorate" parent="." instance=ExtResource("uid://district-collectorate-scene")]
 translation = Vector3(0, 0, 15)
+
+[node name="College" parent="." instance=ExtResource("uid://govt-college-scene")]
+translation = Vector3(0, 0, 25)

@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3 id="uid://main-scene"]
+[gd_scene load_steps=10 format=3 id="uid://main-scene"]
 
 [ext_resource type="PackedScene" id="uid://player-scene" path="res://scenes/player/player.tscn"]
 [ext_resource type="PackedScene" id="uid://camera-scene" path="res://scenes/camera/camera.tscn"]
 [ext_resource type="PackedScene" id="uid://street-scene" path="res://scenes/environment/street.tscn"]
+[ext_resource type="PackedScene" id="uid://open-world-scene" path="res://scenes/environment/zone/open_world.tscn"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("uid://main-script")
@@ -22,6 +23,7 @@ script = ExtResource("uid://environment-streaming-script")
 [node name="Player" parent="." instance=ExtResource("uid://player-scene")]
 [node name="Camera3D" parent="." instance=ExtResource("uid://camera-scene")]
 [node name="StreetEnvironment" parent="." instance=ExtResource("uid://street-scene")]
+[node name="OpenWorld" parent="." instance=ExtResource("uid://open-world-scene")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 directional_shadow_enabled = true
