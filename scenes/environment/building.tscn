@@ -1,0 +1,26 @@
+[gd_scene load_steps=1 format=3 uid="uid://building-scene"]
+
+[node name="Building" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = ExtResource("uid://building-mesh")
+material_override = ExtResource("uid://building-material")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = ExtResource("uid://building-collision")
+
+[node name="EntranceMarker" type="Marker3D" parent="."]
+translation = Vector3(0, 0, 2)
+
+[ext_resource type="BoxMesh" uid="uid://building-mesh"]
+size = Vector3(8, 6, 8)
+
+[ext_resource type="StandardMaterial3D" uid="uid://building-material"]
+albedo_color = Color(0.7, 0.65, 0.6, 1.0)
+roughness = 0.8
+metallic = 0.1
+
+[ext_resource type="BoxShape3D" uid="uid://building-collision"]
+size = Vector3(8, 6, 8)

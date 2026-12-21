@@ -1,0 +1,29 @@
+# Godot engine
+.import/
+*.translation
+*.godot/
+
+# Builds
+*.exe
+*.pck
+*.x86_64
+*.x86_32
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+user://logs/
+
+# Temporary
+*.tmp
+*.temp

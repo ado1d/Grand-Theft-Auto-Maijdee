@@ -1,0 +1,44 @@
+; Project configuration for MAIJDÉE: OPEN WORLD
+; Godot 4.x - Windows PC (Forward+ renderer primary)
+
+config/name = "MAIJDEE_OPEN_WORLD"
+config/version_major = 1
+config/version_minor = 0
+config/version_patch = 0
+
+rendering/renderer/rendering_method = "forward_plus"
+rendering/renderer/forward_plus/mobile = false
+rendering/renderer/forward_plus/use_occlusion_culling = true
+rendering/renderer/forward_plus/use_occlusion_culling_3d = true
+
+rendering/quality/driver/driver_name = "Vulkan"
+
+rendering/quality/filters/use_anisotropic_filtering = true
+rendering/quality/filters/anisotropic_filtering_level = 8
+
+rendering/quality/diffuse/bake_quality = 2
+
+rendering/quality/shadows/shadow_atlas_size = 2048
+rendering/quality/shadows/directional_shadows_enabled = true
+rendering/quality/shadows/spot_shadows_enabled = true
+rendering/quality/shadows/omni_shadows_enabled = true
+rendering/quality/shadows/omni_shadows_angle_fade = true
+
+audio/driver/mixer_output_rate = 48000
+
+physics/3d/default_gravity = 9.8
+
+window/vsync/vsync_mode = 1
+window/width = 1920
+window/height = 1080
+window/title = "MAIJDÉE: OPEN WORLD"
+window/resizable = true
+window/borderless = false
+window/maximized = false
+
+input/mouse_emulate_touch = false
+input/touch_emulate_mouse = false
+
+debug/settings/stdout_verbose = true
+debug/settings/file_logging = true
+debug/settings/file_log_path = "user://logs/godot.log"

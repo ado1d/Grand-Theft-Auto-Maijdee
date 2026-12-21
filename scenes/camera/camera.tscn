@@ -1,0 +1,14 @@
+[gd_scene load_steps=1 format=3 uid="uid://camera-scene"]
+
+[node name="Camera3D" type="Camera3D"]
+fov = 75.0
+near = 0.1
+far = 1000.0
+environment = ExtResource("uid://default-environment")
+
+[script type="ThirdPersonCamera" path="res://scripts/third_person_camera.gd"]
+
+[ext_resource type="Environment" uid="uid://default-environment"]
+background_mode = 2
+background_color = Color(0.5, 0.7, 1.0, 1.0)
+ambient_light_color = Color(0.6, 0.6, 0.6, 1.0)
