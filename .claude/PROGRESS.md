@@ -66,9 +66,10 @@
 
 | Check | Status | Notes |
 |-------|--------|-------|
-| GDScript syntax | Pending | Validate in Godot editor |
-| Scene file format | Pending | Validate in Godot editor |
-| Build/Pack | Pending | Export via Godot |
+| GDScript syntax | [done] Fixed | Replaced is_key_just_pressed()/is_joy_button_just_pressed() with frame-tracking |
+| Scene file format | [done] Fixed | Removed properties from ext_resource tags, added missing uids |
+| Project settings | [done] Fixed | Removed invalid [input] section from project.godot |
+| Build/Pack | Pending | Export via Godot editor |
 | Performance (6 GB) | Pending | Test on target hardware |
 | Performance (8 GB) | Pending | Test on target hardware |
 
