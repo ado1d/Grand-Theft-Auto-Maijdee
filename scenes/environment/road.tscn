@@ -14,12 +14,5 @@ shape = ExtResource("uid://road-collision")
 [node name="RoadMarkings" type="Node3D" parent="."]
 
 [ext_resource type="PlaneMesh" uid="uid://road-mesh"]
-size = Vector3(100, 100)
-
 [ext_resource type="StandardMaterial3D" uid="uid://asphalt-material"]
-albedo_color = Color(0.15, 0.15, 0.18, 1.0)
-roughness = 0.9
-metallic = 0.0
-
 [ext_resource type="BoxShape3D" uid="uid://road-collision"]
-size = Vector3(100, 0.2, 100)

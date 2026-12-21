@@ -1,44 +1,55 @@
-; Project configuration for MAIJDÉE: OPEN WORLD
-; Godot 4.x - Windows PC (Forward+ renderer primary)
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
-config/name = "MAIJDEE_OPEN_WORLD"
-config/version_major = 1
-config/version_minor = 0
-config/version_patch = 0
+config_version=5
 
-rendering/renderer/rendering_method = "forward_plus"
-rendering/renderer/forward_plus/mobile = false
-rendering/renderer/forward_plus/use_occlusion_culling = true
-rendering/renderer/forward_plus/use_occlusion_culling_3d = true
+[application]
 
-rendering/quality/driver/driver_name = "Vulkan"
+config/features=PackedStringArray("4.8")
 
-rendering/quality/filters/use_anisotropic_filtering = true
-rendering/quality/filters/anisotropic_filtering_level = 8
+[audio]
 
-rendering/quality/diffuse/bake_quality = 2
+driver/mixer_output_rate=48000
 
-rendering/quality/shadows/shadow_atlas_size = 2048
-rendering/quality/shadows/directional_shadows_enabled = true
-rendering/quality/shadows/spot_shadows_enabled = true
-rendering/quality/shadows/omni_shadows_enabled = true
-rendering/quality/shadows/omni_shadows_angle_fade = true
+[config]
 
-audio/driver/mixer_output_rate = 48000
+name="MAIJDEE_OPEN_WORLD"
+version_major=1
+version_minor=0
+version_patch=0
 
-physics/3d/default_gravity = 9.8
+[debug]
 
-window/vsync/vsync_mode = 1
-window/width = 1920
-window/height = 1080
-window/title = "MAIJDÉE: OPEN WORLD"
-window/resizable = true
-window/borderless = false
-window/maximized = false
+settings/stdout_verbose=true
+settings/file_logging=true
+settings/file_log_path="user://logs/godot.log"
 
-input/mouse_emulate_touch = false
-input/touch_emulate_mouse = false
+[rendering]
 
-debug/settings/stdout_verbose = true
-debug/settings/file_logging = true
-debug/settings/file_log_path = "user://logs/godot.log"
+renderer/forward_plus/mobile=false
+renderer/forward_plus/use_occlusion_culling=true
+renderer/forward_plus/use_occlusion_culling_3d=true
+quality/driver/driver_name="Vulkan"
+quality/filters/use_anisotropic_filtering=true
+quality/filters/anisotropic_filtering_level=8
+quality/diffuse/bake_quality=2
+quality/shadows/shadow_atlas_size=2048
+quality/shadows/directional_shadows_enabled=true
+quality/shadows/spot_shadows_enabled=true
+quality/shadows/omni_shadows_enabled=true
+quality/shadows/omni_shadows_angle_fade=true
+
+[window]
+
+vsync/vsync_mode=1
+width=1920
+height=1080
+title="MAIJDÉE: OPEN WORLD"
+resizable=true
+borderless=false
+maximized=false

@@ -23,6 +23,6 @@ shadow_max_distance = 100.0
 shadow_split_1_offset = 10.0
 shadow_split_2_offset = 40.0
 
-[node name="GridMap" type="GridMap" parent="."]
-mesh_library = ExtResource("uid://mesh-library")
-cell_size = 2.0
+[ext_resource type="Script" uid="uid://main-script" path="res://scripts/main.gd"]
+[ext_resource type="Script" uid="uid://input-handler-script" path="res://scripts/input_handler.gd"]
+[ext_resource type="Script" uid="uid://world-time-script" path="res://scripts/world_time.gd"]

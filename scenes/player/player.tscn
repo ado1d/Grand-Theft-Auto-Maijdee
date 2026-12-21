@@ -21,13 +21,5 @@ translation = Vector3(0, 1.6, 0)
 [script type="PlayerController" path="res://scripts/player_controller.gd"]
 
 [ext_resource type="CapsuleShape3D" uid="uid://capsule-shape"]
-radius = 0.4
-height = 1.8
-
 [ext_resource type="Texture2D" uid="uid://player-texture"]
-
 [ext_resource type="AudioStream" uid="uid://footstep-sound"]
-
-[ext_resource type="Script" uid="uid://main-script" path="res://scripts/main.gd"]
-[ext_resource type="Script" uid="uid://input-handler-script" path="res://scripts/input_handler.gd"]
-[ext_resource type="Script" uid="uid://world-time-script" path="res://scripts/world_time.gd"]

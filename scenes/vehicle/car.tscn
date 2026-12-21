@@ -26,12 +26,5 @@ material_override = ExtResource("uid://car-material")
 [script type="VehicleController" path="res://scripts/vehicle_controller.gd"]
 
 [ext_resource type="BoxShape3D" uid="uid://car-collision"]
-size = Vector3(1.8, 1.2, 3.8)
-
 [ext_resource type="BoxMesh" uid="uid://car-mesh"]
-size = Vector3(1.6, 1.0, 3.6)
-
 [ext_resource type="StandardMaterial3D" uid="uid://car-material"]
-albedo_color = Color(0.8, 0.2, 0.2, 1.0)
-roughness = 0.4
-metallic = 0.3

@@ -5,10 +5,10 @@ extends Node
 
 const INPUT_MAP = {
 	# Movement
-	"move_forward": ["ui_up", "w", "joy_up"],
-	"move_backward": ["ui_down", "s", "joy_down"],
-	"move_left": ["ui_left", "a", "joy_left"],
-	"move_right": ["ui_right", "d", "joy_right"],
+	"move_forward": ["w", "joy_up"],
+	"move_backward": ["s", "joy_down"],
+	"move_left": ["a", "joy_left"],
+	"move_right": ["d", "joy_right"],
 	
 	# Sprint
 	"sprint": ["shift", "joy_l1"],
@@ -22,10 +22,6 @@ const INPUT_MAP = {
 	# Vehicle entry/exit
 	"enter_exit_vehicle": ["f", "joy_triangle"],
 	
-	# Camera
-	"camera_zoom_in": ["wheel_up", "joy_l2"],
-	"camera_zoom_out": ["wheel_down", "joy_r2"],
-	
 	# Weapon (Phase 5)
 	"fire": ["mouse_left", "joy_r1"],
 	"aim": ["mouse_right", "joy_l2"],
@@ -35,24 +31,69 @@ const INPUT_MAP = {
 }
 
 var input_actions: Dictionary = {}
+var previous_states: Dictionary = {}
+var just_pressed_actions: Dictionary = {}
 
 func _ready() -> void:
 	for action_name in INPUT_MAP.keys():
 		input_actions[action_name] = INPUT_MAP[action_name]
+		previous_states[action_name] = false
+		just_pressed_actions[action_name] = false
+
+func _process(delta: float) -> void:
+	# Track just-pressed states by comparing current vs previous frame
+	for action_name in INPUT_MAP.keys():
+		var keys = input_actions.get(action_name, [])
+		var is_pressed = false
+		for key in keys:
+			if key begins_with "joy_":
+				var joy_button = _joy_button_from_name(key)
+				if joy_button >= 0 and Input.is_joy_button_pressed(0, joy_button):
+					is_pressed = true
+					break
+			elif Input.is_key_pressed(key):
+				is_pressed = true
+				break
+		# Detect just-pressed transition
+		var was_pressed = previous_states.get(action_name, false)
+		if is_pressed and not was_pressed:
+			just_pressed_actions[action_name] = true
+		else:
+			just_pressed_actions[action_name] = false
+		previous_states[action_name] = is_pressed
+
+func _joy_button_from_name(name: String) -> int:
+	# Map named joy buttons to Godot joy button constants
+	var mapping = {
+		"joy_cross": JOY_BUTTON_0,
+		"joy_circle": JOY_BUTTON_1,
+		"joy_square": JOY_BUTTON_2,
+		"joy_triangle": JOY_BUTTON_3,
+		"joy_l1": JOY_BUTTON_4,
+		"joy_r1": JOY_BUTTON_5,
+		"joy_l2": JOY_BUTTON_6,
+		"joy_r2": JOY_BUTTON_7,
+		"joy_start": JOY_BUTTON_11,
+		"joy_up": JOY_DPAD_UP,
+		"joy_down": JOY_DPAD_DOWN,
+		"joy_left": JOY_DPAD_LEFT,
+		"joy_right": JOY_DPAD_RIGHT,
+	}
+	return mapping.get(name, -1)
 
 func is_action_pressed(action_name: String) -> bool:
 	var keys = input_actions.get(action_name, [])
 	for key in keys:
-		if Input.is_key_pressed(key) or Input.is_joy_button_pressed(0, key):
+		if key begins_with "joy_":
+			var joy_button = _joy_button_from_name(key)
+			if joy_button >= 0 and Input.is_joy_button_pressed(0, joy_button):
+				return true
+		elif Input.is_key_pressed(key):
 			return true
 	return false
 
 func is_action_just_pressed(action_name: String) -> bool:
-	var keys = input_actions.get(action_name, [])
-	for key in keys:
-		if Input.is_key_just_pressed(key) or Input.is_joy_button_just_pressed(0, key):
-			return true
-	return false
+	return just_pressed_actions.get(action_name, false)
 
 func get_movement_vector() -> Vector2:
 	var input = Vector2.ZERO

@@ -23,6 +23,4 @@ translation = Vector3(0, 0, 15)
 shape = ExtResource("uid://ground-shape")
 
 [ext_resource type="BoxShape3D" uid="uid://ground-shape"]
-size = Vector3(200, 1, 200)
-
-[ext_resource type="Script" path="res://scripts/environment_streaming.gd"]
+[ext_resource type="Script" uid="uid://environment-streaming-script" path="res://scripts/environment_streaming.gd"]
