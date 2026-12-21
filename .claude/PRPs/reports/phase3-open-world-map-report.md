@@ -42,6 +42,8 @@ Implemented the Phase 3 open-world map for MAIJDÉE: created City Center and Out
 
 **Note:** Runtime validation in the Godot 4.8 editor (open project, play `scenes/main.tscn`) could not be executed in this environment because the Godot binary could not be launched from the sandboxed shell. Structural validation was performed with local scripts instead.
 
+**Sub-resource format fix (this session):** Godot reported parse errors for many `.tscn` files. Root cause: inline built-in resources (BoxMesh, BoxShape3D, PlaneMesh, StandardMaterial3D, CapsuleShape3D, Texture2D, AudioStream) were declared as `[ext_resource type="..." id="..."]` without a `path`, which the Godot 4 text loader rejects ("Missing path in external resource tag"). They are now declared as `[sub_resource type="..." id="..."]` and referenced via `SubResource("...")`; `ext_resource` tags with paths are unchanged. `load_steps` values were recomputed accordingly.
+
 ## Files Changed
 
 ### New files
