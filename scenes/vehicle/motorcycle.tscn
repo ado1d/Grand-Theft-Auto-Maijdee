@@ -1,11 +1,11 @@
-[gd_scene load_steps=1 format=3 uid="uid://motorcycle-scene"]
+[gd_scene load_steps=1 format=3 id="uid://motorcycle-scene"]
 
 [node name="Motorcycle" type="VehicleBody3D"]
 collision_layer = 4
 collision_mask = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = ExtResource("uid://motorcycle-collision")
+shape = ExtResource("id://motorcycle-collision")
 
 [node name="Wheel1" type="VehicleWheel3D" parent="."]
 translation = Vector3(-0.5, 0.3, 0.8)
@@ -20,11 +20,11 @@ translation = Vector3(-0.5, 0.3, -0.5)
 translation = Vector3(0.5, 0.3, -0.5)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = ExtResource("uid://motorcycle-mesh")
-material_override = ExtResource("uid://motorcycle-material")
+mesh = ExtResource("id://motorcycle-mesh")
+material_override = ExtResource("id://motorcycle-material")
 
 [script type="VehicleController" path="res://scripts/vehicle_controller.gd"]
 
-[ext_resource type="BoxShape3D" uid="uid://motorcycle-collision"]
-[ext_resource type="BoxMesh" uid="uid://motorcycle-mesh"]
-[ext_resource type="StandardMaterial3D" uid="uid://motorcycle-material"]
+[ext_resource type="BoxShape3D" id="uid://motorcycle-collision"]
+[ext_resource type="BoxMesh" id="uid://motorcycle-mesh"]
+[ext_resource type="StandardMaterial3D" id="uid://motorcycle-material"]

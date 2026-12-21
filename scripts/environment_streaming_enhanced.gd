@@ -10,7 +10,7 @@ extends Node
 
 var chunks: Dictionary = {}
 var player_position: Vector3 = Vector3.ZERO
-var chunk_scenes: Dictionary = {}  # chunk_key -> PackedScene instance
+var _chunk_scenes: Dictionary = {}  # chunk_key -> PackedScene instance
 
 func _ready() -> void:
 	# Pre-register chunk scene templates

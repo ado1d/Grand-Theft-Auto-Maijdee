@@ -1,28 +1,23 @@
-[gd_scene load_steps=1 format=3 uid="uid://tea-stall-scene"]
+[gd_scene load_steps=1 format=3 id="uid://tea-stall-scene"]
 
 [node name="TeaStall" type="StaticBody3D"]
 collision_layer = 1
 collision_mask = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = ExtResource("uid://tea-stall-mesh")
-material_override = ExtResource("uid://concrete-material")
+mesh = ExtResource("id://tea-stall-mesh")
+material_override = ExtResource("id://concrete-material")
 
 [node name="Signboard" type="MeshInstance3D" parent="."]
-mesh = ExtResource("uid://signboard-mesh")
-material_override = ExtResource("uid://metal-material")
+mesh = ExtResource("id://signboard-mesh")
+material_override = ExtResource("id://metal-material")
 translation = Vector3(0, 2.5, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = ExtResource("uid://tea-stall-collision")
+shape = ExtResource("id://tea-stall-collision")
 
-[ext_resource type="BoxMesh" uid="uid://tea-stall-mesh"]
-size = Vector3(2, 2.5, 1.5)
-
-[ext_resource type="BoxMesh" uid="uid://signboard-mesh"]
-size = Vector3(1.5, 0.5, 0.1)
-
-[ext_resource type="StandardMaterial3D" uid="uid://concrete-material"]
-[ext_resource type="StandardMaterial3D" uid="uid://metal-material"]
-[ext_resource type="BoxShape3D" uid="uid://tea-stall-collision"]
-size = Vector3(2, 2.5, 1.5)
+[ext_resource type="BoxMesh" id="uid://tea-stall-mesh"]
+[ext_resource type="BoxMesh" id="uid://signboard-mesh"]
+[ext_resource type="StandardMaterial3D" id="uid://concrete-material"]
+[ext_resource type="StandardMaterial3D" id="uid://metal-material"]
+[ext_resource type="BoxShape3D" id="uid://tea-stall-collision"]

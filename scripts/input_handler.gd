@@ -46,7 +46,7 @@ func _process(delta: float) -> void:
 		var keys = input_actions.get(action_name, [])
 		var is_pressed = false
 		for key in keys:
-			if key begins_with "joy_":
+			if key.begins_with("joy_"):
 				var joy_button = _joy_button_from_name(key)
 				if joy_button >= 0 and Input.is_joy_button_pressed(0, joy_button):
 					is_pressed = true
@@ -84,7 +84,7 @@ func _joy_button_from_name(name: String) -> int:
 func is_action_pressed(action_name: String) -> bool:
 	var keys = input_actions.get(action_name, [])
 	for key in keys:
-		if key begins_with "joy_":
+		if key.begins_with("joy_"):
 			var joy_button = _joy_button_from_name(key)
 			if joy_button >= 0 and Input.is_joy_button_pressed(0, joy_button):
 				return true

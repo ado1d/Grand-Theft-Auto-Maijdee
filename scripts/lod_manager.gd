@@ -10,7 +10,7 @@ var player: Node3D = null
 var lod_groups: Array = []  # Array of {high: MeshInstance3D, medium: MeshInstance3D, low: MeshInstance3D}
 
 func _ready() -> void:
-	if player_node_path != "":
+	if player_node_path:
 		player = get_node_or_null(player_node_path)
 
 func _process(delta: float) -> void:

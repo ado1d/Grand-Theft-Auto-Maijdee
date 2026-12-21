@@ -1,18 +1,18 @@
-[gd_scene load_steps=1 format=3 uid="uid://road-scene"]
+[gd_scene load_steps=1 format=3 id="uid://road-scene"]
 
 [node name="Road" type="StaticBody3D"]
 collision_layer = 1
 collision_mask = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = ExtResource("uid://road-mesh")
-material_override = ExtResource("uid://asphalt-material")
+mesh = ExtResource("id://road-mesh")
+material_override = ExtResource("id://asphalt-material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = ExtResource("uid://road-collision")
+shape = ExtResource("id://road-collision")
 
 [node name="RoadMarkings" type="Node3D" parent="."]
 
-[ext_resource type="PlaneMesh" uid="uid://road-mesh"]
-[ext_resource type="StandardMaterial3D" uid="uid://asphalt-material"]
-[ext_resource type="BoxShape3D" uid="uid://road-collision"]
+[ext_resource type="PlaneMesh" id="uid://road-mesh"]
+[ext_resource type="StandardMaterial3D" id="uid://asphalt-material"]
+[ext_resource type="BoxShape3D" id="uid://road-collision"]

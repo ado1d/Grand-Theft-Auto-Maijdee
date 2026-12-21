@@ -1,20 +1,16 @@
-[gd_scene load_steps=1 format=3 uid="uid://water-tank-scene"]
+[gd_scene load_steps=1 format=3 id="uid://water-tank-scene"]
 
 [node name="WaterTank" type="StaticBody3D"]
 collision_layer = 1
 collision_mask = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = ExtResource("uid://tank-mesh")
-material_override = ExtResource("uid://metal-material")
+mesh = ExtResource("id://tank-mesh")
+material_override = ExtResource("id://metal-material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = ExtResource("uid://tank-collision")
+shape = ExtResource("id://tank-collision")
 
-[ext_resource type="BoxMesh" uid="uid://tank-mesh"]
-size = Vector3(1.5, 1.5, 1.5)
-
-[ext_resource type="StandardMaterial3D" uid="uid://metal-material"]
-
-[ext_resource type="BoxShape3D" uid="uid://tank-collision"]
-size = Vector3(1.5, 1.5, 1.5)
+[ext_resource type="BoxMesh" id="uid://tank-mesh"]
+[ext_resource type="StandardMaterial3D" id="uid://metal-material"]
+[ext_resource type="BoxShape3D" id="uid://tank-collision"]

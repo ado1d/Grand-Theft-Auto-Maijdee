@@ -1,8 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://commercial-chunk-scene"]
+[gd_scene load_steps=3 format=3 id="uid://commercial-chunk-scene"]
 
-[ext_resource type="PackedScene" uid="uid://building-scene" path="res://scenes/environment/building.tscn"]
-[ext_resource type="PackedScene" uid="uid://local-market-scene" path="res://scenes/environment/landmarks/local_market.tscn"]
-[ext_resource type="PackedScene" uid="uid://bangla-signboard-scene" path="res://scenes/environment/urban_assets/bangla_signboard.tscn"]
+[ext_resource type="PackedScene" id="uid://building-scene" path="res://scenes/environment/building.tscn"]
+[ext_resource type="PackedScene" id="uid://local-market-scene" path="res://scenes/environment/landmarks/local_market.tscn"]
+[ext_resource type="PackedScene" id="uid://bangla-signboard-scene" path="res://scenes/environment/urban_assets/bangla_signboard.tscn"]
 
 [node name="CommercialChunk" type="Node3D"]
 

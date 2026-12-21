@@ -1,28 +1,23 @@
-[gd_scene load_steps=1 format=3 uid="uid://window-piece-scene"]
+[gd_scene load_steps=1 format=3 id="uid://window-piece-scene"]
 
 [node name="WindowPiece" type="StaticBody3D"]
 collision_layer = 1
 collision_mask = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = ExtResource("uid://window-mesh")
-material_override = ExtResource("uid://concrete-material")
+mesh = ExtResource("id://window-mesh")
+material_override = ExtResource("id://concrete-material")
 
 [node name="WindowGlass" type="MeshInstance3D" parent="."]
-mesh = ExtResource("uid://glass-mesh")
-material_override = ExtResource("uid://glass-material")
+mesh = ExtResource("id://glass-mesh")
+material_override = ExtResource("id://glass-material")
 translation = Vector3(0, 0, 0.1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = ExtResource("uid://window-collision")
+shape = ExtResource("id://window-collision")
 
-[ext_resource type="BoxMesh" uid="uid://window-mesh"]
-size = Vector3(2, 2, 0.1)
-
-[ext_resource type="PlaneMesh" uid="uid://glass-mesh"]
-size = Vector3(1.8, 1.8)
-
-[ext_resource type="StandardMaterial3D" uid="uid://concrete-material"]
-[ext_resource type="StandardMaterial3D" uid="uid://glass-material"]
-[ext_resource type="BoxShape3D" uid="uid://window-collision"]
-size = Vector3(2, 2, 0.1)
+[ext_resource type="BoxMesh" id="uid://window-mesh"]
+[ext_resource type="PlaneMesh" id="uid://glass-mesh"]
+[ext_resource type="StandardMaterial3D" id="uid://concrete-material"]
+[ext_resource type="StandardMaterial3D" id="uid://glass-material"]
+[ext_resource type="BoxShape3D" id="uid://window-collision"]

@@ -1,20 +1,16 @@
-[gd_scene load_steps=1 format=3 uid="uid://electric-pole-scene"]
+[gd_scene load_steps=1 format=3 id="uid://electric-pole-scene"]
 
 [node name="ElectricPole" type="StaticBody3D"]
 collision_layer = 1
 collision_mask = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = ExtResource("uid://pole-mesh")
-material_override = ExtResource("uid://metal-material")
+mesh = ExtResource("id://pole-mesh")
+material_override = ExtResource("id://metal-material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = ExtResource("uid://pole-collision")
+shape = ExtResource("id://pole-collision")
 
-[ext_resource type="BoxMesh" uid="uid://pole-mesh"]
-size = Vector3(0.3, 8, 0.3)
-
-[ext_resource type="StandardMaterial3D" uid="uid://metal-material"]
-
-[ext_resource type="BoxShape3D" uid="uid://pole-collision"]
-size = Vector3(0.3, 8, 0.3)
+[ext_resource type="BoxMesh" id="uid://pole-mesh"]
+[ext_resource type="StandardMaterial3D" id="uid://metal-material"]
+[ext_resource type="BoxShape3D" id="uid://pole-collision"]

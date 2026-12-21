@@ -1,26 +1,26 @@
-[gd_scene load_steps=4 format=3 uid="uid://street-scene"]
+[gd_scene load_steps=4 format=3 id="uid://street-scene"]
 
-[ext_resource type="PackedScene" uid="uid://building-scene" path="res://scenes/environment/building.tscn"]
-[ext_resource type="PackedScene" uid="uid://road-scene" path="res://scenes/environment/road.tscn"]
+[ext_resource type="PackedScene" id="uid://building-scene" path="res://scenes/environment/building.tscn"]
+[ext_resource type="PackedScene" id="uid://road-scene" path="res://scenes/environment/road.tscn"]
 
 [node name="StreetEnvironment" type="Node3D"]
 
-[node name="Road" parent="." instance=ExtResource("uid://road-scene")]
+[node name="Road" parent="." instance=ExtResource("id://road-scene")]
 translation = Vector3(0, 0, 0)
 
-[node name="Building1" parent="." instance=ExtResource("uid://building-scene")]
+[node name="Building1" parent="." instance=ExtResource("id://building-scene")]
 translation = Vector3(10, 0, 0)
 
-[node name="Building2" parent="." instance=ExtResource("uid://building-scene")]
+[node name="Building2" parent="." instance=ExtResource("id://building-scene")]
 translation = Vector3(-10, 0, 0)
 
-[node name="Building3" parent="." instance=ExtResource("uid://building-scene")]
+[node name="Building3" parent="." instance=ExtResource("id://building-scene")]
 translation = Vector3(0, 0, 15)
 
 [node name="StaticBody3D_Ground" type="StaticBody3D" parent="."]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StreetEnvironment/StaticBody3D_Ground"]
-shape = ExtResource("uid://ground-shape")
+shape = ExtResource("id://ground-shape")
 
-[ext_resource type="BoxShape3D" uid="uid://ground-shape"]
-[ext_resource type="Script" uid="uid://environment-streaming-script" path="res://scripts/environment_streaming.gd"]
+[ext_resource type="BoxShape3D" id="uid://ground-shape"]
+[ext_resource type="Script" id="uid://environment-streaming-script" path="res://scripts/environment_streaming.gd"]
