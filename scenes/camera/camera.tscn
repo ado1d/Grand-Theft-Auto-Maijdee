@@ -1,10 +1,10 @@
-[gd_scene load_steps=1 format=3 id="uid://camera-scene"]
+[gd_scene load_steps=2 format=3 id="uid://camera-scene"]
 
 [node name="Camera3D" type="Camera3D"]
 fov = 75.0
 near = 0.1
 far = 1000.0
-environment = ExtResource("id://default-environment")
+environment = ExtResource("uid://default-environment")
 
 [script type="ThirdPersonCamera" path="res://scripts/third_person_camera.gd"]
 

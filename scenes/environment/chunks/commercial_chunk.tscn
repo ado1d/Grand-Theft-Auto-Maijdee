@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 id="uid://commercial-chunk-scene"]
+[gd_scene load_steps=4 format=3 id="uid://commercial-chunk-scene"]
 
 [ext_resource type="PackedScene" id="uid://building-scene" path="res://scenes/environment/building.tscn"]
 [ext_resource type="PackedScene" id="uid://local-market-scene" path="res://scenes/environment/landmarks/local_market.tscn"]

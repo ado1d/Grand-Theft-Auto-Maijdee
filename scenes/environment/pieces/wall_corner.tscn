@@ -1,15 +1,15 @@
-[gd_scene load_steps=1 format=3 id="uid://wall-corner-scene"]
+[gd_scene load_steps=4 format=3 id="uid://wall-corner-scene"]
 
 [node name="WallCorner" type="StaticBody3D"]
 collision_layer = 1
 collision_mask = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = ExtResource("id://corner-mesh")
-material_override = ExtResource("id://concrete-material")
+mesh = ExtResource("uid://corner-mesh")
+material_override = ExtResource("uid://concrete-material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = ExtResource("id://corner-collision")
+shape = ExtResource("uid://corner-collision")
 
 [node name="SnapPointFront" type="Marker3D" parent="."]
 translation = Vector3(2, 0, 2)

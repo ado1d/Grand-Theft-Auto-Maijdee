@@ -1,4 +1,4 @@
-[gd_scene load_steps=1 format=3 uid="uid://road-straight-scene"]
+[gd_scene load_steps=6 format=3 id="uid://road-straight-scene"]
 
 [node name="RoadStraight" type="StaticBody3D"]
 collision_layer = 1
@@ -22,18 +22,18 @@ mesh = ExtResource("uid://road-markings-mesh")
 material_override = ExtResource("uid://road-markings-material")
 translation = Vector3(0, 0.02, 0)
 
-[ext_resource type="PlaneMesh" uid="uid://road-straight-mesh"]
+[ext_resource type="PlaneMesh" id="uid://road-straight-mesh"]
 size = Vector3(8, 20)
 
-[ext_resource type="StandardMaterial3D" uid="uid://asphalt-material"]
+[ext_resource type="StandardMaterial3D" id="uid://asphalt-material"]
 
-[ext_resource type="BoxShape3D" uid="uid://road-straight-collision"]
+[ext_resource type="BoxShape3D" id="uid://road-straight-collision"]
 size = Vector3(8, 0.2, 20)
 
-[ext_resource type="PlaneMesh" uid="uid://road-markings-mesh"]
+[ext_resource type="PlaneMesh" id="uid://road-markings-mesh"]
 size = Vector3(0.5, 20)
 
-[ext_resource type="StandardMaterial3D" uid="uid://road-markings-material"]
+[ext_resource type="StandardMaterial3D" id="uid://road-markings-material"]
 albedo_color = Color(1, 1, 1, 1)
 roughness = 0.5
 metallic = 0.0

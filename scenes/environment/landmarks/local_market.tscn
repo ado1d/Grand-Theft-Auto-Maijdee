@@ -1,15 +1,15 @@
-[gd_scene load_steps=1 format=3 id="uid://local-market-scene"]
+[gd_scene load_steps=4 format=3 id="uid://local-market-scene"]
 
 [node name="LocalMarket" type="StaticBody3D"]
 collision_layer = 1
 collision_mask = 1
 
 [node name="MarketBuilding" type="MeshInstance3D" parent="."]
-mesh = ExtResource("id://market-mesh")
-material_override = ExtResource("id://brick-material")
+mesh = ExtResource("uid://market-mesh")
+material_override = ExtResource("uid://brick-material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = ExtResource("id://market-collision")
+shape = ExtResource("uid://market-collision")
 
 [ext_resource type="BoxMesh" id="uid://market-mesh"]
 [ext_resource type="StandardMaterial3D" id="uid://brick-material"]
