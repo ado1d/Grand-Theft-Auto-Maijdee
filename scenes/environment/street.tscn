@@ -1,8 +1,11 @@
-[gd_scene load_steps=3 format=3 id="uid://street-scene"]
+[gd_scene load_steps=4 format=3 id="uid://street-scene"]
 
 [ext_resource type="PackedScene" id="uid://road-scene" path="res://scenes/environment/road.tscn"]
 
 [sub_resource type="BoxShape3D" id="ground_shape"]
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+size = Vector3(8, 20, 0)
 
 [node name="StreetEnvironment" type="Node3D"]
 
@@ -13,3 +16,6 @@ translation = Vector3(0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D_Ground"]
 shape = SubResource("ground_shape")
+
+[node name="GroundMesh" type="MeshInstance3D" parent="StaticBody3D_Ground"]
+mesh = SubResource("ground_mesh")

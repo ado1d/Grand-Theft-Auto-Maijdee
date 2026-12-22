@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3 id="uid://chowrasta-scene"]
+[gd_scene load_steps=3 format=3 id="uid://chowrasta-scene"]
 
 [sub_resource type="BoxShape3D" id="plaza_collision"]
+
+[sub_resource type="PlaneMesh" id="plaza_mesh"]
+size = Vector3(8, 20, 0)
 
 [node name="Chowrasta" type="Node3D"]
 
@@ -9,3 +12,6 @@ translation = Vector3(0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CenterPlaza"]
 shape = SubResource("plaza_collision")
+
+[node name="PlazaMesh" type="MeshInstance3D" parent="CenterPlaza"]
+mesh = SubResource("plaza_mesh")
