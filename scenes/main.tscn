@@ -21,16 +21,16 @@
 [node name="Main" type="Node3D"]
 script = ExtResource("uid://main-script")
 
-[node name="InputHandler" type="InputHandler" parent="."]
+[node name="InputHandler" type="Node" parent="."]
 script = ExtResource("uid://input-handler-script")
 
-[node name="WorldTime" type="WorldTime" parent="."]
+[node name="WorldTime" type="Node" parent="."]
 script = ExtResource("uid://world-time-script")
 
-[node name="LODManager" type="LODManager" parent="."]
+[node name="LODManager" type="Node" parent="."]
 script = ExtResource("uid://lod-manager-script")
 
-[node name="EnvironmentStreaming" type="EnvironmentStreaming" parent="."]
+[node name="EnvironmentStreaming" type="Node" parent="."]
 script = ExtResource("uid://environment-streaming-script")
 
 [node name="Player" parent="." instance=ExtResource("uid://player-scene")]
