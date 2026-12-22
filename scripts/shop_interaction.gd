@@ -6,9 +6,13 @@ class_name ShopInteraction
 # and market stalls expose an interact() method for the player raycast.
 
 var shopkeepers: Array = []
+var input_handler: InputHandler = null
+
+func _ready() -> void:
+	input_handler = get_node("/root/InputHandler")
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("interact"):
+	if input_handler.is_action_just_pressed("interact"):
 		_check_nearby_shopkeepers()
 		check_nearby_stalls()
 

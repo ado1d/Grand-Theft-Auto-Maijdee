@@ -153,3 +153,20 @@ Errors surfaced on the next run:
 Validation: new checker `/tmp/check-input-fix.js` (RED: 5 problems; GREEN: OK), plus all existing checkers (`check-godot-parse.js`, `check-gdscript.js`, `check-scenes.js`, `check-refs.js`, `check_tscn_refs.js`).
 
 Row 1 fix also covers mouse buttons: `mouse_left`/`mouse_right` (used by the `fire`/`aim` actions) are now handled via `MOUSE_NAME_TO_BUTTON` + `Input.is_mouse_button_pressed()`, so no key in `INPUT_MAP` is passed as a String to `Input.is_key_pressed`.
+
+## Follow-up 4: ShopInteraction used the global Input API
+
+Runtime output:
+
+```
+[0] _process (res://scripts/shop_interaction.gd:11)
+ERROR: The InputMap action "interact" doesn't exist.
+```
+
+Errors repeated every frame because `Input.is_action_just_pressed("interact")` is called on an action that is never registered in the InputMap (the project's input actions are managed by the `InputHandler` helpers, not by the InputMap singleton).
+
+| # | Error | Fix |
+|---|-------|-----|
+| 1 | `ERROR: The InputMap action "interact" doesn't exist.` (`scripts/shop_interaction.gd:11`) | `shop_interaction.gd` now gets the `InputHandler` via `get_node("/root/InputHandler")` (same pattern as `player_controller.gd`) and uses `input_handler.is_action_just_pressed("interact")` |
+
+Validation: new checker `/tmp/check-inputmap.js` (RED: shop_interaction.gd flagged; GREEN: OK), plus all existing checkers (`check-godot-parse.js`, `check-input-fix.js`, `check-gdscript.js`, `check-scenes.js`, `check-refs.js`, `check_tscn_refs.js`).
