@@ -84,3 +84,33 @@ None — no GDScript test framework is configured.
 - [ ] Run `/code-review` on the new GDScript files
 - [ ] Create PR via `/prp-pr` when ready
 - [ ] Phase 5: Action Gameplay
+
+## Parse Error Fixes (Godot 4.8 parse output)
+
+Fixes applied for the Godot 4.8 parse errors reported after Phase 4:
+
+| # | Error | Fix |
+|---|-------|-----|
+| 1 | `Member "velocity" redefined (original in native class 'CharacterBody3D')` (`scripts/player_controller.gd`) | Removed the `var velocity` redeclaration; `velocity` is now used as the native `CharacterBody3D.velocity` property |
+| 2 | `Function "callable()" not found` (`scripts/player_controller.gd`) | Replaced Godot 3 `callable(...)` with Godot 4 `Callable(...)`; the bogus signal `connect()` calls (InputHandler defines no signals) were removed and replaced with polling via `input_handler.is_action_just_pressed(...)` |
+| 3 | `Could not find type "SkyMaterial"` (`scripts/world_time.gd`) | `sky_material` is now untyped (`@export var sky_material = null`) |
+| 4 | `Identifier "rendering_environment_ambient_light_color" not declared` (`scripts/world_time.gd`) | Removed the invalid ambient-light assignment block |
+| 5 | `Cannot call non-static function "create_instance()" on the class "NpcData"` (`scripts/npc_routines.gd`) | `NpcData.create_instance` is now `static func create_instance(data: Dictionary) -> Node` |
+| 6 | `Member "engine_force" redefined` / `Member "steering" redefined` (`scripts/vehicle_controller.gd`) | Removed the `var engine_force` / `var steering` redeclarations; both are native `VehicleBody3D` properties |
+| 7 | `get_wheel_count()` / `set_wheel_torque()` / `set_wheel_brake()` / `set_wheel_steer()` not found (`scripts/vehicle_controller.gd`) | Removed the invalid wheel API calls (native `engine_force` / `steering` are driven directly by the existing lerp logic) |
+| 8 | `The method "set_position()" overrides a method from native class "Node3D"` (`scripts/npc_base.gd`) | Renamed to `set_global_position()` (no override) and added `set_waypoint()` on `NpcBase` |
+| 9 | `The scene unique ID must contain only letters, numbers, and underscores` (all `.tscn` with `[sub_resource]` tags) | `[sub_resource]` ids changed from `uid://...` to identifier-safe ids (e.g. `uid://building-mesh` → `building_mesh`), with matching `SubResource("...")` references updated |
+
+Additional GDScript validity fixes applied while repairing the Phase 4 scripts:
+
+- `scripts/input_handler.gd`: `input.y -= 1.0` style Vector2 component mutations replaced with full-vector assignments (`input = input + Vector2(...)`).
+- `scripts/player_controller.gd`: `velocity.x/y/z = ...`, `cam_forward.y = 0`, `cam_right.y = 0` replaced with full `Vector3` assignments.
+- `scripts/pedestrian_ai.gd`: `velocity.x/z/y = ...` replaced with a single `velocity = Vector3(...)` assignment.
+- `scripts/traffic_ai.gd`: `update_vehicle()` node cast corrected to `VehicleBody3D` (for `linear_velocity`).
+- `scripts/shop_interaction.gd`: player node cast corrected to `Node3D`.
+- `scripts/npc_base.gd`: `is_night()` now casts the WorldTime node before calling `get_time_of_day()`.
+- `scripts/npc_routines.gd`: WorldTime lookup cast to `WorldTime`.
+- `scripts/npc_data.gd`: police `patrol_route` data flattened (was double-nested `[[Vector3, ...]]`).
+- `scripts/main.gd`: Phase 4 system creation order fixed — `PolicePatrol`, `ShopInteraction`, then `NpcRoutineScheduler` (so NPC spawning finds the patrol/shop roots).
+- `scripts/traffic_ai.gd`: added `_process(delta)` so `update()` is no longer dead code.
+- `scripts/police_patrol.gd`: `update()` skips NPCs that are not `NpcBase` or not alive.
