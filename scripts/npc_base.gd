@@ -76,15 +76,18 @@ func take_damage(amount: float) -> void:
 		die()
 
 func die() -> void:
-	is_alive = false
 	set_state(NpcState.IDLE)
+	is_alive = false
 
 func is_night() -> bool:
-	var world_time = get_node_or_null("/root/Main/WorldTime")
+	var world_time = get_node_or_null("/root/Main/WorldTime") as WorldTime
 	if world_time == null:
 		return false
 	var tod: float = world_time.get_time_of_day()
 	return tod < 6.0 or tod > 18.0
 
-func set_position(pos: Vector3) -> void:
+func set_global_position(pos: Vector3) -> void:
 	global_position = pos
+
+func set_waypoint(target: Vector3) -> void:
+	waypoint = target

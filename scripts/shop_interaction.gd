@@ -19,7 +19,7 @@ func register_shopkeeper(npc: Node) -> void:
 func _check_nearby_shopkeepers() -> void:
 	for npc in shopkeepers:
 		if npc is PedestrianAI and npc.is_alive and not npc.is_talking():
-			var player = get_node_or_null("/root/Main/Player")
+			var player = get_node_or_null("/root/Main/Player") as Node3D
 			if player and player.global_position.distance_to(npc.global_position) < 2.0:
 				npc.interact()
 

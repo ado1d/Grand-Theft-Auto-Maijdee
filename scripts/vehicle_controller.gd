@@ -11,8 +11,6 @@ class_name VehicleController
 @export var reverse_speed: float = 10.0
 @export var drift_factor: float = 0.9
 
-var engine_force: float = 0.0
-var steering: float = 0.0
 var is_braking: bool = false
 var input_handler: InputHandler = null
 var player: Node3D = null
@@ -62,18 +60,6 @@ func _physics_process(delta: float) -> void:
 	# Steering
 	var steer_input = move_vector.x
 	steering = lerp(steering, steer_input * steering_lock, acceleration * delta * 0.5)
-	
-	# Apply to wheels
-	for i in range(get_wheel_count()):
-		set_wheel_torque(i, engine_force)
-		set_wheel_brake(i, 0.0)
-	
-	if is_braking:
-		for i in range(get_wheel_count()):
-			set_wheel_brake(i, brake_force * 100)
-	
-	set_wheel_steer(0, steering)
-	set_wheel_steer(1, steering)
 	
 	# Drift effect at high speed
 	var speed = linear_velocity.length()

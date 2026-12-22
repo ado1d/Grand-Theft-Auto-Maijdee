@@ -12,7 +12,6 @@ class_name PlayerController
 @export var acceleration: float = 12.0
 @export var friction: float = 8.0
 
-var velocity: Vector3 = Vector3.ZERO
 var is_sprinting: bool = false
 var is_grounded: bool = false
 var input_handler: InputHandler = null
@@ -26,9 +25,6 @@ func _ready() -> void:
 	input_handler = get_node("/root/InputHandler")
 	camera = get_node_or_null("../Camera3D")
 	
-	# Connect signals
-	input_handler.connect("interact", callable(_on_interact))
-	input_handler.connect("enter_exit_vehicle", callable(_on_enter_exit_vehicle))
 
 func _physics_process(delta: float) -> void:
 	if current_vehicle != null:
@@ -38,7 +34,7 @@ func _physics_process(delta: float) -> void:
 	
 	# Handle gravity
 	if not is_grounded:
-		velocity.y -= gravity * delta
+		velocity = velocity + Vector3(0.0, -gravity * delta, 0.0)
 	
 	# Get movement input
 	var input_vector = input_handler.get_movement_vector()
@@ -47,8 +43,8 @@ func _physics_process(delta: float) -> void:
 	if camera:
 		var cam_forward = camera.global_transform.basis.z * -1.0
 		var cam_right = camera.global_transform.basis.x
-		cam_forward.y = 0
-		cam_right.y = 0
+		cam_forward = Vector3(cam_forward.x, 0.0, cam_forward.z)
+		cam_right = Vector3(cam_right.x, 0.0, cam_right.z)
 		cam_forward = cam_forward.normalized()
 		cam_right = cam_right.normalized()
 		
@@ -56,8 +52,11 @@ func _physics_process(delta: float) -> void:
 		var target_velocity = move_direction * (sprint_speed if is_sprinting else walk_speed)
 		
 		# Smooth acceleration
-		velocity.x = lerp(velocity.x, target_velocity.x, acceleration * delta)
-		velocity.z = lerp(velocity.z, target_velocity.z, acceleration * delta)
+		velocity = Vector3(
+			lerp(velocity.x, target_velocity.x, acceleration * delta),
+			velocity.y,
+			lerp(velocity.z, target_velocity.z, acceleration * delta)
+		)
 		
 		# Rotate player to face movement direction
 		if move_direction.length() > 0.1:
@@ -67,12 +66,15 @@ func _physics_process(delta: float) -> void:
 		# Fallback: move relative to player's own forward
 		var move_direction = Vector3(input_vector.x, 0, input_vector.y)
 		var target_velocity = move_direction * (sprint_speed if is_sprinting else walk_speed)
-		velocity.x = lerp(velocity.x, target_velocity.x, acceleration * delta)
-		velocity.z = lerp(velocity.z, target_velocity.z, acceleration * delta)
+		velocity = Vector3(
+			lerp(velocity.x, target_velocity.x, acceleration * delta),
+			velocity.y,
+			lerp(velocity.z, target_velocity.z, acceleration * delta)
+		)
 	
 	# Jump
 	if is_grounded and input_handler.is_action_just_pressed("jump"):
-		velocity.y = jump_velocity
+		velocity = Vector3(velocity.x, jump_velocity, velocity.z)
 	
 	# Sprint toggle
 	if input_handler.is_action_pressed("sprint"):
@@ -82,8 +84,17 @@ func _physics_process(delta: float) -> void:
 	
 	# Apply friction when not moving
 	if input_vector.length() < 0.1:
-		velocity.x = lerp(velocity.x, 0, friction * delta)
-		velocity.z = lerp(velocity.z, 0, friction * delta)
+		velocity = Vector3(
+			lerp(velocity.x, 0, friction * delta),
+			velocity.y,
+			lerp(velocity.z, 0, friction * delta)
+		)
+	
+	# React to interact and vehicle enter/exit input actions
+	if input_handler.is_action_just_pressed("interact"):
+		_on_interact()
+	if input_handler.is_action_just_pressed("enter_exit_vehicle"):
+		_on_enter_exit_vehicle()
 	
 	move_and_slide()
 

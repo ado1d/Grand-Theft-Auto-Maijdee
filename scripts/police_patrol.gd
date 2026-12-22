@@ -23,6 +23,8 @@ func assign_route(npc: Node, route: Array) -> void:
 func update(delta: float) -> void:
 	_collect_police()
 	for npc in police:
+		if not (npc is NpcBase) or not (npc as NpcBase).is_alive:
+			continue
 		var route: Array = routes.get(npc.name, [])
 		if route.is_empty():
 			continue

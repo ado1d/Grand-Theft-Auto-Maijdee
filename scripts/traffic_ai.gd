@@ -36,7 +36,7 @@ func update_vehicle(vehicle: Node, delta: float) -> void:
 	if route.is_empty():
 		return
 	var index: int = route_indices.get(vehicle.name, 0)
-	var node: Node3D = vehicle as Node3D
+	var node: VehicleBody3D = vehicle as VehicleBody3D
 	if node == null:
 		return
 	var target: Vector3 = route[index]
@@ -50,3 +50,6 @@ func update_vehicle(vehicle: Node, delta: float) -> void:
 func update(delta: float) -> void:
 	for vehicle in vehicle_nodes:
 		update_vehicle(vehicle, delta)
+
+func _process(delta: float) -> void:
+	update(delta)

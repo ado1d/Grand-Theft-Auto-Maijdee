@@ -7,7 +7,7 @@ class_name WorldTime
 @export var time_of_day: float = 12.0  # 0-24 hours
 @export var day_length_minutes: float = 30.0  # Real minutes per in-game day
 @export var sky: DirectionalLight3D = null
-@export var sky_material: SkyMaterial = null
+@export var sky_material = null
 @export var streetlights: Array = []
 
 var time_multiplier: float = 0.0
@@ -50,9 +50,6 @@ func update_lighting() -> void:
 		)
 		sky_material.sky_color = sky_color
 	
-	# Ambient light
-	var ambient = 0.3 + 0.7 * clamp(sun_y, 0, 1)
-	rendering_environment_ambient_light_color = Color(ambient, ambient, ambient, 1.0)
 	
 	# Day/night check
 	var was_night = is_night

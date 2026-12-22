@@ -14,13 +14,8 @@ func _physics_process(delta: float) -> void:
 
 func _move_toward_waypoint(delta: float) -> void:
 	var direction: Vector3 = global_position.direction_to(waypoint)
-	velocity.x = direction.x * speed
-	velocity.z = direction.z * speed
-	velocity.y = 0.0
+	velocity = Vector3(direction.x * speed, 0.0, direction.z * speed)
 	move_and_slide()
-
-func set_waypoint(target: Vector3) -> void:
-	waypoint = target
 
 func interact() -> void:
 	if is_alive and not is_talking():

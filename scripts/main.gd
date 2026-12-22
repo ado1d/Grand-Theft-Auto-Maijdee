@@ -25,26 +25,25 @@ func _ready() -> void:
 	world_time.name = "WorldTime"
 
 	# Phase 4: Living City systems
-	var npc_scheduler = NpcRoutineScheduler.new()
-	add_child(npc_scheduler)
-	npc_scheduler.name = "NpcRoutineScheduler"
-
 	var traffic_ai = TrafficAI.new()
 	add_child(traffic_ai)
 	traffic_ai.name = "TrafficAI"
 
-	var shop_interaction = ShopInteraction.new()
-	add_child(shop_interaction)
-	shop_interaction.name = "ShopInteraction"
+	var random_encounter = RandomEncounter.new()
+	add_child(random_encounter)
+	random_encounter.name = "RandomEncounter"
 
 	var police_patrol = PolicePatrol.new()
 	add_child(police_patrol)
 	police_patrol.name = "PolicePatrol"
 
-	var random_encounter = RandomEncounter.new()
-	add_child(random_encounter)
-	random_encounter.name = "RandomEncounter"
-	
+	var shop_interaction = ShopInteraction.new()
+	add_child(shop_interaction)
+	shop_interaction.name = "ShopInteraction"
+
+	var npc_scheduler = NpcRoutineScheduler.new()
+	add_child(npc_scheduler)
+	npc_scheduler.name = "NpcRoutineScheduler"
 	# Spawn player
 	if player_scene:
 		player = player_scene.instantiate()
