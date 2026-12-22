@@ -60,9 +60,11 @@ Checkers created outside the repo (for reproducibility): `D:\tmp\check-street-gr
 
 - PlaneMesh `size` values are written as `Vector3(...)` to match the project-wide convention (all existing PlaneMesh size lines in the repo use the Vector3 form). Godot's `PlaneMesh.size` is typed `Vector2`, so runtime validation with a Godot 4 binary is still needed to confirm these lines parse.
 - Player visibility is implemented via a procedural placeholder `ImageTexture` (flat color) instead of a real texture asset, because no image assets exist in the repo.
+- `Image.create()` calls must pass all four arguments (width, height, use_mipmaps, format); `Image.create(64, 64)` was a parse error in Godot 4.8 and is now `Image.create(64, 64, false, Image.FORMAT_RGBA8)`. The extended `check-godot-parse.js` enforces this arity.
 
 ## Issues Encountered
 
+- A Godot 4.8 parse check reported `Image.create(64, 64)` in `scripts/player_sprite.gd` as too few arguments (expected at least 4). The call now passes all four arguments (`64, 64, false, Image.FORMAT_RGBA8`), and the extended `check-godot-parse.js` guards this arity.
 - No Godot binary is available in this environment, so scene loading and rendering could not be verified at runtime; correctness was enforced by static checkers only.
 - The only plan found was the design document at `.claude/plans/maijdee-open-world.plan.md`, which lacks the PRP-required sections; it was used as the plan per the user's instruction.
 
