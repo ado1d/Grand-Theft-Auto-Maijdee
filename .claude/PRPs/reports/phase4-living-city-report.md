@@ -186,3 +186,11 @@ ERROR: Node not found: "/root/InputHandler" (absolute path attempted from "/root
 Also, `environment_streaming_enhanced.gd:_load_chunk` set `chunk_instance.global_position = origin` before `add_child(chunk_instance)`, which triggered `Condition "!is_inside_tree()" is true. Returning: Transform3D()`. The assignment now happens after `add_child`.
 
 Validation: all existing checkers still pass (`check-godot-parse.js`, `check-input-fix.js`, `check-gdscript.js`, `check-scenes.js`, `check-refs.js`, `check_tscn_refs.js`, plus the new `check-inputmap.js`).
+
+## Follow-up 6: Placeholder mesh dimensions
+
+The game window showed only tiny white specks because the placeholder `BoxMesh`/`PlaneMesh` sub-resources had no `size`, so they rendered at Godot's default size (1×1×1).
+
+Fix: added `size = Vector3(4, 3, 2)` to every `BoxMesh` sub-resource and `size = Vector3(8, 20, 0)` to the `PlaneMesh` sub-resources that lacked one (files under `scenes/environment/`, `scenes/environment/landmarks/`, `scenes/environment/pieces/`, `scenes/environment/urban_assets/`, `scenes/vehicle/`).
+
+Remaining known gap: the player's `Sprite3D` still has no texture (no texture assets exist in the repo), so the player remains invisible.
