@@ -14,6 +14,8 @@ StandardMaterial3D resources for Maijdee environment surfaces.
 | `roof.tres` | Roof | 0.5,0.5,0.55 | 0.7 | 0.1 | Building roofs |
 | `mud.tres` | Mud/dirt | 0.4,0.3,0.25 | 0.95 | 0.0 | Unpaved roads |
 | `vegetation.tres` | Vegetation | 0.3,0.5,0.2 | 0.9 | 0.0 | Trees, plants |
+| `car.tres` | Car | 0.25,0.25,0.28 | 0.5 | 0.7 | Cars |
+| `motorcycle.tres` | Motorcycle | 0.22,0.22,0.25 | 0.6 | 0.6 | Motorcycles |
 
 ## Usage
 
