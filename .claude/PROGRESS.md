@@ -96,7 +96,7 @@ Any text editor (VS Code, Notepad++, etc.):
 - Shaders: `D:\projects\GTA Maijdee\shaders\`
 
 ### 4. View Plan Document
-`D:\projects\GTA Maijdee\.claude\plans\maijdee-open-world.plan.md`
+`D:\projects\GTA Maijdee\.claude\PRPs\plans\completed\maijdee-open-world.plan.md`
 
 ### 5. View Progress Report
 This file: `D:\projects\GTA Maijdee\.claude\PROGRESS.md`

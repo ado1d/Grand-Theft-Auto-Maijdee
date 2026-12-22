@@ -194,3 +194,14 @@ The game window showed only tiny white specks because the placeholder `BoxMesh`/
 Fix: added `size = Vector3(4, 3, 2)` to every `BoxMesh` sub-resource and `size = Vector3(8, 20, 0)` to the `PlaneMesh` sub-resources that lacked one (files under `scenes/environment/`, `scenes/environment/landmarks/`, `scenes/environment/pieces/`, `scenes/environment/urban_assets/`, `scenes/vehicle/`).
 
 Remaining known gap: the player's `Sprite3D` still has no texture (no texture assets exist in the repo), so the player remains invisible.
+
+## Follow-up 7: Street ground mesh, player sprite texture, chowrasta plaza mesh
+
+The street ground, chowrasta plaza, and player were still invisible.
+
+Fix:
+- `scenes/environment/street.tscn`: added a `PlaneMesh` sub-resource (`ground_mesh`, `size = Vector3(8, 20, 0)`) and a `MeshInstance3D` node (`GroundMesh`) under `StaticBody3D_Ground`.
+- `scenes/environment/landmarks/chowrasta.tscn`: added a `PlaneMesh` sub-resource (`plaza_mesh`, `size = Vector3(8, 20, 0)`) and a `MeshInstance3D` node (`PlazaMesh`) under `CenterPlaza`.
+- `scenes/player/player.tscn` + new `scripts/player_sprite.gd`: attached a script to the `Sprite3D` node that creates a procedural `ImageTexture` (flat placeholder color) and assigns it to `texture`, so the player is visible. No texture image assets exist in the repo.
+
+Validation: new checkers `check-street-ground.js`, `check-player-texture.js`, `check-static-body-mesh.js` (RED before the fix, GREEN after); all existing checkers still pass.
