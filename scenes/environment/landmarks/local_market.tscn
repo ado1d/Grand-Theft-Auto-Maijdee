@@ -1,9 +1,9 @@
 [gd_scene load_steps=4 format=3 id="uid://local-market-scene"]
 
+[ext_resource type="StandardMaterial3D" id="brick_material" path="res://assets/materials/brick.tres"]
+
 [sub_resource type="BoxMesh" id="market_mesh"]
 size = Vector3(4, 3, 2)
-
-[sub_resource type="StandardMaterial3D" id="brick_material"]
 
 [sub_resource type="BoxShape3D" id="market_collision"]
 
@@ -13,7 +13,7 @@ collision_mask = 1
 
 [node name="MarketBuilding" type="MeshInstance3D" parent="."]
 mesh = SubResource("market_mesh")
-material_override = SubResource("brick_material")
+material_override = ExtResource("brick_material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("market_collision")

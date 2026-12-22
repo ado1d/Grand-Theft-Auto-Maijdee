@@ -1,9 +1,9 @@
 [gd_scene load_steps=4 format=3 id="uid://bangla-signboard-scene"]
 
+[ext_resource type="StandardMaterial3D" id="metal_material" path="res://assets/materials/metal.tres"]
+
 [sub_resource type="BoxMesh" id="signboard_mesh"]
 size = Vector3(4, 3, 2)
-
-[sub_resource type="StandardMaterial3D" id="metal_material"]
 
 [sub_resource type="BoxShape3D" id="signboard_collision"]
 
@@ -13,7 +13,7 @@ collision_mask = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("signboard_mesh")
-material_override = SubResource("metal_material")
+material_override = ExtResource("metal_material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("signboard_collision")

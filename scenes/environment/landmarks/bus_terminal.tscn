@@ -1,9 +1,9 @@
 [gd_scene load_steps=4 format=3 id="uid://bus-terminal-scene"]
 
+[ext_resource type="StandardMaterial3D" id="concrete_material" path="res://assets/materials/concrete.tres"]
+
 [sub_resource type="BoxMesh" id="terminal_mesh"]
 size = Vector3(4, 3, 2)
-
-[sub_resource type="StandardMaterial3D" id="concrete_material"]
 
 [sub_resource type="BoxShape3D" id="terminal_collision"]
 
@@ -13,7 +13,7 @@ collision_mask = 1
 
 [node name="TerminalBuilding" type="MeshInstance3D" parent="."]
 mesh = SubResource("terminal_mesh")
-material_override = SubResource("concrete_material")
+material_override = ExtResource("concrete_material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("terminal_collision")

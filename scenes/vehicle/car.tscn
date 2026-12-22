@@ -1,11 +1,11 @@
 [gd_scene load_steps=4 format=3 id="uid://car-scene"]
 
+[ext_resource type="StandardMaterial3D" id="car_material" path="res://assets/materials/car.tres"]
+
 [sub_resource type="BoxShape3D" id="car_collision"]
 
 [sub_resource type="BoxMesh" id="car_mesh"]
 size = Vector3(4, 3, 2)
-
-[sub_resource type="StandardMaterial3D" id="car_material"]
 
 [node name="Car" type="VehicleBody3D"]
 collision_layer = 4
@@ -28,4 +28,4 @@ translation = Vector3(0.9, 0.4, -1.1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("car_mesh")
-material_override = SubResource("car_material")
+material_override = ExtResource("car_material")

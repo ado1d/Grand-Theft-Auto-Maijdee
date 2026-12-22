@@ -1,9 +1,9 @@
 [gd_scene load_steps=4 format=3 id="uid://road-scene"]
 
+[ext_resource type="StandardMaterial3D" id="asphalt_material" path="res://assets/materials/asphalt.tres"]
+
 [sub_resource type="PlaneMesh" id="road_mesh"]
 size = Vector3(8, 20, 0)
-
-[sub_resource type="StandardMaterial3D" id="asphalt_material"]
 
 [sub_resource type="BoxShape3D" id="road_collision"]
 
@@ -13,7 +13,7 @@ collision_mask = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("road_mesh")
-material_override = SubResource("asphalt_material")
+material_override = ExtResource("asphalt_material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("road_collision")
