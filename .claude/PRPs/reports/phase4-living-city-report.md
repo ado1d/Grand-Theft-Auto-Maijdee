@@ -140,3 +140,16 @@ Errors surfaced on the next run:
 | 2 | `ERROR: Cannot get class 'InputHandler'/'WorldTime'/'LODManager'/'EnvironmentStreaming'` | In `scenes/main.tscn`, the node headers no longer reference the global class names as `type=`; they now use `type="Node"` with the script attached via `script = ExtResource(...)` (the global class cache was missing) |
 | 3 | `WARNING: Parent path './StreetEnvironment/StaticBody3D_Ground' for node 'CollisionShape3D' has vanished` (`scenes/environment/street.tscn`) | Corrected `parent="StreetEnvironment/StaticBody3D_Ground"` to `parent="StaticBody3D_Ground"` |
 | 4 | `WARNING: Parent path './Chowrasta/CenterPlaza' for node 'CollisionShape3D' has vanished` (`scenes/environment/landmarks/chowrasta.tscn`) | Corrected `parent="Chowrasta/CenterPlaza"` to `parent="CenterPlaza"` |
+
+## Follow-up 3: Input key handling and glass material properties
+
+Errors surfaced on the next run:
+
+| # | Error | Fix |
+|---|-------|-----|
+| 1 | `SCRIPT ERROR: Invalid type in function 'is_key_pressed' in base 'Input'. Cannot convert argument 1 from String to int.` (`scripts/input_handler.gd:72` and `:116`) | Added `KEY_NAME_TO_CODE` mapping (e.g. `"w" -> KEY_W`) and an `_is_input_pressed_by_name()` helper; both call sites now use it instead of passing the String directly |
+| 2 | `WARNING: Godot 3.x SpatialMaterial remapped parameter not found: transparency_alpha_use_alpha` / `depth_draw_alpha` (`assets/materials/glass.tres`) | Removed the `transparency_alpha_use_alpha = true` and `depth_draw_alpha = 1` lines |
+
+Validation: new checker `/tmp/check-input-fix.js` (RED: 5 problems; GREEN: OK), plus all existing checkers (`check-godot-parse.js`, `check-gdscript.js`, `check-scenes.js`, `check-refs.js`, `check_tscn_refs.js`).
+
+Row 1 fix also covers mouse buttons: `mouse_left`/`mouse_right` (used by the `fire`/`aim` actions) are now handled via `MOUSE_NAME_TO_BUTTON` + `Input.is_mouse_button_pressed()`, so no key in `INPUT_MAP` is passed as a String to `Input.is_key_pressed`.
