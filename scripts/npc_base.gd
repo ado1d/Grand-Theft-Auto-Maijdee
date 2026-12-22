@@ -86,8 +86,5 @@ func is_night() -> bool:
 	var tod: float = world_time.get_time_of_day()
 	return tod < 6.0 or tod > 18.0
 
-func set_global_position(pos: Vector3) -> void:
-	global_position = pos
-
 func set_waypoint(target: Vector3) -> void:
 	waypoint = target

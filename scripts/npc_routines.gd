@@ -30,7 +30,7 @@ func _spawn_npcs() -> void:
 		parent.add_child(npc)
 		if npc is NpcBase:
 			var base_npc = npc as NpcBase
-			base_npc.set_global_position(data.get("position", Vector3.ZERO))
+			base_npc.global_position = data.get("position", Vector3.ZERO)
 			base_npc.set_waypoint(data.get("position", Vector3.ZERO))
 		if data.get("type", "") == "shopkeeper":
 			var shop_root = get_node_or_null("/root/Main/ShopInteraction")
