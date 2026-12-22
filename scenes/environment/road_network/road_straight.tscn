@@ -15,7 +15,6 @@ size = Vector3(0.5, 20, 0)
 albedo_color = Color(1, 1, 1, 1)
 roughness = 0.5
 metallic = 0.0
-use_specular_ambient_occlusion = false
 
 [node name="RoadStraight" type="StaticBody3D"]
 collision_layer = 1
