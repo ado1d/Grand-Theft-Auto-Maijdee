@@ -1,8 +1,10 @@
 [gd_scene load_steps=6 format=3 id="uid://window-piece-scene"]
 
 [sub_resource type="BoxMesh" id="window_mesh"]
+size = Vector3(4, 3, 2)
 
 [sub_resource type="PlaneMesh" id="glass_mesh"]
+size = Vector3(8, 20, 0)
 
 [sub_resource type="StandardMaterial3D" id="concrete_material"]
 

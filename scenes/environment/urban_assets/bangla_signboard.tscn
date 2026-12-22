@@ -1,6 +1,7 @@
 [gd_scene load_steps=4 format=3 id="uid://bangla-signboard-scene"]
 
 [sub_resource type="BoxMesh" id="signboard_mesh"]
+size = Vector3(4, 3, 2)
 
 [sub_resource type="StandardMaterial3D" id="metal_material"]
 
