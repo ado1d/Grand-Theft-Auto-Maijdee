@@ -1,18 +1,18 @@
 [gd_scene load_steps=4 format=3 id="uid://bangla-signboard-scene"]
 
-[sub_resource type="BoxMesh" id="uid://signboard-mesh"]
+[sub_resource type="BoxMesh" id="signboard_mesh"]
 
-[sub_resource type="StandardMaterial3D" id="uid://metal-material"]
+[sub_resource type="StandardMaterial3D" id="metal_material"]
 
-[sub_resource type="BoxShape3D" id="uid://signboard-collision"]
+[sub_resource type="BoxShape3D" id="signboard_collision"]
 
 [node name="BanglaSignboard" type="StaticBody3D"]
 collision_layer = 1
 collision_mask = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("uid://signboard-mesh")
-material_override = SubResource("uid://metal-material")
+mesh = SubResource("signboard_mesh")
+material_override = SubResource("metal_material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("uid://signboard-collision")
+shape = SubResource("signboard_collision")

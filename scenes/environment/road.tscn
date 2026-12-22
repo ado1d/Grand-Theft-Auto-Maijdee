@@ -1,20 +1,20 @@
 [gd_scene load_steps=4 format=3 id="uid://road-scene"]
 
-[sub_resource type="PlaneMesh" id="uid://road-mesh"]
+[sub_resource type="PlaneMesh" id="road_mesh"]
 
-[sub_resource type="StandardMaterial3D" id="uid://asphalt-material"]
+[sub_resource type="StandardMaterial3D" id="asphalt_material"]
 
-[sub_resource type="BoxShape3D" id="uid://road-collision"]
+[sub_resource type="BoxShape3D" id="road_collision"]
 
 [node name="Road" type="StaticBody3D"]
 collision_layer = 1
 collision_mask = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("uid://road-mesh")
-material_override = SubResource("uid://asphalt-material")
+mesh = SubResource("road_mesh")
+material_override = SubResource("asphalt_material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("uid://road-collision")
+shape = SubResource("road_collision")
 
 [node name="RoadMarkings" type="Node3D" parent="."]

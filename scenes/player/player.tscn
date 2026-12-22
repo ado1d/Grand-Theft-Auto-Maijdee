@@ -1,25 +1,25 @@
 [gd_scene load_steps=4 format=3 id="uid://player-scene"]
 
-[sub_resource type="CapsuleShape3D" id="uid://capsule-shape"]
+[sub_resource type="CapsuleShape3D" id="capsule_shape"]
 
-[sub_resource type="Texture2D" id="uid://player-texture"]
+[sub_resource type="Texture2D" id="player_texture"]
 
-[sub_resource type="AudioStream" id="uid://footstep-sound"]
+[sub_resource type="AudioStream" id="footstep_sound"]
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 1
 collision_mask = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("uid://capsule-shape")
+shape = SubResource("capsule_shape")
 translation = Vector3(0, 1, 0)
 
 [node name="Sprite3D" type="Sprite3D" parent="."]
-texture = SubResource("uid://player-texture")
+texture = SubResource("player_texture")
 scale = Vector3(0.5, 0.5, 0.5)
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
-stream = SubResource("uid://footstep-sound")
+stream = SubResource("footstep_sound")
 
 [node name="CameraMount" type="Marker3D" parent="."]
 translation = Vector3(0, 1.6, 0)

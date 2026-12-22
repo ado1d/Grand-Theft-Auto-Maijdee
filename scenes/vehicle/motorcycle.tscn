@@ -1,17 +1,17 @@
 [gd_scene load_steps=4 format=3 id="uid://motorcycle-scene"]
 
-[sub_resource type="BoxShape3D" id="uid://motorcycle-collision"]
+[sub_resource type="BoxShape3D" id="motorcycle_collision"]
 
-[sub_resource type="BoxMesh" id="uid://motorcycle-mesh"]
+[sub_resource type="BoxMesh" id="motorcycle_mesh"]
 
-[sub_resource type="StandardMaterial3D" id="uid://motorcycle-material"]
+[sub_resource type="StandardMaterial3D" id="motorcycle_material"]
 
 [node name="Motorcycle" type="VehicleBody3D"]
 collision_layer = 4
 collision_mask = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("uid://motorcycle-collision")
+shape = SubResource("motorcycle_collision")
 
 [node name="Wheel1" type="VehicleWheel3D" parent="."]
 translation = Vector3(-0.5, 0.3, 0.8)
@@ -26,5 +26,5 @@ translation = Vector3(-0.5, 0.3, -0.5)
 translation = Vector3(0.5, 0.3, -0.5)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("uid://motorcycle-mesh")
-material_override = SubResource("uid://motorcycle-material")
+mesh = SubResource("motorcycle_mesh")
+material_override = SubResource("motorcycle_material")

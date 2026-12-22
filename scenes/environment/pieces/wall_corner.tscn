@@ -1,21 +1,21 @@
 [gd_scene load_steps=4 format=3 id="uid://wall-corner-scene"]
 
-[sub_resource type="BoxMesh" id="uid://corner-mesh"]
+[sub_resource type="BoxMesh" id="corner_mesh"]
 
-[sub_resource type="StandardMaterial3D" id="uid://concrete-material"]
+[sub_resource type="StandardMaterial3D" id="concrete_material"]
 
-[sub_resource type="BoxShape3D" id="uid://corner-collision"]
+[sub_resource type="BoxShape3D" id="corner_collision"]
 
 [node name="WallCorner" type="StaticBody3D"]
 collision_layer = 1
 collision_mask = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("uid://corner-mesh")
-material_override = SubResource("uid://concrete-material")
+mesh = SubResource("corner_mesh")
+material_override = SubResource("concrete_material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("uid://corner-collision")
+shape = SubResource("corner_collision")
 
 [node name="SnapPointFront" type="Marker3D" parent="."]
 translation = Vector3(2, 0, 2)
