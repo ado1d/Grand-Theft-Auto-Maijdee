@@ -129,3 +129,14 @@ Additional parse/load errors surfaced when the project was run, fixed:
 The `Parse error` messages at `scenes/environment/zone/city_center.tscn:21`, `scenes/environment/zone/open_world.tscn:13`, `scenes/environment/zone/outskirts.tscn:11`, and `scenes/main.tscn:42` were cascades of the road_network scene failures (those node lines `instance=ExtResource(...)` the road scenes), so they resolve once the road scenes parse.
 
 Validation: new checker `/tmp/check-godot-parse.js` (RED: 6 problems; GREEN: OK over all `.tscn`/`.gd` files), plus the existing checkers (`check-gdscript.js`, `check-scenes.js`, `check-refs.js`) and a `.tscn` SubResource/ExtResource reference consistency check.
+
+## Follow-up 2: Runtime load errors (material remap, class lookup, parent paths)
+
+Errors surfaced on the next run:
+
+| # | Error | Fix |
+|---|-------|-----|
+| 1 | `WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_specular_ambient_occlusion` (8 `assets/materials/*.tres` + `scenes/environment/road_network/road_straight.tscn`) | Removed the `use_specular_ambient_occlusion` lines (parameter does not exist in Godot 4 StandardMaterial3D) |
+| 2 | `ERROR: Cannot get class 'InputHandler'/'WorldTime'/'LODManager'/'EnvironmentStreaming'` | In `scenes/main.tscn`, the node headers no longer reference the global class names as `type=`; they now use `type="Node"` with the script attached via `script = ExtResource(...)` (the global class cache was missing) |
+| 3 | `WARNING: Parent path './StreetEnvironment/StaticBody3D_Ground' for node 'CollisionShape3D' has vanished` (`scenes/environment/street.tscn`) | Corrected `parent="StreetEnvironment/StaticBody3D_Ground"` to `parent="StaticBody3D_Ground"` |
+| 4 | `WARNING: Parent path './Chowrasta/CenterPlaza' for node 'CollisionShape3D' has vanished` (`scenes/environment/landmarks/chowrasta.tscn`) | Corrected `parent="Chowrasta/CenterPlaza"` to `parent="CenterPlaza"` |
