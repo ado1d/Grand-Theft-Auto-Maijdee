@@ -114,3 +114,18 @@ Additional GDScript validity fixes applied while repairing the Phase 4 scripts:
 - `scripts/main.gd`: Phase 4 system creation order fixed — `PolicePatrol`, `ShopInteraction`, then `NpcRoutineScheduler` (so NPC spawning finds the patrol/shop roots).
 - `scripts/traffic_ai.gd`: added `_process(delta)` so `update()` is no longer dead code.
 - `scripts/police_patrol.gd`: `update()` skips NPCs that are not `NpcBase` or not alive.
+
+## Follow-up Parse Errors (runtime Godot 4.8 output)
+
+Additional parse/load errors surfaced when the project was run, fixed:
+
+| # | Error | Fix |
+|---|-------|-----|
+| 1 | `Parse Error: Expected 3 arguments for constructor` (`scenes/environment/road_network/road_straight.tscn:4`, `road_straight.tscn:12`, `road_curve.tscn:4`, `road_intersection.tscn:4`) | Two-argument `Vector3(a, b)` calls (invalid: `Vector3` needs x, y, z) changed to three arguments with third component `0` |
+| 2 | `Required virtual method Texture2D::_get_height/_get_width must be overridden` (`scenes/player/player.tscn`) | Removed the abstract `Texture2D` sub_resource and its `texture = SubResource(...)` reference |
+| 3 | `AudioStream` sub_resource in `scenes/player/player.tscn` (abstract class, same instantiation failure class) | Removed the abstract `AudioStream` sub_resource and its `stream = SubResource(...)` reference; `load_steps` adjusted (4 -> 2) |
+| 4 | `The method "set_global_position()" overrides a method from native class "Node3D"` (`scripts/npc_base.gd:89`) | Removed the custom `set_global_position()` (Node3D already provides it); the caller in `scripts/npc_routines.gd` now assigns `base_npc.global_position` directly |
+
+The `Parse error` messages at `scenes/environment/zone/city_center.tscn:21`, `scenes/environment/zone/open_world.tscn:13`, `scenes/environment/zone/outskirts.tscn:11`, and `scenes/main.tscn:42` were cascades of the road_network scene failures (those node lines `instance=ExtResource(...)` the road scenes), so they resolve once the road scenes parse.
+
+Validation: new checker `/tmp/check-godot-parse.js` (RED: 6 problems; GREEN: OK over all `.tscn`/`.gd` files), plus the existing checkers (`check-gdscript.js`, `check-scenes.js`, `check-refs.js`) and a `.tscn` SubResource/ExtResource reference consistency check.
