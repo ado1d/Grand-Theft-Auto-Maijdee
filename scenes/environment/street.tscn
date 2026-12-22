@@ -11,5 +11,5 @@ translation = Vector3(0, 0, 0)
 
 [node name="StaticBody3D_Ground" type="StaticBody3D" parent="."]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StreetEnvironment/StaticBody3D_Ground"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D_Ground"]
 shape = SubResource("ground_shape")

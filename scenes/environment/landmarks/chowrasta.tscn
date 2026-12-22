@@ -7,5 +7,5 @@
 [node name="CenterPlaza" type="StaticBody3D" parent="."]
 translation = Vector3(0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Chowrasta/CenterPlaza"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CenterPlaza"]
 shape = SubResource("plaza_collision")
