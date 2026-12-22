@@ -31,6 +31,23 @@ const INPUT_MAP = {
 	"pause": ["escape", "joy_start"],
 }
 
+const KEY_NAME_TO_CODE = {
+	"w": KEY_W,
+	"s": KEY_S,
+	"a": KEY_A,
+	"d": KEY_D,
+	"shift": KEY_SHIFT,
+	"space": KEY_SPACE,
+	"escape": KEY_ESCAPE,
+	"e": KEY_E,
+	"f": KEY_F,
+}
+
+const MOUSE_NAME_TO_BUTTON = {
+	"mouse_left": MOUSE_BUTTON_LEFT,
+	"mouse_right": MOUSE_BUTTON_RIGHT,
+}
+
 var input_actions: Dictionary = {}
 var previous_states: Dictionary = {}
 var just_pressed_actions: Dictionary = {}
@@ -52,7 +69,7 @@ func _process(delta: float) -> void:
 				if joy_button >= 0 and Input.is_joy_button_pressed(0, joy_button):
 					is_pressed = true
 					break
-			elif Input.is_key_pressed(key):
+			elif _is_input_pressed_by_name(key):
 				is_pressed = true
 				break
 		# Detect just-pressed transition
@@ -82,6 +99,13 @@ func _joy_button_from_name(name: String) -> int:
 	}
 	return mapping.get(name, -1)
 
+func _is_input_pressed_by_name(key: String) -> bool:
+	if key.begins_with("mouse_"):
+		var button: int = MOUSE_NAME_TO_BUTTON.get(key, -1)
+		return button >= 0 and Input.is_mouse_button_pressed(button)
+	var key_code: int = KEY_NAME_TO_CODE.get(key, -1)
+	return key_code >= 0 and Input.is_key_pressed(key_code)
+
 func is_action_pressed(action_name: String) -> bool:
 	var keys = input_actions.get(action_name, [])
 	for key in keys:
@@ -89,7 +113,7 @@ func is_action_pressed(action_name: String) -> bool:
 			var joy_button = _joy_button_from_name(key)
 			if joy_button >= 0 and Input.is_joy_button_pressed(0, joy_button):
 				return true
-		elif Input.is_key_pressed(key):
+		elif _is_input_pressed_by_name(key):
 			return true
 	return false
 
