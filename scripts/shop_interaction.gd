@@ -9,7 +9,7 @@ var shopkeepers: Array = []
 var input_handler: InputHandler = null
 
 func _ready() -> void:
-	input_handler = get_node("/root/InputHandler")
+	input_handler = get_node("../InputHandler")
 
 func _process(delta: float) -> void:
 	if input_handler.is_action_just_pressed("interact"):

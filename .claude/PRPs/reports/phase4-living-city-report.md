@@ -170,3 +170,19 @@ Errors repeated every frame because `Input.is_action_just_pressed("interact")` i
 | 1 | `ERROR: The InputMap action "interact" doesn't exist.` (`scripts/shop_interaction.gd:11`) | `shop_interaction.gd` now gets the `InputHandler` via `get_node("/root/InputHandler")` (same pattern as `player_controller.gd`) and uses `input_handler.is_action_just_pressed("interact")` |
 
 Validation: new checker `/tmp/check-inputmap.js` (RED: shop_interaction.gd flagged; GREEN: OK), plus all existing checkers (`check-godot-parse.js`, `check-input-fix.js`, `check-gdscript.js`, `check-scenes.js`, `check-refs.js`, `check_tscn_refs.js`).
+
+## Follow-up 5: ShopInteraction path lookup and chunk positioning
+
+Runtime output (after the InputMap fix):
+
+```
+ERROR: Node not found: "/root/InputHandler" (absolute path attempted from "/root/Main/@Node@7).
+  at: (scene/main/node.cpp:1990)
+   at: _ready (res://scripts/shop_interaction.gd:12)
+```
+
+`shop_interaction.gd` was changed to `get_node("../InputHandler")` because ShopInteraction is a child of Main (like the other system nodes), so the relative path resolves to Main/InputHandler.
+
+Also, `environment_streaming_enhanced.gd:_load_chunk` set `chunk_instance.global_position = origin` before `add_child(chunk_instance)`, which triggered `Condition "!is_inside_tree()" is true. Returning: Transform3D()`. The assignment now happens after `add_child`.
+
+Validation: all existing checkers still pass (`check-godot-parse.js`, `check-input-fix.js`, `check-gdscript.js`, `check-scenes.js`, `check-refs.js`, `check_tscn_refs.js`, plus the new `check-inputmap.js`).

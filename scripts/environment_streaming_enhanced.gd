@@ -63,8 +63,8 @@ func _load_chunk(chunk_x: int, chunk_z: int) -> void:
 	var chunk_instance = null
 	if _chunk_scenes.has(zone):
 		chunk_instance = _chunk_scenes[zone].instantiate()
-		chunk_instance.global_position = origin
 		add_child(chunk_instance)
+		chunk_instance.global_position = origin
 	
 	chunks[key] = {
 		"origin": origin,
