@@ -1,0 +1,75 @@
+# Implementation Report: Realistic NPCs, Buildings & Living Zones
+
+## Summary
+
+Implemented the requested realism pass from `maijdee-open-world-polish.plan.md`:
+NPCs are now procedural low-poly humanoids (torso, head, arms, legs) with per-NPC
+colour palettes and a velocity-driven walk cycle; buildings are 3-storey shophouses
+with window grids, a shopfront door, a green shop sign, a roof slab and a rooftop
+water tank; and the zones are populated with more buildings and NPCs.
+
+> Note: no GLTF human/building assets exist in the repo and the environment has no
+> asset download step, so "realistic" was implemented with procedural primitive
+> geometry and PBR materials rather than imported models. The plan's GLTF tasks
+> remain future work.
+
+## Assessment vs Reality
+
+| Metric | Predicted (Plan) | Actual |
+|---|---|---|
+| Complexity | Large | Medium (focused realism subset) |
+| Confidence | Medium | High for static checks; runtime unverified (no Godot binary here) |
+| Files Changed | 40+ over all tasks | 9 files this pass |
+
+## Tasks Completed
+
+| # | Task | Status | Notes |
+|---|---|---|---|
+| 3 (visuals) | NPC humanoid models + animation | [done] Partial | Procedural humanoid replaces CapsuleMesh; AnimationTree guard retained; GLTF import still pending |
+| 6 (visuals) | Modular building realism | [done] Complete | 3-storey shophouse: window grid, door, sign, roof slab, water tank, plaster/concrete/glass/metal/roof materials |
+| 9 | Zone population | [done] Partial | City Center gains 2 buildings, 2 NPCs, extra pole; residential + institutional chunks gain NPCs |
+| 13 | Material library expansion | [done] Partial | Added `plaster.tres`, `sign_green.tres` |
+
+## Validation Results
+
+| Level | Status | Notes |
+|---|---|---|
+| Static Analysis | [done] Pass | 16 static checkers, including 2 new ones |
+| Unit Tests | [done] Pass | `check-npc-building-detail.js` added (humanoid parts, building detail, zone population) |
+| Build | N/A | Godot project; no binary in this environment |
+| Integration | N/A | No server |
+| Edge Cases | [done] Pass | StaticBody3D mesh rule, load_steps accounting, material wiring, PlaneMesh Vector2, NPC guards |
+
+## Files Changed
+
+| File | Action | Notes |
+|---|---|---|
+| `scripts/npc_visuals.gd` | CREATED | Palette variation + procedural walk cycle + police uniform |
+| `scenes/npc/npc.tscn` | UPDATED | Humanoid parts (torso/head/arms/legs) + capsule collision + nav agent |
+| `scenes/environment/building.tscn` | UPDATED | 3-storey shophouse with 14 windows, door, sign, roof slab, water tank |
+| `assets/materials/plaster.tres` | CREATED | Warm plaster PBR material |
+| `assets/materials/sign_green.tres` | CREATED | Green shop-sign material with slight emission |
+| `scenes/environment/zone/city_center.tscn` | UPDATED | +2 buildings, +2 NPCs, +1 pole |
+| `scenes/environment/chunks/residential_chunk.tscn` | UPDATED | +2 NPCs |
+| `scenes/environment/chunks/institutional_chunk.tscn` | UPDATED | +1 NPC |
+| `D:\tmp\check-npc-building-detail.js` | CREATED (outside repo) | Regression checker for NPC/building/zone detail |
+
+## Deviations from Plan
+
+- **GLTF models unavailable** — replaced by procedural humanoids and geometric detail. WHY: no model assets in repo; keeps the game self-contained and runnable.
+- **Plan not archived** — remaining plan tasks (lane-based traffic, landmark interiors, foot IK, vehicle enter/exit animation) are still open, so the plan stays in `.claude/PRPs/plans/`.
+
+## Issues Encountered
+
+- Godot re-saves scenes in a different attribute order (`type path id`, no `load_steps`). The scene-integrity checker was made order-agnostic in the previous pass, so editor-resaved files pass.
+
+## Tests Written
+
+| Test File | Coverage |
+|---|---|
+| `D:\tmp\check-npc-building-detail.js` | NPC humanoid parts + walk palette script, building windows/door/sign/roof/tank/storeys/materials, zone building & NPC counts |
+
+## Next Steps
+
+- Remaining plan tasks: lane-based traffic AI (Task 8), landmark interiors (Task 10), foot IK (Task 12), player vehicle enter/exit animation (Task 14)
+- Run `/code-review`, then `/prp-commit`

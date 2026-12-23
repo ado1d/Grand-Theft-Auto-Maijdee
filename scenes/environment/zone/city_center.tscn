@@ -49,3 +49,18 @@ translation = Vector3(8, 0, 0)
 
 [node name="NpcPedestrian" parent="." instance=ExtResource("uid://npc-scene")]
 translation = Vector3(0, 0, 15)
+
+[node name="CityShop2" parent="." instance=ExtResource("uid://building-scene")]
+translation = Vector3(-10, 0, 8)
+
+[node name="CityShop3" parent="." instance=ExtResource("uid://building-scene")]
+translation = Vector3(10, 0, -14)
+
+[node name="NpcPedestrian2" parent="." instance=ExtResource("uid://npc-scene")]
+translation = Vector3(-4, 0, 12)
+
+[node name="NpcPedestrian3" parent="." instance=ExtResource("uid://npc-scene")]
+translation = Vector3(6, 0, 18)
+
+[node name="ElectricPole3" parent="." instance=ExtResource("uid://electric-pole-scene")]
+translation = Vector3(-10, 0, -12)
