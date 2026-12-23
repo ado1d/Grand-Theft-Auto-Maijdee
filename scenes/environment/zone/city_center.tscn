@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 id="uid://city-center-scene"]
+[gd_scene load_steps=12 format=3 id="uid://city-center-scene"]
 
 [ext_resource type="PackedScene" id="uid://road-straight-scene" path="res://scenes/environment/road_network/road_straight.tscn"]
 
@@ -19,6 +19,8 @@
 [ext_resource type="PackedScene" id="uid://npc-scene" path="res://scenes/npc/npc.tscn"]
 
 [ext_resource type="PackedScene" id="uid://cable-span-scene" path="res://scenes/environment/urban_assets/cable_span.tscn"]
+
+[ext_resource type="PackedScene" id="uid://bus-terminal-interior-scene" path="res://scenes/interiors/bus_terminal_interior.tscn"]
 
 [node name="CityCenterZone" type="Node3D"]
 
@@ -73,3 +75,6 @@ translation = Vector3(0, 5.2, 0)
 [node name="CableSpan2" parent="." instance=ExtResource("uid://cable-span-scene")]
 translation = Vector3(8, 5.0, 0)
 rotation = Vector3(0, 1.5708, 0)
+
+[node name="BusTerminalInterior" parent="." instance=ExtResource("uid://bus-terminal-interior-scene")]
+translation = Vector3(0, -60, 0)

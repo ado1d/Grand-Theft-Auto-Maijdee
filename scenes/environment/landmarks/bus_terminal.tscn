@@ -1,12 +1,16 @@
-[gd_scene load_steps=4 format=3 id="uid://bus-terminal-scene"]
+[gd_scene load_steps=6 format=3 id="uid://bus-terminal-scene"]
 
 [ext_resource type="StandardMaterial3D" id="concrete_material" path="res://assets/materials/concrete.tres"]
+[ext_resource type="Script" id="uid://door-interaction-script" path="res://scripts/door_interaction.gd"]
 
 [sub_resource type="BoxMesh" id="terminal_mesh"]
 size = Vector3(4, 3, 2)
 
 [sub_resource type="BoxShape3D" id="terminal_collision"]
 size = Vector3(4, 3, 2)
+
+[sub_resource type="BoxShape3D" id="entrance_shape"]
+size = Vector3(2.4, 2.4, 0.8)
 
 [node name="BusTerminal" type="StaticBody3D"]
 collision_layer = 1
@@ -18,3 +22,12 @@ material_override = ExtResource("concrete_material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("terminal_collision")
+
+[node name="Entrance" type="Area3D" parent="."]
+script = ExtResource("uid://door-interaction-script")
+target_position = Vector3(0, -59.9, 3.5)
+cooldown_seconds = 1.5
+translation = Vector3(0, 1.2, 2.4)
+
+[node name="EntranceShape" type="CollisionShape3D" parent="Entrance"]
+shape = SubResource("entrance_shape")

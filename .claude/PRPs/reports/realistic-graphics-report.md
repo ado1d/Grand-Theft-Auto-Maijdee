@@ -101,6 +101,22 @@ User-supplied `pedestrian.glb`, `pedestrian_blue.glb`, `pedestrian_olive.glb`
   clips and skins, that the character scene lists the variants, and that the script
   plays both clips.
 
+## Interiors, Doors & Traffic Lights (added later)
+
+- **Task 10 — enterable landmark**: `scenes/interiors/bus_terminal_interior.tscn`
+  (floor, four walls, ceiling, counter, benches, lamp, exit trigger) is instanced under
+  City Center at y = −60. `scripts/door_interaction.gd` (`DoorTeleporter`) teleports the
+  player on body-enter with a cooldown; the Bus Terminal entrance warps inside and the
+  interior exit warps back to the street.
+- **Task 8 remainder — traffic lights**: `scripts/traffic_light.gd` cycles
+  green/yellow/red with emissive bulbs and joins the `traffic_lights` group;
+  `traffic_light.tscn` replaces the four static boxes at the intersection;
+  `traffic_ai.gd` now stops vehicles approaching a red light (`stop_distance` 14 m).
+- New checker `D:\tmp\check-interiors-lights.js`.
+
+Remaining plan items: foot IK (Task 12 — needs bone-level IK nodes) and a player
+vehicle enter/exit animation (Task 14 — our vehicles have no door clips).
+
 ## Deviations from Plan
 
 - **Image-model texture generation unavailable** ("Insufficient credits") — replaced with a Node/zlib procedural generator producing tileable PNGs. WHAT: Task 1 method changed. WHY: no credits for the image provider.

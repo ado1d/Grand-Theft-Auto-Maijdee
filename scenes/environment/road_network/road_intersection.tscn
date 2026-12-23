@@ -1,9 +1,11 @@
-[gd_scene load_steps=10 format=3 id="uid://road-intersection-scene"]
+[gd_scene load_steps=11 format=3 id="uid://road-intersection-scene"]
 
 [ext_resource type="StandardMaterial3D" id="asphalt_material" path="res://assets/materials/asphalt.tres"]
 [ext_resource type="StandardMaterial3D" id="road_markings_white" path="res://assets/materials/road_markings_white.tres"]
 [ext_resource type="StandardMaterial3D" id="road_markings_yellow" path="res://assets/materials/road_markings_yellow.tres"]
 [ext_resource type="StandardMaterial3D" id="traffic_light_material" path="res://assets/materials/metal.tres"]
+
+[ext_resource type="PackedScene" id="uid://traffic-light-scene" path="res://scenes/environment/road_network/traffic_light.tscn"]
 
 [sub_resource type="PlaneMesh" id="intersection_mesh"]
 size = Vector2(20, 20)
@@ -82,28 +84,20 @@ rotation = Vector3(0, 1.5708, 0)
 
 [node name="TrafficLights" type="Node3D" parent="."]
 
-[node name="LightNorth" type="MeshInstance3D" parent="TrafficLights"]
-mesh = SubResource("traffic_light_mesh")
-material_override = ExtResource("traffic_light_material")
-translation = Vector3(-3, 3, -8)
-
-[node name="LightSouth" type="MeshInstance3D" parent="TrafficLights"]
-mesh = SubResource("traffic_light_mesh")
-material_override = ExtResource("traffic_light_material")
-translation = Vector3(3, 3, 8)
+[node name="LightNorth" parent="TrafficLights" instance=ExtResource("uid://traffic-light-scene")]
+translation = Vector3(-3, 0, -8)
 rotation = Vector3(0, 3.14159, 0)
 
-[node name="LightEast" type="MeshInstance3D" parent="TrafficLights"]
-mesh = SubResource("traffic_light_mesh")
-material_override = ExtResource("traffic_light_material")
-translation = Vector3(8, 3, 3)
-rotation = Vector3(0, -1.5708, 0)
+[node name="LightSouth" parent="TrafficLights" instance=ExtResource("uid://traffic-light-scene")]
+translation = Vector3(3, 0, 8)
 
-[node name="LightWest" type="MeshInstance3D" parent="TrafficLights"]
-mesh = SubResource("traffic_light_mesh")
-material_override = ExtResource("traffic_light_material")
-translation = Vector3(-8, 3, -3)
+[node name="LightEast" parent="TrafficLights" instance=ExtResource("uid://traffic-light-scene")]
+translation = Vector3(8, 0, 3)
 rotation = Vector3(0, 1.5708, 0)
+
+[node name="LightWest" parent="TrafficLights" instance=ExtResource("uid://traffic-light-scene")]
+translation = Vector3(-8, 0, -3)
+rotation = Vector3(0, -1.5708, 0)
 
 [node name="SnapPointNorth" type="Marker3D" parent="."]
 translation = Vector3(0, 0, -10)

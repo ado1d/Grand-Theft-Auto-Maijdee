@@ -9,6 +9,7 @@ const MOTORCYCLE_SCENE: PackedScene = preload("res://scenes/vehicle/motorcycle.t
 
 @export var traffic_speed: float = 8.0
 @export var waypoint_radius: float = 2.0
+@export var stop_distance: float = 14.0
 
 # Two opposing lane loops around the main road (x = +2 north, x = -2 south).
 const ROUTES: Array = [
@@ -67,6 +68,11 @@ func update_vehicle(vehicle: Node, delta: float) -> void:
 	if to_target.length() < 0.01:
 		return
 
+	# Obey red lights: stop when approaching a red signal.
+	if _should_stop(node):
+		node.linear_velocity = Vector3(0.0, node.linear_velocity.y, 0.0)
+		return
+
 	var direction := to_target.normalized()
 	node.linear_velocity = Vector3(
 		direction.x * traffic_speed,
@@ -74,6 +80,13 @@ func update_vehicle(vehicle: Node, delta: float) -> void:
 		direction.z * traffic_speed
 	)
 	node.rotation.y = lerp_angle(node.rotation.y, atan2(direction.x, direction.z), 3.0 * delta)
+
+func _should_stop(node: VehicleBody3D) -> bool:
+	for light in get_tree().get_nodes_in_group("traffic_lights"):
+		if light is TrafficLight and light.is_red():
+			if node.global_position.distance_to(light.global_position) < stop_distance:
+				return true
+	return false
 
 func update(delta: float) -> void:
 	for vehicle in vehicle_nodes:
