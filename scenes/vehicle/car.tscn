@@ -12,6 +12,7 @@ size = Vector3(4, 3, 2)
 [node name="Car" type="VehicleBody3D"]
 script = ExtResource("uid://vehicle-physics-script")
 vehicle_type = "car"
+mass = 1000.0
 collision_layer = 4
 collision_mask = 1
 
@@ -20,35 +21,39 @@ shape = SubResource("car_collision")
 
 [node name="WheelFL" type="VehicleWheel3D" parent="."]
 translation = Vector3(-0.9, 0.4, 1.1)
+use_as_steering = true
 suspension_stiffness = 35.0
-suspension_damping = 4.5
+damping_compression = 0.3
+damping_relaxation = 0.5
 suspension_travel = 0.3
-radius = 0.35
-width = 0.2
+wheel_radius = 0.35
 
 [node name="WheelFR" type="VehicleWheel3D" parent="."]
 translation = Vector3(0.9, 0.4, 1.1)
+use_as_steering = true
 suspension_stiffness = 35.0
-suspension_damping = 4.5
+damping_compression = 0.3
+damping_relaxation = 0.5
 suspension_travel = 0.3
-radius = 0.35
-width = 0.2
+wheel_radius = 0.35
 
 [node name="WheelRL" type="VehicleWheel3D" parent="."]
 translation = Vector3(-0.9, 0.4, -1.1)
+use_as_traction = true
 suspension_stiffness = 35.0
-suspension_damping = 4.5
+damping_compression = 0.3
+damping_relaxation = 0.5
 suspension_travel = 0.3
-radius = 0.35
-width = 0.2
+wheel_radius = 0.35
 
 [node name="WheelRR" type="VehicleWheel3D" parent="."]
 translation = Vector3(0.9, 0.4, -1.1)
+use_as_traction = true
 suspension_stiffness = 35.0
-suspension_damping = 4.5
+damping_compression = 0.3
+damping_relaxation = 0.5
 suspension_travel = 0.3
-radius = 0.35
-width = 0.2
+wheel_radius = 0.35
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("car_mesh")

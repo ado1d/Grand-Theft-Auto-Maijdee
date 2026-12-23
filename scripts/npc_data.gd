@@ -3,6 +3,8 @@ class_name NpcData
 
 # Sample NPC data for Phase 4 (Living City)
 
+const NPC_SCENE: PackedScene = preload("res://scenes/npc/npc.tscn")
+
 const SAMPLE_NPCS: Array = [
 	{ "id": "ped1", "type": "pedestrian", "position": Vector3(4, 0, 4) },
 	{ "id": "ped2", "type": "pedestrian", "position": Vector3(6, 0, -2) },
@@ -13,6 +15,6 @@ const SAMPLE_NPCS: Array = [
 ]
 
 static func create_instance(data: Dictionary) -> Node:
-	var npc: Node = PedestrianAI.new()
+	var npc: Node = NPC_SCENE.instantiate()
 	npc.name = data.get("id", "Npc")
 	return npc

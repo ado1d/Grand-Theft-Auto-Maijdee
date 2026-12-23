@@ -15,7 +15,7 @@ var current_waypoint: Vector3 = Vector3.ZERO
 func _ready() -> void:
 	navigation_agent = get_node_or_null("NavigationAgent3D") as NavigationAgent3D
 	if not navigation_agent:
-		push_error("PedestrianAI: NavigationAgent3D not found")
+		push_warning("PedestrianAI: NavigationAgent3D not found; using direct movement")
 	
 	# Set navigation agent properties
 	if navigation_agent:
@@ -47,11 +47,9 @@ func _physics_process(delta: float) -> void:
 		NpcState.FIGHTING:
 			# Combat movement - handled by combat system
 			_face_waypoint(delta)
-		NpcState.INVESTIGATING:
-			_move_along_path(delta, walk_speed * 0.5)
 		_:
 			# IDLE or unknown - stay in place
-			velocity = Vector3(velocity.x, velocity.y, velocity.z)
+			velocity = Vector3.ZERO
 	
 	# Update locomotion blend speed for animation
 	if anim_sync:
@@ -61,7 +59,19 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _move_along_path(delta: float, target_speed: float) -> void:
-	if not navigation_agent or not navigation_agent.is_navigation_finished():
+	# Fallback when no NavigationAgent3D is present: walk straight to waypoint.
+	if navigation_agent == null:
+		var direct_dir = global_position.direction_to(current_waypoint)
+		direct_dir.y = 0.0
+		if direct_dir.length() > 0.01:
+			velocity = Vector3(direct_dir.x * target_speed, velocity.y, direct_dir.z * target_speed)
+			var direct_rot = atan2(direct_dir.x, direct_dir.z)
+			rotation.y = lerp_angle(rotation.y, direct_rot, 10.0 * delta)
+		else:
+			velocity = Vector3.ZERO
+		return
+	
+	if not navigation_agent.is_navigation_finished():
 		# Get next path position from NavigationAgent3D
 		var next_pos = navigation_agent.get_next_path_position()
 		if next_pos != Vector3.ZERO:
@@ -74,6 +84,7 @@ func _move_along_path(delta: float, target_speed: float) -> void:
 				rotation.y = lerp_angle(rotation.y, target_rot, 10.0 * delta)
 	else:
 		# Reached destination
+		velocity = Vector3.ZERO
 		if state == NpcState.RETURNING:
 			set_idle()
 		elif state == NpcState.WALKING:

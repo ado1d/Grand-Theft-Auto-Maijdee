@@ -22,7 +22,7 @@ var max_health: float = 100.0
 var driver: Node3D = null
 
 func _ready() -> void:
-	input_handler = get_node("/root/Main/InputHandler")
+	input_handler = get_node_or_null("/root/Main/InputHandler") as InputHandler
 	
 	# Configure wheels based on vehicle type
 	if vehicle_type == "motorcycle":

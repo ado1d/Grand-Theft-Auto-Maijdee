@@ -12,6 +12,7 @@ size = Vector3(2.5, 1.5, 1.2)
 [node name="Motorcycle" type="VehicleBody3D"]
 script = ExtResource("uid://vehicle-physics-script")
 vehicle_type = "motorcycle"
+mass = 250.0
 collision_layer = 4
 collision_mask = 1
 
@@ -20,19 +21,21 @@ shape = SubResource("motorcycle_collision")
 
 [node name="WheelF" type="VehicleWheel3D" parent="."]
 translation = Vector3(0.0, 0.3, 0.8)
+use_as_steering = true
 suspension_stiffness = 40.0
-suspension_damping = 5.0
+damping_compression = 0.3
+damping_relaxation = 0.5
 suspension_travel = 0.25
-radius = 0.3
-width = 0.15
+wheel_radius = 0.3
 
 [node name="WheelR" type="VehicleWheel3D" parent="."]
 translation = Vector3(0.0, 0.3, -0.7)
+use_as_traction = true
 suspension_stiffness = 40.0
-suspension_damping = 5.0
+damping_compression = 0.3
+damping_relaxation = 0.5
 suspension_travel = 0.25
-radius = 0.3
-width = 0.15
+wheel_radius = 0.3
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("motorcycle_mesh")

@@ -39,7 +39,7 @@ var shake_timer: float = 0.0
 var rng: RandomNumberGenerator = null
 
 func _ready() -> void:
-	input_handler = get_node("/root/Main/InputHandler")
+	input_handler = get_node_or_null("/root/Main/InputHandler") as InputHandler
 	if target == null:
 		target = get_node_or_null("../Player")
 	

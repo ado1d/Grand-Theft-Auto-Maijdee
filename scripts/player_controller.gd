@@ -38,11 +38,10 @@ var jump_buffer_timer: float = 0.0
 var anim_sync: PlayerAnimSync = null
 
 func _ready() -> void:
-	input_handler = get_node("/root/Main/InputHandler")
+	input_handler = get_node_or_null("/root/Main/InputHandler") as InputHandler
 	camera = get_node_or_null("../Camera3D")
 	
 	# Configure CharacterBody3D built-in physics properties
-	step_height = step_height
 	floor_max_angle = deg_to_rad(floor_max_angle_deg)
 	
 	# Setup animation sync
@@ -51,6 +50,8 @@ func _ready() -> void:
 		anim_sync = PlayerAnimSync.new(anim_tree)
 
 func _physics_process(delta: float) -> void:
+	if input_handler == null:
+		return
 	if current_vehicle != null:
 		# In vehicle - sync animation if needed
 		if anim_sync and anim_sync.is_in_state("VehicleEnter"):
@@ -192,6 +193,8 @@ func _update_animation_state(move_direction: Vector3) -> void:
 		anim_sync.set_locomotion_speed(walk_speed)
 
 func _on_interact() -> void:
+	if camera == null:
+		return
 	print("Interact pressed")
 	var space_state = get_world_3d().direct_space_state
 	var from = global_position + Vector3(0, 1, 0)
