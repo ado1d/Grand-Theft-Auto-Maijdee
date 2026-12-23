@@ -1,31 +1,38 @@
-[gd_scene load_steps=4 format=3 id="uid://motorcycle-scene"]
+[gd_scene load_steps=5 format=3 id="uid://motorcycle-scene"]
 
+[ext_resource type="Script" id="uid://vehicle-physics-script" path="res://scripts/vehicle_physics.gd"]
 [ext_resource type="StandardMaterial3D" id="motorcycle_material" path="res://assets/materials/motorcycle.tres"]
 
 [sub_resource type="BoxShape3D" id="motorcycle_collision"]
-size = Vector3(4, 3, 2)
+size = Vector3(2.5, 1.5, 1.2)
 
 [sub_resource type="BoxMesh" id="motorcycle_mesh"]
-size = Vector3(4, 3, 2)
+size = Vector3(2.5, 1.5, 1.2)
 
 [node name="Motorcycle" type="VehicleBody3D"]
+script = ExtResource("uid://vehicle-physics-script")
+vehicle_type = "motorcycle"
 collision_layer = 4
 collision_mask = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("motorcycle_collision")
 
-[node name="Wheel1" type="VehicleWheel3D" parent="."]
-translation = Vector3(-0.5, 0.3, 0.8)
+[node name="WheelF" type="VehicleWheel3D" parent="."]
+translation = Vector3(0.0, 0.3, 0.8)
+suspension_stiffness = 40.0
+suspension_damping = 5.0
+suspension_travel = 0.25
+radius = 0.3
+width = 0.15
 
-[node name="Wheel2" type="VehicleWheel3D" parent="."]
-translation = Vector3(0.5, 0.3, 0.8)
-
-[node name="Wheel3" type="VehicleWheel3D" parent="."]
-translation = Vector3(-0.5, 0.3, -0.5)
-
-[node name="Wheel4" type="VehicleWheel3D" parent="."]
-translation = Vector3(0.5, 0.3, -0.5)
+[node name="WheelR" type="VehicleWheel3D" parent="."]
+translation = Vector3(0.0, 0.3, -0.7)
+suspension_stiffness = 40.0
+suspension_damping = 5.0
+suspension_travel = 0.25
+radius = 0.3
+width = 0.15
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("motorcycle_mesh")

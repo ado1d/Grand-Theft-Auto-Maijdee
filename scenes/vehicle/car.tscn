@@ -1,5 +1,6 @@
-[gd_scene load_steps=4 format=3 id="uid://car-scene"]
+[gd_scene load_steps=5 format=3 id="uid://car-scene"]
 
+[ext_resource type="Script" id="uid://vehicle-physics-script" path="res://scripts/vehicle_physics.gd"]
 [ext_resource type="StandardMaterial3D" id="car_material" path="res://assets/materials/car.tres"]
 
 [sub_resource type="BoxShape3D" id="car_collision"]
@@ -9,6 +10,8 @@ size = Vector3(4, 3, 2)
 size = Vector3(4, 3, 2)
 
 [node name="Car" type="VehicleBody3D"]
+script = ExtResource("uid://vehicle-physics-script")
+vehicle_type = "car"
 collision_layer = 4
 collision_mask = 1
 
@@ -17,15 +20,35 @@ shape = SubResource("car_collision")
 
 [node name="WheelFL" type="VehicleWheel3D" parent="."]
 translation = Vector3(-0.9, 0.4, 1.1)
+suspension_stiffness = 35.0
+suspension_damping = 4.5
+suspension_travel = 0.3
+radius = 0.35
+width = 0.2
 
 [node name="WheelFR" type="VehicleWheel3D" parent="."]
 translation = Vector3(0.9, 0.4, 1.1)
+suspension_stiffness = 35.0
+suspension_damping = 4.5
+suspension_travel = 0.3
+radius = 0.35
+width = 0.2
 
 [node name="WheelRL" type="VehicleWheel3D" parent="."]
 translation = Vector3(-0.9, 0.4, -1.1)
+suspension_stiffness = 35.0
+suspension_damping = 4.5
+suspension_travel = 0.3
+radius = 0.35
+width = 0.2
 
 [node name="WheelRR" type="VehicleWheel3D" parent="."]
 translation = Vector3(0.9, 0.4, -1.1)
+suspension_stiffness = 35.0
+suspension_damping = 4.5
+suspension_travel = 0.3
+radius = 0.35
+width = 0.2
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("car_mesh")
