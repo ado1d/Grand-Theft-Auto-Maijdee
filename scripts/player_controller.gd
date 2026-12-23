@@ -14,10 +14,12 @@ class_name PlayerController
 @export var friction: float = 8.0
 
 # Physics polish
-@export var step_height: float = 0.3
-@export var floor_max_angle: float = 45.0
 @export var coyote_time: float = 0.1
 @export var jump_buffer_time: float = 0.15
+
+# Physics polish (built-in CharacterBody3D properties set in _ready)
+var step_height: float = 0.3
+var floor_max_angle_deg: float = 45.0
 
 var is_sprinting: bool = false
 var is_grounded: bool = false
@@ -39,9 +41,9 @@ func _ready() -> void:
 	input_handler = get_node("/root/Main/InputHandler")
 	camera = get_node_or_null("../Camera3D")
 	
-	# Configure CharacterBody3D physics properties
+	# Configure CharacterBody3D built-in physics properties
 	step_height = step_height
-	floor_max_angle = deg_to_rad(floor_max_angle)
+	floor_max_angle = deg_to_rad(floor_max_angle_deg)
 	
 	# Setup animation sync
 	var anim_tree = get_node_or_null("AnimationTree") as AnimationTree

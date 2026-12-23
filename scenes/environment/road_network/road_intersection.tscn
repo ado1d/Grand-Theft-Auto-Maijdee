@@ -55,7 +55,7 @@ material_override = ExtResource("road_markings_white")
 translation = Vector3(-8.5, 0.02, 0)
 rotation = Vector3(0, 1.5708, 0)
 
-[node name="TurnArrows" type="Node3D" parent="LaneMarkings"]
+[node name="TurnArrows" type="Node3D" parent="."]
 
 [node name="ArrowNorth" type="MeshInstance3D" parent="TurnArrows"]
 mesh = SubResource("turn_arrow_mesh")
