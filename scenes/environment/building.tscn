@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 id="uid://building-scene"]
+[gd_scene load_steps=17 format=3 id="uid://building-scene"]
 
 [ext_resource type="StandardMaterial3D" id="plaster_material" path="res://assets/materials/plaster.tres"]
 [ext_resource type="StandardMaterial3D" id="concrete_material" path="res://assets/materials/concrete.tres"]
@@ -6,6 +6,7 @@
 [ext_resource type="StandardMaterial3D" id="metal_material" path="res://assets/materials/metal.tres"]
 [ext_resource type="StandardMaterial3D" id="roof_material" path="res://assets/materials/roof.tres"]
 [ext_resource type="StandardMaterial3D" id="sign_material" path="res://assets/materials/sign_green.tres"]
+[ext_resource type="StandardMaterial3D" id="awning_material" path="res://assets/materials/awning_teal.tres"]
 
 [sub_resource type="BoxMesh" id="ground_mesh"]
 size = Vector3(4, 3, 4)
@@ -27,6 +28,9 @@ size = Vector2(1.1, 1.3)
 
 [sub_resource type="BoxMesh" id="tank_mesh"]
 size = Vector3(1.2, 1.2, 1.2)
+
+[sub_resource type="BoxMesh" id="awning_mesh"]
+size = Vector3(3.6, 0.08, 1.0)
 
 [sub_resource type="BoxShape3D" id="building_collision"]
 size = Vector3(4, 9, 4)
@@ -125,6 +129,12 @@ translation = Vector3(0, 1.2, 2.02)
 mesh = SubResource("sign_mesh")
 material_override = ExtResource("sign_material")
 translation = Vector3(0, 3.1, 2.06)
+
+[node name="Awning" type="MeshInstance3D" parent="."]
+mesh = SubResource("awning_mesh")
+material_override = ExtResource("awning_material")
+translation = Vector3(0, 2.55, 2.45)
+rotation = Vector3(0.18, 0, 0)
 
 [node name="RoofSlab" type="MeshInstance3D" parent="."]
 mesh = SubResource("roof_slab_mesh")

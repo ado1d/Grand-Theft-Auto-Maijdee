@@ -81,7 +81,16 @@ Fixes:
 
 Validation: 18 static checkers pass (tcn integrity 34 files, parse 57 files, lighting/humanoid OK).
 
+## Traffic & Storefront Pass (added later)
+
+- **Lane-based traffic (Task 8, partial)** — `traffic_ai.gd` now defines two opposing lane loops (`ROUTES` along the main road), spawns car + motorcycle at their route starts, assigns routes, tracks per-vehicle waypoint progress, drives them at `traffic_speed` (8 m/s) and turns them toward the next waypoint. Previously vehicles spawned at the origin and never moved.
+- **Real sun shadows fixed** — `main.tscn` used invalid Light3D keys (`directional_shadow_enabled`, `shadow_max_distance`, `shadow_split_*_offset`) that Godot silently ignored, so the sun cast no shadows. Replaced with the correct `shadow_enabled`, `directional_shadow_mode`, `directional_shadow_max_distance`, `directional_shadow_split_*`.
+- **Shopfront awning** — new `assets/materials/awning_teal.tres` and an `Awning` mesh over the shop door in `building.tscn` (task 13 continuation).
+- **Checkers** — new `check-traffic-routes.js`; `check-lighting-humanoid.js` now rejects the invalid shadow property names and requires correct ones; `check-npc-building-detail.js` requires the awning.
+
+Validation: 19 static checkers pass.
+
 ## Next Steps
 
-- Remaining plan tasks: lane-based traffic AI (Task 8), landmark interiors (Task 10), foot IK (Task 12), player vehicle enter/exit animation (Task 14)
+- Remaining plan tasks: full lane/traffic-light logic (Task 8 remainder), landmark interiors (Task 10), foot IK (Task 12), player vehicle enter/exit animation (Task 14)
 - Run `/code-review`, then `/prp-commit`

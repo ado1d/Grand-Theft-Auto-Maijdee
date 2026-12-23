@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3 id="uid://awning-teal-material"]
+
+[resource]
+albedo_color = Color(0.08, 0.35, 0.38, 1)
+roughness = 0.8
+metallic = 0.0

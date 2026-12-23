@@ -1,47 +1,48 @@
-[gd_scene load_steps=11 format=3 id="uid://main-scene"]
+[gd_scene format=3 uid="uid://bbn0wtoostxer"]
 
-[ext_resource type="PackedScene" id="uid://player-scene" path="res://scenes/player/player.tscn"]
-[ext_resource type="PackedScene" id="uid://camera-scene" path="res://scenes/camera/camera.tscn"]
-[ext_resource type="PackedScene" id="uid://street-scene" path="res://scenes/environment/street.tscn"]
-[ext_resource type="PackedScene" id="uid://open-world-scene" path="res://scenes/environment/zone/open_world.tscn"]
-[ext_resource type="PackedScene" id="uid://world-environment-scene" path="res://scenes/environment/world_environment.tscn"]
-[ext_resource type="Script" id="uid://main-script" path="res://scripts/main.gd"]
-[ext_resource type="Script" id="uid://input-handler-script" path="res://scripts/input_handler.gd"]
-[ext_resource type="Script" id="uid://world-time-script" path="res://scripts/world_time.gd"]
-[ext_resource type="Script" id="uid://lod-manager-script" path="res://scripts/lod_manager.gd"]
-[ext_resource type="Script" id="uid://environment-streaming-script" path="res://scripts/environment_streaming_enhanced.gd"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera.tscn" id="uid://camera-scene"]
+[ext_resource type="Script" uid="uid://csvbfk7auixlu" path="res://scripts/environment_streaming_enhanced.gd" id="uid://environment-streaming-script"]
+[ext_resource type="Script" uid="uid://b88f32ieyk7k1" path="res://scripts/input_handler.gd" id="uid://input-handler-script"]
+[ext_resource type="Script" uid="uid://csr632bf6b683" path="res://scripts/lod_manager.gd" id="uid://lod-manager-script"]
+[ext_resource type="Script" uid="uid://c5fby8mwc0umn" path="res://scripts/main.gd" id="uid://main-script"]
+[ext_resource type="PackedScene" path="res://scenes/environment/zone/open_world.tscn" id="uid://open-world-scene"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="uid://player-scene"]
+[ext_resource type="PackedScene" path="res://scenes/environment/street.tscn" id="uid://street-scene"]
+[ext_resource type="PackedScene" path="res://scenes/environment/world_environment.tscn" id="uid://world-environment-scene"]
+[ext_resource type="Script" uid="uid://4cqulc4xnxk3" path="res://scripts/world_time.gd" id="uid://world-time-script"]
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=2112697205]
 script = ExtResource("uid://main-script")
 
-[node name="WorldEnvironment" parent="." instance=ExtResource("uid://world-environment-scene")]
+[node name="WorldEnvironment" parent="." unique_id=1416978132 instance=ExtResource("uid://world-environment-scene")]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1456503409]
+transform = Transform3D(0.819648, 0.4692882, -0.32855093, 0, 0.57352, 0.8191916, 0.57286745, -0.67144877, 0.47008455, 0, 0, 0)
 light_color = Color(1, 0.96, 0.9, 1)
 light_energy = 1.3
-rotation = Vector3(-0.96, -0.61, 0)
-directional_shadow_enabled = true
-shadow_max_distance = 150.0
-shadow_split_1_offset = 10.0
-shadow_split_2_offset = 40.0
-shadow_split_3_offset = 90.0
+shadow_enabled = true
+directional_shadow_mode = 2
+directional_shadow_max_distance = 150.0
+directional_shadow_split_1 = 0.1
+directional_shadow_split_2 = 0.3
+directional_shadow_split_3 = 0.6
 
-[node name="InputHandler" type="Node" parent="."]
+[node name="InputHandler" type="Node" parent="." unique_id=621046801]
 script = ExtResource("uid://input-handler-script")
 
-[node name="WorldTime" type="Node" parent="."]
+[node name="WorldTime" type="Node" parent="." unique_id=1079769960]
 script = ExtResource("uid://world-time-script")
 
-[node name="LODManager" type="Node" parent="."]
+[node name="LODManager" type="Node" parent="." unique_id=1275779224]
 script = ExtResource("uid://lod-manager-script")
 
-[node name="EnvironmentStreaming" type="Node" parent="."]
+[node name="EnvironmentStreaming" type="Node" parent="." unique_id=277219645]
 script = ExtResource("uid://environment-streaming-script")
 
-[node name="Player" parent="." instance=ExtResource("uid://player-scene")]
+[node name="Player" parent="." unique_id=1993982439 instance=ExtResource("uid://player-scene")]
 
-[node name="Camera3D" parent="." instance=ExtResource("uid://camera-scene")]
+[node name="Camera3D" parent="." unique_id=584167616 instance=ExtResource("uid://camera-scene")]
 
-[node name="StreetEnvironment" parent="." instance=ExtResource("uid://street-scene")]
+[node name="StreetEnvironment" parent="." unique_id=494755939 instance=ExtResource("uid://street-scene")]
 
-[node name="OpenWorld" parent="." instance=ExtResource("uid://open-world-scene")]
+[node name="OpenWorld" parent="." unique_id=2100755037 instance=ExtResource("uid://open-world-scene")]

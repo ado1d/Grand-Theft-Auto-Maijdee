@@ -2,10 +2,19 @@ extends Node
 class_name TrafficAI
 
 # Traffic AI (Phase 4)
-# Vehicle nodes (VehicleController instances) follow simple waypoint routes.
+# Vehicles follow lane-based loop routes along the main road in City Center.
 
 const CAR_SCENE: PackedScene = preload("res://scenes/vehicle/car.tscn")
 const MOTORCYCLE_SCENE: PackedScene = preload("res://scenes/vehicle/motorcycle.tscn")
+
+@export var traffic_speed: float = 8.0
+@export var waypoint_radius: float = 2.0
+
+# Two opposing lane loops around the main road (x = +2 north, x = -2 south).
+const ROUTES: Array = [
+	[Vector3(2, 0, -24), Vector3(2, 0, 24), Vector3(-2, 0, 24), Vector3(-2, 0, -24)],
+	[Vector3(-2, 0, 24), Vector3(-2, 0, -24), Vector3(2, 0, -24), Vector3(2, 0, 24)],
+]
 
 var vehicle_nodes: Array = []
 var routes: Dictionary = {}
@@ -16,16 +25,19 @@ func _ready() -> void:
 	_collect_vehicles()
 
 func _spawn_default_vehicles() -> void:
-	for scene in [CAR_SCENE, MOTORCYCLE_SCENE]:
-		var vehicle = scene.instantiate()
+	var scenes = [CAR_SCENE, MOTORCYCLE_SCENE]
+	for i in range(scenes.size()):
+		var vehicle = scenes[i].instantiate()
 		add_child(vehicle)
+		vehicle.name = "TrafficVehicle%d" % i
+		vehicle.global_position = ROUTES[i][0] + Vector3(0, 0.2, 0)
+		assign_route(vehicle, ROUTES[i])
 		vehicle_nodes.append(vehicle)
 
 func _collect_vehicles() -> void:
 	for child in get_children():
-		if child is VehicleController:
-			if not vehicle_nodes.has(child):
-				vehicle_nodes.append(child)
+		if child is VehicleBody3D and not vehicle_nodes.has(child):
+			vehicle_nodes.append(child)
 
 func assign_route(vehicle: Node, route: Array) -> void:
 	routes[vehicle.name] = route
@@ -35,21 +47,38 @@ func update_vehicle(vehicle: Node, delta: float) -> void:
 	var route: Array = routes.get(vehicle.name, [])
 	if route.is_empty():
 		return
-	var index: int = route_indices.get(vehicle.name, 0)
-	var node: VehicleBody3D = vehicle as VehicleBody3D
+	var node := vehicle as VehicleBody3D
 	if node == null:
 		return
+
+	var index: int = route_indices.get(vehicle.name, 0)
 	var target: Vector3 = route[index]
-	if node.global_position.distance_to(target) < 1.0:
+	var to_target: Vector3 = target - node.global_position
+	to_target.y = 0.0
+
+	# Advance to the next waypoint when close enough.
+	if to_target.length() < waypoint_radius:
 		index = (index + 1) % route.size()
 		route_indices[vehicle.name] = index
 		target = route[index]
-	var direction: Vector3 = node.global_position.direction_to(target)
-	node.linear_velocity = direction * 5.0
+		to_target = target - node.global_position
+		to_target.y = 0.0
+
+	if to_target.length() < 0.01:
+		return
+
+	var direction := to_target.normalized()
+	node.linear_velocity = Vector3(
+		direction.x * traffic_speed,
+		node.linear_velocity.y,
+		direction.z * traffic_speed
+	)
+	node.rotation.y = lerp_angle(node.rotation.y, atan2(direction.x, direction.z), 3.0 * delta)
 
 func update(delta: float) -> void:
 	for vehicle in vehicle_nodes:
-		update_vehicle(vehicle, delta)
+		if is_instance_valid(vehicle):
+			update_vehicle(vehicle, delta)
 
 func _process(delta: float) -> void:
 	update(delta)
