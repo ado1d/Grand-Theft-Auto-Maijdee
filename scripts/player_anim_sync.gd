@@ -67,26 +67,29 @@ func _setup_state_machine() -> void:
 	# Set entry state
 	state_machine.default_state = STATE_IDLE
 	
-	# Add transitions (Godot 4 requires at least 3 args: from, to, advance_mode)
+	# Add transitions using AnimationNodeStateMachineTransition objects
 	# advance_mode: 0 = auto, 1 = auto with animation end, 2 = manual
+	var trans_auto = AnimationNodeStateMachineTransition.new()
+	trans_auto.advance_mode = 0
+	
 	# Idle <-> Locomotion
-	state_machine.add_transition(STATE_IDLE, STATE_LOCOMOTION, 0)
-	state_machine.add_transition(STATE_LOCOMOTION, STATE_IDLE, 0)
+	state_machine.add_transition(STATE_IDLE, STATE_LOCOMOTION, trans_auto)
+	state_machine.add_transition(STATE_LOCOMOTION, STATE_IDLE, trans_auto)
 	
 	# Idle/Locomotion -> Jump
-	state_machine.add_transition(STATE_IDLE, STATE_JUMP, 0)
-	state_machine.add_transition(STATE_LOCOMOTION, STATE_JUMP, 0)
+	state_machine.add_transition(STATE_IDLE, STATE_JUMP, trans_auto)
+	state_machine.add_transition(STATE_LOCOMOTION, STATE_JUMP, trans_auto)
 	
-	# Jump -> Idle/Locomotion (auto-advance on animation end would need AnimationNodeOneShot, but we'll handle via travel)
-	state_machine.add_transition(STATE_JUMP, STATE_IDLE, 0)
-	state_machine.add_transition(STATE_JUMP, STATE_LOCOMOTION, 0)
+	# Jump -> Idle/Locomotion
+	state_machine.add_transition(STATE_JUMP, STATE_IDLE, trans_auto)
+	state_machine.add_transition(STATE_JUMP, STATE_LOCOMOTION, trans_auto)
 	
 	# Vehicle transitions
-	state_machine.add_transition(STATE_IDLE, STATE_VEHICLE_ENTER, 0)
-	state_machine.add_transition(STATE_LOCOMOTION, STATE_VEHICLE_ENTER, 0)
-	state_machine.add_transition(STATE_VEHICLE_ENTER, STATE_VEHICLE_EXIT, 0)
-	state_machine.add_transition(STATE_VEHICLE_EXIT, STATE_IDLE, 0)
-	state_machine.add_transition(STATE_VEHICLE_EXIT, STATE_LOCOMOTION, 0)
+	state_machine.add_transition(STATE_IDLE, STATE_VEHICLE_ENTER, trans_auto)
+	state_machine.add_transition(STATE_LOCOMOTION, STATE_VEHICLE_ENTER, trans_auto)
+	state_machine.add_transition(STATE_VEHICLE_ENTER, STATE_VEHICLE_EXIT, trans_auto)
+	state_machine.add_transition(STATE_VEHICLE_EXIT, STATE_IDLE, trans_auto)
+	state_machine.add_transition(STATE_VEHICLE_EXIT, STATE_LOCOMOTION, trans_auto)
 	
 	# Set initial parameter values
 	anim_tree.set("parameters/Idle/blend_position", 0.0)
