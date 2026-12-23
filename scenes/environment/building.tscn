@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 id="uid://building-scene"]
+[gd_scene load_steps=24 format=3 id="uid://building-scene"]
 
 [ext_resource type="StandardMaterial3D" id="plaster_material" path="res://assets/materials/plaster.tres"]
 [ext_resource type="StandardMaterial3D" id="concrete_material" path="res://assets/materials/concrete.tres"]
@@ -43,6 +43,15 @@ size = Vector3(0.2, 0.5, 4.4)
 
 [sub_resource type="BoxMesh" id="ac_unit_mesh"]
 size = Vector3(0.8, 0.5, 0.5)
+
+[sub_resource type="BoxMesh" id="sill_mesh"]
+size = Vector3(1.3, 0.08, 0.18)
+
+[sub_resource type="BoxMesh" id="plinth_mesh"]
+size = Vector3(4.2, 0.4, 4.2)
+
+[sub_resource type="BoxMesh" id="step_mesh"]
+size = Vector3(1.6, 0.12, 0.5)
 
 [sub_resource type="BoxShape3D" id="building_collision"]
 size = Vector3(4, 9, 4)
@@ -157,6 +166,46 @@ translation = Vector3(0, 9.12, 0)
 mesh = SubResource("tank_mesh")
 material_override = ExtResource("metal_material")
 translation = Vector3(1.1, 9.85, -1.0)
+
+[node name="Plinth" type="MeshInstance3D" parent="."]
+mesh = SubResource("plinth_mesh")
+material_override = ExtResource("concrete_material")
+translation = Vector3(0, 0.2, 0)
+
+[node name="Step" type="MeshInstance3D" parent="."]
+mesh = SubResource("step_mesh")
+material_override = ExtResource("concrete_material")
+translation = Vector3(0, 0.06, 2.35)
+
+[node name="Sill1" type="MeshInstance3D" parent="."]
+mesh = SubResource("sill_mesh")
+material_override = ExtResource("concrete_material")
+translation = Vector3(-1.2, 1.03, 2.05)
+
+[node name="Sill2" type="MeshInstance3D" parent="."]
+mesh = SubResource("sill_mesh")
+material_override = ExtResource("concrete_material")
+translation = Vector3(1.2, 1.03, 2.05)
+
+[node name="Sill3" type="MeshInstance3D" parent="."]
+mesh = SubResource("sill_mesh")
+material_override = ExtResource("concrete_material")
+translation = Vector3(-1.2, 3.93, 2.05)
+
+[node name="Sill4" type="MeshInstance3D" parent="."]
+mesh = SubResource("sill_mesh")
+material_override = ExtResource("concrete_material")
+translation = Vector3(1.2, 3.93, 2.05)
+
+[node name="Sill5" type="MeshInstance3D" parent="."]
+mesh = SubResource("sill_mesh")
+material_override = ExtResource("concrete_material")
+translation = Vector3(-1.2, 6.93, 2.05)
+
+[node name="Sill6" type="MeshInstance3D" parent="."]
+mesh = SubResource("sill_mesh")
+material_override = ExtResource("concrete_material")
+translation = Vector3(1.2, 6.93, 2.05)
 
 [node name="Ledge1" type="MeshInstance3D" parent="."]
 mesh = SubResource("ledge_mesh")

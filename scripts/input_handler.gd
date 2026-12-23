@@ -124,9 +124,9 @@ func get_movement_vector() -> Vector2:
 	var input = Vector2.ZERO
 	
 	if is_action_pressed("move_forward"):
-		input = input + Vector2(0.0, -1.0)
-	if is_action_pressed("move_backward"):
 		input = input + Vector2(0.0, 1.0)
+	if is_action_pressed("move_backward"):
+		input = input + Vector2(0.0, -1.0)
 	if is_action_pressed("move_left"):
 		input = input + Vector2(-1.0, 0.0)
 	if is_action_pressed("move_right"):

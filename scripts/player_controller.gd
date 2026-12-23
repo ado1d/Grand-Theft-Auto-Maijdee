@@ -53,9 +53,10 @@ func _physics_process(delta: float) -> void:
 	if input_handler == null:
 		return
 	if current_vehicle != null:
-		# In vehicle - sync animation if needed
-		if anim_sync and anim_sync.is_in_state("VehicleEnter"):
-			anim_sync.travel("VehicleExit")
+		# Driving: physics stays enabled so the exit key is still read.
+		velocity = Vector3.ZERO
+		if input_handler.is_action_just_pressed("enter_exit_vehicle"):
+			_exit_vehicle()
 		return
 	
 	# Ground detection
@@ -228,18 +229,27 @@ func _enter_vehicle() -> void:
 			current_vehicle.enter_vehicle(self)
 		if anim_sync:
 			anim_sync.travel("VehicleEnter")
+		# Follow the vehicle with the camera while driving.
+		if camera and camera.has_method("set_target"):
+			camera.set_target(current_vehicle)
 		if camera and camera.has_method("add_shake"):
 			camera.add_shake(0.3, 0.4)
-		set_physics_process(false)
 		visible = false
 
 func _exit_vehicle() -> void:
-	if current_vehicle and current_vehicle.has_method("exit_vehicle"):
-		current_vehicle.exit_vehicle(self)
-		current_vehicle = null
-	set_physics_process(true)
+	var veh := current_vehicle
+	if veh and veh.has_method("exit_vehicle"):
+		veh.exit_vehicle(self)
+	current_vehicle = null
 	visible = true
-	global_position = global_position + Vector3(0, 1, 0)
+	# Step out beside the vehicle instead of leaving the player where he got in.
+	if veh:
+		global_position = veh.global_position + Vector3(1.6, 1.0, 0.0)
+	else:
+		global_position = global_position + Vector3(0, 1, 0)
+	# Camera returns to the player.
+	if camera and camera.has_method("set_target"):
+		camera.set_target(self)
 	if anim_sync:
 		anim_sync.travel("VehicleExit")
 	if camera and camera.has_method("add_shake"):

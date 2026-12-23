@@ -71,6 +71,22 @@ Implemented the texture-driven realism pass from `realistic-graphics.plan.md`:
 - `scenes/characters/human_character.tscn` instances the GLB; both `player.tscn` (1.78 m) and `npc.tscn` (1.72 m) instance it.
 - New regression checker `D:\tmp\check-gltf-model.js` (GLB magic, attribution doc, scene/script wiring).
 
+## Controls, Camera & Road/Facade Polish (added later)
+
+- **Movement inversion fixed** — `InputHandler.get_movement_vector()` mapped W to `-Y`,
+  so the camera-relative movement and vehicle throttle both ran backwards. Forward is
+  now `+Y`; player and vehicles move in the pressed direction.
+- **Vehicle enter/exit** — physics was disabled on entry, so the exit key was never read
+  (player could never leave the car). Physics now stays enabled with movement suppressed,
+  the camera target switches to the vehicle while driving and back to the player on exit,
+  and the player steps out beside the vehicle (not where he got in).
+- **Camera** — `_input` now ignores mouse motion unless the cursor is captured (no more
+  camera spin while paused/unfocused).
+- **Road** — dirt shoulders added beside the sidewalks and the solid centre line replaced
+  with 5 dashed segments.
+- **Building** — concrete plinth, door step and six window sills on the shophouse.
+- New checker `D:\tmp\check-controls-camera.js` (RED first, then GREEN).
+
 ## Deviations from Plan
 
 - **Image-model texture generation unavailable** ("Insufficient credits") — replaced with a Node/zlib procedural generator producing tileable PNGs. WHAT: Task 1 method changed. WHY: no credits for the image provider.

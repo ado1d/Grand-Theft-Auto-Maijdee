@@ -51,6 +51,9 @@ func _ready() -> void:
 	rng.randomize()
 
 func _input(event: InputEvent) -> void:
+	# Ignore camera rotation while the cursor is free (menus, pause, focus loss).
+	if Input.get_mouse_mode() != Input.MOUSE_MODE_CAPTURED:
+		return
 	if event is InputEventMouseMotion:
 		current_yaw -= event.relative.x * rotation_speed * 0.001
 		current_pitch -= event.relative.y * rotation_speed * 0.001
