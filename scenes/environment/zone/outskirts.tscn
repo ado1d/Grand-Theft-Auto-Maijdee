@@ -1,10 +1,12 @@
-[gd_scene load_steps=4 format=3 id="uid://outskirts-zone-scene"]
+[gd_scene load_steps=5 format=3 id="uid://outskirts-zone-scene"]
 
 [ext_resource type="PackedScene" id="uid://road-straight-scene" path="res://scenes/environment/road_network/road_straight.tscn"]
 
 [ext_resource type="PackedScene" id="uid://building-scene" path="res://scenes/environment/building.tscn"]
 
 [ext_resource type="PackedScene" id="uid://electric-pole-scene" path="res://scenes/environment/urban_assets/electric_pole.tscn"]
+
+[ext_resource type="PackedScene" id="uid://npc-scene" path="res://scenes/npc/npc.tscn"]
 
 [node name="OutskirtsZone" type="Node3D"]
 
@@ -16,3 +18,6 @@ translation = Vector3(10, 0, 5)
 
 [node name="ElectricPole1" parent="." instance=ExtResource("uid://electric-pole-scene")]
 translation = Vector3(0, 0, 20)
+
+[node name="NpcPedestrian" parent="." instance=ExtResource("uid://npc-scene")]
+translation = Vector3(0, 0, -15)

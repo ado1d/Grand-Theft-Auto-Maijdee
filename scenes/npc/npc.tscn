@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 id="uid://npc-scene"]
+
+[ext_resource type="Script" id="uid://pedestrian-ai-script" path="res://scripts/pedestrian_ai.gd"]
+
+[sub_resource type="BoxMesh" id="npc_mesh"]
+size = Vector3(0.8, 1.6, 0.8)
+
+[sub_resource type="BoxShape3D" id="npc_collision"]
+size = Vector3(0.8, 1.6, 0.8)
+
+[node name="Npc" type="CharacterBody3D"]
+script = ExtResource("uid://pedestrian-ai-script")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("npc_mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("npc_collision")
