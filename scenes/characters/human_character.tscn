@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 id="uid://human-character-scene"]
+
+[ext_resource type="Script" id="uid://gltf-character-script" path="res://scripts/gltf_character.gd"]
+[ext_resource type="PackedScene" id="uid://cesium-man-model" path="res://assets/models/humans/CesiumMan.glb"]
+
+[node name="HumanCharacter" type="Node3D"]
+script = ExtResource("uid://gltf-character-script")
+
+[node name="Model" parent="." instance=ExtResource("uid://cesium-man-model")]

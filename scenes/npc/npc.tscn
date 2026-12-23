@@ -1,7 +1,8 @@
-[gd_scene load_steps=13 format=3 id="uid://npc-scene"]
+[gd_scene load_steps=14 format=3 id="uid://npc-scene"]
 
 [ext_resource type="Script" id="uid://pedestrian-ai-script" path="res://scripts/pedestrian_ai.gd"]
 [ext_resource type="Script" id="uid://npc-visuals-script" path="res://scripts/npc_visuals.gd"]
+[ext_resource type="PackedScene" id="uid://human-character-scene" path="res://scenes/characters/human_character.tscn"]
 
 [sub_resource type="CapsuleMesh" id="torso_mesh"]
 radius = 0.22
@@ -58,6 +59,9 @@ height = 1.7
 script = ExtResource("uid://pedestrian-ai-script")
 collision_layer = 2
 collision_mask = 1
+
+[node name="Model" parent="." instance=ExtResource("uid://human-character-scene")]
+target_height = 1.72
 
 [node name="Visuals" type="Node3D" parent="."]
 script = ExtResource("uid://npc-visuals-script")

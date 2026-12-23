@@ -1,8 +1,9 @@
-[gd_scene load_steps=16 format=3 id="uid://player-scene"]
+[gd_scene load_steps=17 format=3 id="uid://player-scene"]
 
 [ext_resource type="Script" id="uid://player-controller-script" path="res://scripts/player_controller.gd"]
 [ext_resource type="Script" id="uid://player-anim-sync-script" path="res://scripts/player_anim_sync.gd"]
 [ext_resource type="Script" id="uid://npc-visuals-script" path="res://scripts/npc_visuals.gd"]
+[ext_resource type="PackedScene" id="uid://human-character-scene" path="res://scenes/characters/human_character.tscn"]
 
 [sub_resource type="CapsuleShape3D" id="capsule_shape"]
 radius = 0.5
@@ -64,6 +65,9 @@ blend_times = [0.2, 0.2, 0.2]
 script = ExtResource("uid://player-controller-script")
 collision_layer = 1
 collision_mask = 1
+
+[node name="Model" parent="." instance=ExtResource("uid://human-character-scene")]
+target_height = 1.78
 
 [node name="Visuals" type="Node3D" parent="."]
 script = ExtResource("uid://npc-visuals-script")

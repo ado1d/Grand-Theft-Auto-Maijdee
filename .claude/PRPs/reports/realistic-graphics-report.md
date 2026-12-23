@@ -32,7 +32,7 @@ Implemented the texture-driven realism pass from `realistic-graphics.plan.md`:
 | 7 | Atmosphere & post-processing | [done] Complete | SSAO, glow, fog, adjustments |
 | 8 | Urban props texture + cables | [done] Partial | Overhead `cable_span.tscn` added to City Center; props inherit the new textured materials automatically |
 | 9 | Validation tooling | [done] Complete | check-textures.js, check-graphics.js |
-| 10 | Optional GLTF humans | Not started | Gated on user-supplied CC0 assets |
+| 10 | Optional GLTF humans | [done] Complete | CesiumMan.glb (CC-BY 4.0) downloaded, wrapped in `scenes/characters/human_character.tscn`, auto height-normalized and walk-animated; player + NPC instance it and hide the procedural fallback |
 
 ## Validation Results
 
@@ -63,6 +63,13 @@ Implemented the texture-driven realism pass from `realistic-graphics.plan.md`:
 | `scenes/environment/urban_assets/cable_span.tscn` | CREATED — overhead cable |
 | `scenes/environment/chunks/residential_chunk.tscn`, `institutional_chunk.tscn` | UPDATED — use building variants |
 | `scenes/environment/zone/city_center.tscn` | UPDATED — cable spans |
+
+## Rigged Human Model (added later)
+
+- Downloaded `assets/models/humans/CesiumMan.glb` (Khronos glTF Sample Assets, CC-BY 4.0 — attribution in the same folder's README).
+- `scripts/gltf_character.gd`: finds the AnimationPlayer, plays the first clip (walk) looped and scaled by movement speed, normalizes model height to `target_height`, hides the procedural `Visuals` fallback.
+- `scenes/characters/human_character.tscn` instances the GLB; both `player.tscn` (1.78 m) and `npc.tscn` (1.72 m) instance it.
+- New regression checker `D:\tmp\check-gltf-model.js` (GLB magic, attribution doc, scene/script wiring).
 
 ## Deviations from Plan
 
