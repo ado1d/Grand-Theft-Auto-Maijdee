@@ -22,7 +22,7 @@ var health: float = 100.0
 var max_health: float = 100.0
 
 func _ready() -> void:
-	input_handler = get_node("/root/InputHandler")
+	input_handler = get_node("/root/Main/InputHandler")
 	camera = get_node_or_null("../Camera3D")
 	
 

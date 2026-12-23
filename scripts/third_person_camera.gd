@@ -22,7 +22,7 @@ var desired_distance: float = 5.0
 var input_handler: InputHandler = null
 
 func _ready() -> void:
-	input_handler = get_node("/root/InputHandler")
+	input_handler = get_node("/root/Main/InputHandler")
 	if target == null:
 		target = get_node_or_null("../Player")
 	
