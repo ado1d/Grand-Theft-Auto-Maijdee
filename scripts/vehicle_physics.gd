@@ -151,7 +151,7 @@ func _physics_process(delta: float) -> void:
 	# Update wheel visuals (rotation, suspension)
 	_update_wheel_visuals(delta)
 
-func _update_transmission(delta: float) -> void:
+func _update_transmission(_delta: float) -> void:
 	# Engine RPM based on wheel speed and gear ratio
 	var avg_wheel_speed = 0.0
 	var wheel_count = 0
@@ -179,7 +179,7 @@ func _update_engine_rpm(delta: float) -> void:
 		target_rpm = idle_rpm + (speed / max_speed) * (max_rpm - idle_rpm) * 0.8
 	engine_rpm = lerp(engine_rpm, target_rpm, 5.0 * delta)
 
-func _update_wheel_visuals(delta: float) -> void:
+func _update_wheel_visuals(_delta: float) -> void:
 	if not suspension_visual:
 		return
 	
@@ -189,7 +189,7 @@ func _update_wheel_visuals(delta: float) -> void:
 		
 		# Suspension compression visual
 		if wheel.suspension_length > 0.0:
-			var compression = 1.0 - (wheel.suspension_length / suspension_travel)
+			var _compression = 1.0 - (wheel.suspension_length / suspension_travel)
 			# Could adjust mesh position here for visual suspension
 
 func enter_vehicle(driver_player: Node3D) -> void:

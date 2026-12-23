@@ -61,7 +61,7 @@ func _ready() -> void:
 	
 	print("MAIJDÉE: OPEN WORLD - Phase 1 Prototype initialized")
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	# Pause menu
 	if input_handler and input_handler.is_action_just_pressed("pause"):
 		var paused = get_tree().paused
