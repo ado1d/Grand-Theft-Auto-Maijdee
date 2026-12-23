@@ -3,6 +3,9 @@ class_name AnimationSync
 
 # NPC AnimationTree state machine synchronization
 # Handles states: Idle, Walk, Run, Talk, Flee, Fight, Interact, Working, Investigating, Returning
+#
+# The state graph is only built when the AnimationTree has a valid
+# AnimationPlayer assigned; otherwise all calls are safe no-ops.
 
 var anim_tree: AnimationTree = null
 
@@ -30,6 +33,7 @@ const NPC_STATE_MAP = {
 }
 
 var current_state: String = STATE_IDLE
+var _state_machine_ready: bool = false
 
 func _init(tree: AnimationTree = null) -> void:
 	anim_tree = tree
@@ -42,14 +46,52 @@ func _setup_state_machine() -> void:
 		push_error("AnimationSync: AnimationTree root is not a StateMachine")
 		return
 
+	# No AnimationPlayer means there are no animations to drive; skip.
+	if anim_tree.anim_player.is_empty():
+		return
+	if anim_tree.get_node_or_null(anim_tree.anim_player) == null:
+		return
+
+	# Build one AnimationNodeAnimation per NPC state.
+	var animation_names = {
+		STATE_IDLE: "idle",
+		STATE_WALK: "walk",
+		STATE_RUN: "run",
+		STATE_TALK: "talk",
+		STATE_FLEE: "flee",
+		STATE_FIGHT: "fight",
+		STATE_INTERACT: "interact",
+		STATE_WORKING: "working",
+		STATE_INVESTIGATING: "investigating",
+		STATE_RETURNING: "returning",
+	}
+
+	var x_pos = 100.0
+	var states = []
+	for state_name in animation_names:
+		var anim = AnimationNodeAnimation.new()
+		anim.animation = animation_names[state_name]
+		state_machine.add_node(state_name, anim, Vector2(x_pos, 100.0))
+		states.append(state_name)
+		x_pos += 150.0
+
+	state_machine.default_state = STATE_IDLE
+
+	# Simple hub transitions: every state can go back to Idle and Idle can
+	# enter any state. Additional pairs are allowed at runtime via travel().
+	var trans_auto = AnimationNodeStateMachineTransition.new()
+	trans_auto.advance_mode = 0
+	for state_name in states:
+		if state_name == STATE_IDLE:
+			continue
+		state_machine.add_transition(STATE_IDLE, state_name, trans_auto)
+
+	_state_machine_ready = true
+
 func travel(new_state: String) -> void:
-	if not anim_tree or current_state == new_state:
+	if not anim_tree or not _state_machine_ready or current_state == new_state:
 		return
-	
-	var state_machine: AnimationNodeStateMachine = anim_tree.tree_root
-	if not state_machine:
-		return
-	
+
 	# Define valid transitions
 	var valid_transitions = {
 		STATE_IDLE: [STATE_WALK, STATE_RUN, STATE_TALK, STATE_FLEE, STATE_FIGHT, STATE_INTERACT, STATE_WORKING, STATE_INVESTIGATING, STATE_RETURNING],
@@ -63,7 +105,7 @@ func travel(new_state: String) -> void:
 		STATE_INVESTIGATING: [STATE_IDLE, STATE_WALK, STATE_FLEE, STATE_FIGHT],
 		STATE_RETURNING: [STATE_IDLE, STATE_WALK, STATE_INVESTIGATING],
 	}
-	
+
 	if current_state in valid_transitions and new_state in valid_transitions[current_state]:
 		anim_tree.travel(new_state)
 		current_state = new_state
@@ -80,13 +122,13 @@ func sync_from_npc_state(npc_state: int) -> void:
 	travel(anim_state)
 
 func set_locomotion_speed(speed: float) -> void:
-	if not anim_tree:
+	if not anim_tree or not _state_machine_ready:
 		return
-	# speed parameter for BlendSpace1D: 0=idle, ~3=walk, ~6=run
+	# speed parameter for a blend space: 0=idle, ~3=walk, ~6=run
 	anim_tree.set("parameters/Locomotion/blend_position", speed)
 
 func set_ik_weight(foot: String, weight: float) -> void:
-	if not anim_tree:
+	if not anim_tree or not _state_machine_ready:
 		return
 	anim_tree.set("parameters/ik_weight_%s" % foot, weight)
 
