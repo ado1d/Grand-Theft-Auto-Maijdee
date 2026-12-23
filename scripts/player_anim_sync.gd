@@ -25,8 +25,69 @@ func _setup_state_machine() -> void:
 		push_error("PlayerAnimSync: AnimationTree root is not a StateMachine")
 		return
 	
-	# States will be added via AnimationTree editor or programmatically
-	# This sets up the parameter connections
+	# Get the BlendSpace1D sub-resource for locomotion blending
+	var locomotion_blend: AnimationNodeBlendSpace1D = anim_tree.find_node("Locomotion", true, false) as AnimationNodeBlendSpace1D
+	if not locomotion_blend:
+		# Try to find it in the sub-resources
+		for i in range(anim_tree.get_sub_resource_count()):
+			var res = anim_tree.get_sub_resource(i)
+			if res is AnimationNodeBlendSpace1D:
+				locomotion_blend = res
+				break
+	
+	# Add states to the state machine
+	# Idle state (AnimationNodeAnimation)
+	var idle_anim = AnimationNodeAnimation.new()
+	idle_anim.animation = "idle"  # Will be set when GLTF is loaded
+	state_machine.add_node(STATE_IDLE, idle_anim, Vector2(100, 100))
+	
+	# Locomotion state (BlendSpace1D for walk/run/sprint blending)
+	var locomotion_node = AnimationNodeBlendSpace1D.new()
+	locomotion_node.add_animation("walk")    # at position 0
+	locomotion_node.add_animation("run")     # at position 1
+	locomotion_node.add_animation("sprint")  # at position 2
+	locomotion_node.blend_times = [0.2, 0.2]
+	state_machine.add_node(STATE_LOCOMOTION, locomotion_node, Vector2(300, 100))
+	
+	# Jump state (AnimationNodeAnimation)
+	var jump_anim = AnimationNodeAnimation.new()
+	jump_anim.animation = "jump"
+	state_machine.add_node(STATE_JUMP, jump_anim, Vector2(500, 100))
+	
+	# VehicleEnter state
+	var vehicle_enter_anim = AnimationNodeAnimation.new()
+	vehicle_enter_anim.animation = "vehicle_enter"
+	state_machine.add_node(STATE_VEHICLE_ENTER, vehicle_enter_anim, Vector2(100, 300))
+	
+	# VehicleExit state
+	var vehicle_exit_anim = AnimationNodeAnimation.new()
+	vehicle_exit_anim.animation = "vehicle_exit"
+	state_machine.add_node(STATE_VEHICLE_EXIT, vehicle_exit_anim, Vector2(300, 300))
+	
+	# Set entry state
+	state_machine.default_state = STATE_IDLE
+	
+	# Add transitions
+	# Idle <-> Locomotion
+	state_machine.add_transition(STATE_IDLE, STATE_LOCOMOTION)
+	state_machine.add_transition(STATE_LOCOMOTION, STATE_IDLE)
+	
+	# Idle/Locomotion -> Jump
+	state_machine.add_transition(STATE_IDLE, STATE_JUMP)
+	state_machine.add_transition(STATE_LOCOMOTION, STATE_JUMP)
+	
+	# Jump -> Idle/Locomotion (auto-advance on animation end would need AnimationNodeOneShot, but we'll handle via travel)
+	state_machine.add_transition(STATE_JUMP, STATE_IDLE)
+	state_machine.add_transition(STATE_JUMP, STATE_LOCOMOTION)
+	
+	# Vehicle transitions
+	state_machine.add_transition(STATE_IDLE, STATE_VEHICLE_ENTER)
+	state_machine.add_transition(STATE_LOCOMOTION, STATE_VEHICLE_ENTER)
+	state_machine.add_transition(STATE_VEHICLE_ENTER, STATE_VEHICLE_EXIT)
+	state_machine.add_transition(STATE_VEHICLE_EXIT, STATE_IDLE)
+	state_machine.add_transition(STATE_VEHICLE_EXIT, STATE_LOCOMOTION)
+	
+	# Set initial parameter values
 	anim_tree.set("parameters/Idle/blend_position", 0.0)
 	anim_tree.set("parameters/Locomotion/blend_position", 0.0)
 	anim_tree.set("parameters/Jump/blend_position", 0.0)

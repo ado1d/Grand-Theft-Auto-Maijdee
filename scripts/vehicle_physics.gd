@@ -20,7 +20,8 @@ class_name VehiclePhysics
 
 # Suspension (per wheel)
 @export var suspension_stiffness: float = 35.0
-@export var suspension_damping: float = 4.5
+@export var suspension_damping_compression: float = 4.5
+@export var suspension_damping_relaxation: float = 4.5
 @export var suspension_travel: float = 0.3
 @export var wheel_radius: float = 0.35
 @export var wheel_width: float = 0.2
@@ -73,7 +74,8 @@ func _configure_vehicle() -> void:
 	# Configure wheels from VehicleBody3D children
 	for wheel in _get_wheels():
 		wheel.suspension_stiffness = suspension_stiffness
-		wheel.suspension_damping = suspension_damping
+		wheel.suspension_damping_compression = suspension_damping_compression
+		wheel.suspension_damping_relaxation = suspension_damping_relaxation
 		wheel.suspension_travel = suspension_travel
 		wheel.radius = wheel_radius
 		wheel.width = wheel_width
