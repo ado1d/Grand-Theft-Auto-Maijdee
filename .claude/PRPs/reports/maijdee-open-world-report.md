@@ -132,3 +132,19 @@ Root cause: `InputHandler` is a child of the scene root `Main`, so its absolute 
 Fix: replaced `"/root/InputHandler"` with `"/root/Main/InputHandler"` in `scripts/third_person_camera.gd`, `scripts/player_controller.gd`, and `scripts/vehicle_controller.gd`. All other `/root/...` references in the repo already used the correct `/root/Main/<Node>` form.
 
 Validation: new `D:\tmp\check-input-handler-path.js` (RED: 3 files referenced the wrong path) → GREEN; all checkers pass.
+
+## World Visibility Task (added later)
+
+Root cause: the game opened but showed no roads, street ground, buildings, landmarks, player movement, or NPCs. Static analysis of the Godot 4 text scene format found concrete defects: (1) every `PlaneMesh` sub-resource used `size = Vector3(...)`, but `PlaneMesh.size` is a Vector2 in Godot 4, so roads, street ground, Chowrasta plaza, and window glass never loaded; (2) many `BoxShape3D` (and the player `CapsuleShape3D`) had no size properties, so collision was degenerate; (3) `player_controller.gd` was not attached to the Player node in `scenes/player/player.tscn`; (4) no NPC scene existed and `PedestrianAI`/`NpcBase` were never instanced; (5) `scripts/main.gd` duplicated the `InputHandler`/`WorldTime` nodes that `scenes/main.tscn` already defines.
+
+Fixes: 24 `.tscn` files updated (PlaneMesh `size = Vector3(x, y, 0)` → `size = Vector2(x, y)`; missing BoxShape3D sizes added; player capsule gained `radius = 0.5`, `height = 2.0`; `player_controller.gd` ext_resource added and attached to the Player node); `scripts/main.gd` duplicate creation removed; new `scenes/npc/npc.tscn` (CharacterBody3D + PedestrianAI script + BoxMesh/BoxShape3D, load_steps=4) created and instanced in `city_center.tscn` (NpcPedestrian at (0,0,15)) and `outskirts.tscn` (NpcPedestrian at (0,0,-15)).
+
+Validation: new `D:\tmp\check-visibility.js` (RED: Vector3 PlaneMesh sizes, size-less BoxShape3D/CapsuleShape3D, missing player script, missing NPC scene/instances) → GREEN; all 13 checkers pass (GODOT PARSE 51 files, TSCN INTEGRITY 32 files, VISIBILITY CHECK OK 32 files, etc.). All edited `.tscn` files keep CRLF line endings. Blank lines were also restored between adjacent ext_resource entries in `scenes/player/player.tscn`, `scenes/environment/zone/city_center.tscn`, and `scenes/environment/zone/outskirts.tscn` (code-review finding). Full details in `.claude\PRPs\reports\world-visibility-report.md`.
+
+## lerp Int-Literal Fix (added later)
+
+Runtime output showed: `SCRIPT ERROR: Invalid type in utility function "lerp()". Cannot convert argument 2 from int to float.` at `scripts/player_controller.gd:88` (same pattern in `scripts/vehicle_controller.gd`). Root cause: `lerp()` requires float arguments; several call sites passed the integer literal `0` as argument 2. (Note: `engine_force`/`steering` are native `VehicleBody3D` members; redeclaring them is a parse error, so they must not be declared in `vehicle_controller.gd`.)
+
+Fix: `0` → `0.0` in the six lerp call sites (player_controller.gd:88, 90; vehicle_controller.gd:37, 38, 52, 55). The attempted restoration of `var engine_force: float = 0.0` / `var steering: float = 0.0` declarations was reverted: they are native `VehicleBody3D` members and redeclaring them causes `Member "engine_force" redefined` parse errors. Additionally, the `input_handler` lookup in `scripts/main.gd` was made null-safe (`get_node_or_null` + `push_error` guard, and a null check in `_process`).
+
+Validation: new `D:\tmp\check-gdscript-lerp.js` (RED: 6 int-literal lerp args; the 2 declaration assertions were corrected after runtime feedback — `engine_force`/`steering` are native `VehicleBody3D` members and must not be redeclared) → GREEN; all 13 checkers pass. Godot runtime re-verification not possible (no Godot binary in sandbox).
