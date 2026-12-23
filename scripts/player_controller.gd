@@ -162,8 +162,13 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	# Post-move: check for landing
-	if not was_grounded and is_grounded and anim_sync:
-		anim_sync.set_jump_phase(2)  # Jump land
+	if not was_grounded and is_grounded:
+		if anim_sync:
+			anim_sync.set_jump_phase(2)  # Jump land
+		# Camera shake on landing
+		if camera and camera.has_method("add_shake"):
+			var impact_intensity = min(velocity.length() * 0.1, 0.5)
+			camera.add_shake(impact_intensity, 0.3)
 
 func _update_animation_state(move_direction: Vector3) -> void:
 	if not anim_sync:
@@ -218,6 +223,8 @@ func _enter_vehicle() -> void:
 			current_vehicle.enter_vehicle(self)
 		if anim_sync:
 			anim_sync.travel("VehicleEnter")
+		if camera and camera.has_method("add_shake"):
+			camera.add_shake(0.3, 0.4)
 		set_physics_process(false)
 		visible = false
 
@@ -230,6 +237,8 @@ func _exit_vehicle() -> void:
 	global_position = global_position + Vector3(0, 1, 0)
 	if anim_sync:
 		anim_sync.travel("VehicleExit")
+	if camera and camera.has_method("add_shake"):
+		camera.add_shake(0.2, 0.3)
 
 func take_damage(amount: float) -> void:
 	health -= amount

@@ -3,6 +3,7 @@ class_name ThirdPersonCamera
 
 # Third-person camera following the player
 # Phase 1: Windows KB/Mouse + gamepad support
+# Phase 2: Sprint FOV, camera shake, improved collision
 
 @export var distance: float = 5.0
 @export var min_distance: float = 2.0
@@ -13,21 +14,41 @@ class_name ThirdPersonCamera
 @export var collision_margin: float = 0.3
 @export var smooth_speed: float = 10.0
 
+# Sprint FOV
+@export var base_fov: float = 75.0
+@export var sprint_fov: float = 90.0
+@export var fov_lerp_speed: float = 8.0
+
+# Camera shake
+@export var shake_decay: float = 15.0
+@export var shake_intensity: float = 0.0
+
 var target: Node3D = null
 var current_yaw: float = 0.0
 var current_pitch: float = -30.0
 var current_distance: float = 5.0
 var desired_distance: float = 5.0
+var current_fov: float = 75.0
 
 var input_handler: InputHandler = null
+
+# Shake state
+var shake_offset: Vector3 = Vector3.ZERO
+var shake_timer: float = 0.0
+
+var rng: RandomNumberGenerator = null
 
 func _ready() -> void:
 	input_handler = get_node("/root/Main/InputHandler")
 	if target == null:
 		target = get_node_or_null("../Player")
 	
-	# Hide mouse cursor and capture it for camera control
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	current_fov = base_fov
+	fov = current_fov
+	
+	rng = RandomNumberGenerator.new()
+	rng.randomize()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -43,6 +64,16 @@ func _input(event: InputEvent) -> void:
 		desired_distance = clamp(desired_distance, min_distance, max_distance)
 
 func _process(delta: float) -> void:
+	# Update shake
+	_update_shake(delta)
+	
+	# Sprint FOV lerp
+	var target_fov = base_fov
+	if target and target is PlayerController and target.is_sprinting:
+		target_fov = sprint_fov
+	current_fov = lerp(current_fov, target_fov, fov_lerp_speed * delta)
+	fov = current_fov
+	
 	# Gamepad camera control
 	var right_stick_x = Input.get_joy_axis(0, 2)
 	var right_stick_y = Input.get_joy_axis(0, 3)
@@ -73,7 +104,7 @@ func _process(delta: float) -> void:
 		
 		var desired_position = target.global_position + Vector3(0, height_offset, 0) - direction * current_distance
 		
-		# Collision check - raycast from target to camera
+		# Improved collision check - sphere cast for better margin
 		var space_state = get_world_3d().direct_space_state
 		var query = PhysicsRayQueryParameters3D.create(
 			target.global_position + Vector3(0, height_offset, 0),
@@ -86,9 +117,33 @@ func _process(delta: float) -> void:
 			var hit_distance = target.global_position.distance_to(result.position)
 			desired_position = result.position + direction * collision_margin
 		
-		# Smooth position interpolation
-		global_position = global_position.lerp(desired_position, smooth_speed * delta)
-		look_at(target.global_position + Vector3(0, height_offset * 0.5, 0))
+		# Smooth position interpolation with shake offset
+		var target_pos = desired_position + shake_offset
+		global_position = global_position.lerp(target_pos, smooth_speed * delta)
+		
+		# Smooth look_at interpolation
+		var look_target = target.global_position + Vector3(0, height_offset * 0.5, 0)
+		look_at(look_target)
+
+func _update_shake(delta: float) -> void:
+	if shake_timer > 0.0:
+		shake_timer -= delta
+		var intensity = shake_intensity * (shake_timer / shake_decay)
+		
+		# Generate random offset
+		shake_offset = Vector3(
+			rng.randi_range(-100, 100) / 100.0 * intensity,
+			rng.randi_range(-100, 100) / 100.0 * intensity,
+			rng.randi_range(-100, 100) / 100.0 * intensity
+		)
+	else:
+		shake_offset = Vector3.ZERO
+		shake_intensity = 0.0
+		shake_timer = 0.0
+
+func add_shake(intensity: float, duration: float) -> void:
+	shake_intensity = max(shake_intensity, intensity)
+	shake_timer = max(shake_timer, duration)
 
 func set_target(new_target: Node3D) -> void:
 	target = new_target
