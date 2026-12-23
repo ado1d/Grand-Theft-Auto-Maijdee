@@ -1,12 +1,21 @@
-[gd_scene load_steps=4 format=3 id="uid://road-curve-scene"]
+[gd_scene load_steps=9 format=3 id="uid://road-curve-scene"]
 
 [ext_resource type="StandardMaterial3D" id="asphalt_material" path="res://assets/materials/asphalt.tres"]
+[ext_resource type="StandardMaterial3D" id="guardrail_material" path="res://assets/materials/metal.tres"]
+[ext_resource type="StandardMaterial3D" id="road_markings_white" path="res://assets/materials/road_markings_white.tres"]
+[ext_resource type="StandardMaterial3D" id="road_markings_yellow" path="res://assets/materials/road_markings_yellow.tres"]
 
 [sub_resource type="PlaneMesh" id="curve_mesh"]
 size = Vector2(14.14, 14.14)
 
 [sub_resource type="BoxShape3D" id="curve_collision"]
 size = Vector3(14.14, 0.2, 14.14)
+
+[sub_resource type="BoxMesh" id="guardrail_mesh"]
+size = Vector3(0.3, 1.0, 14.14)
+
+[sub_resource type="PlaneMesh" id="inner_marking_mesh"]
+size = Vector2(0.15, 14.14)
 
 [node name="RoadCurve" type="StaticBody3D"]
 collision_layer = 1
@@ -15,9 +24,24 @@ collision_mask = 1
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("curve_mesh")
 material_override = ExtResource("asphalt_material")
+rotation = Vector3(-0.1745, 0, 0)  # -10 degree banking
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("curve_collision")
+rotation = Vector3(-0.1745, 0, 0)
+
+[node name="GuardrailOuter" type="MeshInstance3D" parent="."]
+mesh = SubResource("guardrail_mesh")
+material_override = ExtResource("guardrail_material")
+translation = Vector3(7.2, 0.5, 0)
+rotation = Vector3(-0.1745, 0, 0)
+
+[node name="LaneMarkings" type="Node3D" parent="."]
+
+[node name="InnerMarking" type="MeshInstance3D" parent="LaneMarkings"]
+mesh = SubResource("inner_marking_mesh")
+material_override = ExtResource("road_markings_yellow")
+translation = Vector3(-6.8, 0.02, 0)
 
 [node name="SnapPointStart" type="Marker3D" parent="."]
 translation = Vector3(0, 0, -10)

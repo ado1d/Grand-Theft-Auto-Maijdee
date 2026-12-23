@@ -1,6 +1,8 @@
-[gd_scene load_steps=6 format=3 id="uid://road-straight-scene"]
+[gd_scene load_steps=9 format=3 id="uid://road-straight-scene"]
 
 [ext_resource type="StandardMaterial3D" id="asphalt_material" path="res://assets/materials/asphalt.tres"]
+[ext_resource type="StandardMaterial3D" id="road_markings_white" path="res://assets/materials/road_markings_white.tres"]
+[ext_resource type="StandardMaterial3D" id="road_markings_yellow" path="res://assets/materials/road_markings_yellow.tres"]
 
 [sub_resource type="PlaneMesh" id="road_straight_mesh"]
 size = Vector2(8, 20)
@@ -8,13 +10,14 @@ size = Vector2(8, 20)
 [sub_resource type="BoxShape3D" id="road_straight_collision"]
 size = Vector3(8, 0.2, 20)
 
-[sub_resource type="PlaneMesh" id="road_markings_mesh"]
-size = Vector2(0.5, 20)
+[sub_resource type="PlaneMesh" id="center_line_mesh"]
+size = Vector2(0.15, 20)
 
-[sub_resource type="StandardMaterial3D" id="road_markings_material"]
-albedo_color = Color(1, 1, 1, 1)
-roughness = 0.5
-metallic = 0.0
+[sub_resource type="PlaneMesh" id="edge_line_mesh"]
+size = Vector2(0.15, 20)
+
+[sub_resource type="PlaneMesh" id="crosswalk_mesh"]
+size = Vector2(3.0, 0.5)
 
 [node name="RoadStraight" type="StaticBody3D"]
 collision_layer = 1
@@ -33,7 +36,35 @@ translation = Vector3(0, 0, -10)
 [node name="SnapPointEnd" type="Marker3D" parent="."]
 translation = Vector3(0, 0, 10)
 
-[node name="RoadMarkings" type="MeshInstance3D" parent="."]
-mesh = SubResource("road_markings_mesh")
-material_override = SubResource("road_markings_material")
+[node name="LaneMarkings" type="Node3D" parent="."]
+
+[node name="CenterLine" type="MeshInstance3D" parent="LaneMarkings"]
+mesh = SubResource("center_line_mesh")
+material_override = ExtResource("road_markings_yellow")
 translation = Vector3(0, 0.02, 0)
+
+[node name="EdgeLineLeft" type="MeshInstance3D" parent="LaneMarkings"]
+mesh = SubResource("edge_line_mesh")
+material_override = ExtResource("road_markings_white")
+translation = Vector3(-3.85, 0.02, 0)
+
+[node name="EdgeLineRight" type="MeshInstance3D" parent="LaneMarkings"]
+mesh = SubResource("edge_line_mesh")
+material_override = ExtResource("road_markings_white")
+translation = Vector3(3.85, 0.02, 0)
+
+[node name="CrosswalkStart" type="MeshInstance3D" parent="LaneMarkings"]
+mesh = SubResource("crosswalk_mesh")
+material_override = ExtResource("road_markings_white")
+translation = Vector3(0, 0.02, -9.5)
+
+[node name="CrosswalkEnd" type="MeshInstance3D" parent="LaneMarkings"]
+mesh = SubResource("crosswalk_mesh")
+material_override = ExtResource("road_markings_white")
+translation = Vector3(0, 0.02, 9.5)
+
+[node name="SnapPointStart" type="Marker3D" parent="."]
+translation = Vector3(0, 0, -10)
+
+[node name="SnapPointEnd" type="Marker3D" parent="."]
+translation = Vector3(0, 0, 10)
