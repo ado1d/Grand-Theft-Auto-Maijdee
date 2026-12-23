@@ -105,8 +105,8 @@ func _process(delta: float) -> void:
 		_phase = lerp(_phase, 0.0, min(1.0, delta * 6.0))
 
 	var swing := sin(_phase)
-	var amp := clamp(horiz_speed / 3.0, 0.0, 1.0)
-	var ease := min(1.0, delta * 10.0)
+	var amp: float = clamp(horiz_speed / 3.0, 0.0, 1.0)
+	var ease: float = min(1.0, delta * 10.0)
 
 	if moving:
 		if _leg_l: _leg_l.rotation.x = swing * leg_swing * amp
