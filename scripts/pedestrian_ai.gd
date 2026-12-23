@@ -10,17 +10,12 @@ class_name PedestrianAI
 @export var arrival_distance: float = 0.5
 
 var navigation_agent: NavigationAgent3D = null
-var anim_sync: AnimationSync = null
 var current_waypoint: Vector3 = Vector3.ZERO
 
 func _ready() -> void:
 	navigation_agent = get_node_or_null("NavigationAgent3D") as NavigationAgent3D
 	if not navigation_agent:
 		push_error("PedestrianAI: NavigationAgent3D not found")
-	
-	var anim_tree = get_node_or_null("AnimationTree") as AnimationTree
-	if anim_tree:
-		anim_sync = AnimationSync.new(anim_tree)
 	
 	# Set navigation agent properties
 	if navigation_agent:

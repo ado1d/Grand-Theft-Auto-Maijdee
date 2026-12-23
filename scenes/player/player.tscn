@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 id="uid://player-scene"]
+[gd_scene load_steps=5 format=3 id="uid://player-scene"]
 
 [ext_resource type="Script" id="uid://player-controller-script" path="res://scripts/player_controller.gd"]
 [ext_resource type="Script" id="uid://player-anim-sync-script" path="res://scripts/player_anim_sync.gd"]
@@ -7,13 +7,9 @@
 radius = 0.5
 height = 2.0
 
-[sub_resource type="AnimationTree" id="anim_tree"]
-tree_root = SubResource("anim_state_machine")
-
-[sub_resource type="AnimationNodeStateMachine" id="anim_state_machine"]
-
-[sub_resource type="AnimationNodeBlendSpace1D" id="locomotion_blend"]
-blend_times = [0.2, 0.2, 0.2]
+[sub_resource type="CapsuleMesh" id="placeholder_mesh"]
+radius = 0.5
+height = 2.0
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("uid://player-controller-script")
@@ -28,13 +24,8 @@ shape = SubResource("capsule_shape")
 translation = Vector3(0, 1, 0)
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
-anim_tree = SubResource("anim_tree")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
 
 [node name="CameraMount" type="Marker3D" parent="."]
 translation = Vector3(0, 1.6, 0)
-
-[sub_resource type="CapsuleMesh" id="placeholder_mesh"]
-radius = 0.5
-height = 2.0

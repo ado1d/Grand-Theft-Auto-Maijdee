@@ -70,22 +70,25 @@ func _configure_vehicle() -> void:
 		steering_lock = 40.0
 		gear_ratios = [3.5, 2.0, 1.3, 1.0, 0.8]
 	
-	# Configure wheels from VehicleBody3D
-	for i in get_wheel_count():
-		var wheel = get_wheel(i)
-		if wheel:
-			wheel.suspension_stiffness = suspension_stiffness
-			wheel.suspension_damping = suspension_damping
-			wheel.suspension_travel = suspension_travel
-			wheel.radius = wheel_radius
-			wheel.width = wheel_width
+	# Configure wheels from VehicleBody3D children
+	for wheel in _get_wheels():
+		wheel.suspension_stiffness = suspension_stiffness
+		wheel.suspension_damping = suspension_damping
+		wheel.suspension_travel = suspension_travel
+		wheel.radius = wheel_radius
+		wheel.width = wheel_width
+
+func _get_wheels() -> Array:
+	var wheels = []
+	for child in get_children():
+		if child is VehicleWheel3D:
+			wheels.append(child)
+	return wheels
 
 func _get_wheel_nodes() -> void:
 	wheel_nodes.clear()
-	for i in range(get_wheel_count()):
-		var wheel = get_wheel(i)
-		if wheel:
-			wheel_nodes.append(wheel)
+	for wheel in _get_wheels():
+		wheel_nodes.append(wheel)
 
 func _physics_process(delta: float) -> void:
 	if driver == null:
@@ -150,11 +153,9 @@ func _update_transmission(delta: float) -> void:
 	# Engine RPM based on wheel speed and gear ratio
 	var avg_wheel_speed = 0.0
 	var wheel_count = 0
-	for i in get_wheel_count():
-		var wheel = get_wheel(i)
-		if wheel:
-			avg_wheel_speed += wheel.rpm
-			wheel_count += 1
+	for wheel in _get_wheels():
+		avg_wheel_speed += wheel.rpm
+		wheel_count += 1
 	if wheel_count > 0:
 		avg_wheel_speed /= wheel_count
 	
@@ -180,11 +181,7 @@ func _update_wheel_visuals(delta: float) -> void:
 	if not suspension_visual:
 		return
 	
-	for i in get_wheel_count():
-		var wheel = get_wheel(i)
-		if not wheel:
-			continue
-		
+	for wheel in _get_wheels():
 		# Wheel rotation handled by VehicleBody3D automatically
 		# We can add custom visual mesh rotation here if needed
 		

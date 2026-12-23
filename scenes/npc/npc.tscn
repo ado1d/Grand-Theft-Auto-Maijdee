@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 id="uid://npc-scene"]
+[gd_scene load_steps=5 format=3 id="uid://npc-scene"]
 
 [ext_resource type="Script" id="uid://pedestrian-ai-script" path="res://scripts/pedestrian_ai.gd"]
 [ext_resource type="Script" id="uid://animation-sync-script" path="res://scripts/animation_sync.gd"]
@@ -10,14 +10,6 @@ height = 1.6
 [sub_resource type="CapsuleShape3D" id="npc_collision"]
 radius = 0.4
 height = 1.6
-
-[sub_resource type="AnimationTree" id="npc_anim_tree"]
-tree_root = SubResource("npc_anim_state_machine")
-
-[sub_resource type="AnimationNodeStateMachine" id="npc_anim_state_machine"]
-
-[sub_resource type="AnimationNodeBlendSpace1D" id="npc_locomotion_blend"]
-blend_times = [0.15, 0.15, 0.15]
 
 [node name="Npc" type="CharacterBody3D"]
 script = ExtResource("uid://pedestrian-ai-script")
@@ -32,7 +24,6 @@ shape = SubResource("npc_collision")
 translation = Vector3(0, 0.8, 0)
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
-anim_tree = SubResource("npc_anim_tree")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 target_desired_distance = 1.0

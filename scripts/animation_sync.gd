@@ -4,7 +4,7 @@ class_name AnimationSync
 # NPC AnimationTree state machine synchronization
 # Handles states: Idle, Walk, Run, Talk, Flee, Fight, Interact, Working, Investigating, Returning
 
-@export var anim_tree: AnimationTree = null
+var anim_tree: AnimationTree = null
 
 const STATE_IDLE = "Idle"
 const STATE_WALK = "Walk"
@@ -54,7 +54,7 @@ func travel(new_state: String) -> void:
 	var valid_transitions = {
 		STATE_IDLE: [STATE_WALK, STATE_RUN, STATE_TALK, STATE_FLEE, STATE_FIGHT, STATE_INTERACT, STATE_WORKING, STATE_INVESTIGATING, STATE_RETURNING],
 		STATE_WALK: [STATE_IDLE, STATE_RUN, STATE_TALK, STATE_FLEE, STATE_FIGHT, STATE_INTERACT, STATE_WORKING, STATE_INVESTIGATING, STATE_RETURNING],
-		STATE_RUN: [STATE_IDLE, STATE_WALK, STATE_FLEE, STATE_FIGHT, STATE_RETURNING],
+		STATE_RUN: [STATE_IDLE, STATE_WALK, STATE_TALK, STATE_FLEE, STATE_FIGHT, STATE_RETURNING],
 		STATE_TALK: [STATE_IDLE, STATE_WALK, STATE_INTERACT],
 		STATE_FLEE: [STATE_IDLE, STATE_RUN, STATE_FIGHT, STATE_RETURNING],
 		STATE_FIGHT: [STATE_IDLE, STATE_FLEE, STATE_RETURNING],

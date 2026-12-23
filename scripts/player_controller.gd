@@ -56,7 +56,7 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	# Ground detection
-	was_grounded := is_grounded
+	var was_grounded = is_grounded
 	is_grounded = is_on_floor()
 	
 	# Coyote time: allow jump shortly after leaving ground

@@ -4,7 +4,7 @@ class_name PlayerAnimSync
 # Player AnimationTree state machine synchronization
 # Handles: Idle -> BlendSpace1D (Walk/Run/Sprint) -> Jump -> VehicleEnter/VehicleExit
 
-@export var anim_tree: AnimationTree = null
+var anim_tree: AnimationTree = null
 
 const STATE_IDLE = "Idle"
 const STATE_LOCOMOTION = "Locomotion"

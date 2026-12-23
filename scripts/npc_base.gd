@@ -14,6 +14,7 @@ enum NpcState {
 	FLEEING,
 	FIGHTING,
 	RETURNING,
+	INTERACTING,
 }
 
 var state: int = NpcState.IDLE
@@ -67,6 +68,9 @@ func set_fighting() -> void:
 
 func set_returning() -> void:
 	set_state(NpcState.RETURNING)
+
+func set_interacting() -> void:
+	set_state(NpcState.INTERACTING)
 
 func is_idle() -> bool:
 	return state == NpcState.IDLE
