@@ -61,7 +61,7 @@ New/updated check commands (all run from the project root):
 | `assets/materials/README.md` | UPDATED | +2 (car and motorcycle rows) |
 | 20 `.tscn` scene files (building, bus_terminal, district_collectorate, govt_college, local_market, door_piece, roof_piece, wall_corner, wall_piece, window_piece, road, road_curve, road_intersection, road_straight, bangla_signboard, electric_pole, tea_stall, water_tank, car, motorcycle) | UPDATED | each: -1 empty `StandardMaterial3D` sub_resource, +1 `[ext_resource]` to the matching `.tres`, `material_override` switched from `SubResource` to `ExtResource` |
 
-Checkers created outside the repo (for reproducibility): `D:\tmp\check-street-ground.js`, `D:\tmp\check-player-texture.js`, `D:\tmp\check-static-body-mesh.js`, `D:\tmp\check-material-wiring.js`.
+Checkers created outside the repo (for reproducibility): `D:\tmp\check-street-ground.js`, `D:\tmp\check-player-texture.js`, `D:\tmp\check-static-body-mesh.js`, `D:\tmp\check-material-wiring.js`, `D:\tmp\check-camera-script.js`, `D:\tmp\check-input-handler-path.js`.
 
 ## Deviations from Plan
 
@@ -122,3 +122,13 @@ Effects: the camera scene failed to load / the Camera3D node had no `ThirdPerson
 Fix: `scenes/camera/camera.tscn` now declares an `[ext_resource type="Script" id="uid://third-person-camera-script" path="res://scripts/third_person_camera.gd"]` and the Camera3D node has `script = ExtResource("uid://third-person-camera-script")`; the abstract Environment sub_resource and its `environment = SubResource(...)` property were removed.
 
 Validation: `check-godot-parse.js` was extended to flag abstract sub_resource types (Environment, Sky, SkyMultiband, GradientTexture2D, Texture2D, AudioStream) — RED (camera.tscn: `sub_resource type="Environment" is abstract and cannot be instantiated`) before the fix; new `check-camera-script.js` (RED: `Camera3D node has no script = ExtResource(...) attached`) also passed after. All checkers pass.
+
+## InputHandler Node Path Fix (added later)
+
+Runtime output showed: `ERROR: Node not found: "/root/InputHandler" (absolute path attempted from "/root/Main/Camera3D")` at `scripts/third_person_camera.gd:25` in `_ready()`. The same wrong path was used in `scripts/player_controller.gd:25` and `scripts/vehicle_controller.gd:25`.
+
+Root cause: `InputHandler` is a child of the scene root `Main`, so its absolute path is `/root/Main/InputHandler`; `/root/InputHandler` does not exist.
+
+Fix: replaced `"/root/InputHandler"` with `"/root/Main/InputHandler"` in `scripts/third_person_camera.gd`, `scripts/player_controller.gd`, and `scripts/vehicle_controller.gd`. All other `/root/...` references in the repo already used the correct `/root/Main/<Node>` form.
+
+Validation: new `D:\tmp\check-input-handler-path.js` (RED: 3 files referenced the wrong path) → GREEN; all checkers pass.
