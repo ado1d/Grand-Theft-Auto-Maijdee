@@ -3,6 +3,7 @@ class_name PlayerController
 
 # Third-person player controller
 # Phase 1: Walk, sprint, jump, interact, enter/exit vehicles
+# Phase 2: Momentum physics, slope sliding, step height, AnimationTree sync
 
 @export var walk_speed: float = 4.0
 @export var sprint_speed: float = 7.0
@@ -11,6 +12,12 @@ class_name PlayerController
 @export var rotation_speed: float = 10.0
 @export var acceleration: float = 12.0
 @export var friction: float = 8.0
+
+# Physics polish
+@export var step_height: float = 0.3
+@export var floor_max_angle: float = 45.0
+@export var coyote_time: float = 0.1
+@export var jump_buffer_time: float = 0.15
 
 var is_sprinting: bool = false
 var is_grounded: bool = false
@@ -21,16 +28,50 @@ var current_vehicle: Node3D = null
 var health: float = 100.0
 var max_health: float = 100.0
 
+# Coyote time & jump buffer
+var coyote_timer: float = 0.0
+var jump_buffer_timer: float = 0.0
+
+# Animation sync
+var anim_sync: PlayerAnimSync = null
+
 func _ready() -> void:
 	input_handler = get_node("/root/Main/InputHandler")
 	camera = get_node_or_null("../Camera3D")
 	
+	# Configure CharacterBody3D physics properties
+	step_height = step_height
+	floor_max_angle = deg_to_rad(floor_max_angle)
+	
+	# Setup animation sync
+	var anim_tree = get_node_or_null("AnimationTree") as AnimationTree
+	if anim_tree:
+		anim_sync = PlayerAnimSync.new(anim_tree)
 
 func _physics_process(delta: float) -> void:
 	if current_vehicle != null:
-		return  # Player is in vehicle, don't process movement
+		# In vehicle - sync animation if needed
+		if anim_sync and anim_sync.is_in_state("VehicleEnter"):
+			anim_sync.travel("VehicleExit")
+		return
 	
+	# Ground detection
+	was_grounded := is_grounded
 	is_grounded = is_on_floor()
+	
+	# Coyote time: allow jump shortly after leaving ground
+	if was_grounded and not is_grounded:
+		coyote_timer = coyote_time
+	elif is_grounded:
+		coyote_timer = 0.0
+	else:
+		coyote_timer -= delta
+	
+	# Jump buffer: store jump input for a short time
+	if input_handler.is_action_just_pressed("jump"):
+		jump_buffer_timer = jump_buffer_time
+	else:
+		jump_buffer_timer -= delta
 	
 	# Handle gravity
 	if not is_grounded:
@@ -40,6 +81,9 @@ func _physics_process(delta: float) -> void:
 	var input_vector = input_handler.get_movement_vector()
 	
 	# Calculate target direction relative to camera
+	var move_direction: Vector3 = Vector3.ZERO
+	var target_velocity: Vector3 = Vector3.ZERO
+	
 	if camera:
 		var cam_forward = camera.global_transform.basis.z * -1.0
 		var cam_right = camera.global_transform.basis.x
@@ -48,15 +92,15 @@ func _physics_process(delta: float) -> void:
 		cam_forward = cam_forward.normalized()
 		cam_right = cam_right.normalized()
 		
-		var move_direction = (cam_forward * input_vector.y + cam_right * input_vector.x).normalized()
-		var target_velocity = move_direction * (sprint_speed if is_sprinting else walk_speed)
+		move_direction = (cam_forward * input_vector.y + cam_right * input_vector.x).normalized()
+		var current_speed = sprint_speed if is_sprinting else walk_speed
+		target_velocity = move_direction * current_speed
 		
-		# Smooth acceleration
-		velocity = Vector3(
-			lerp(velocity.x, target_velocity.x, acceleration * delta),
-			velocity.y,
-			lerp(velocity.z, target_velocity.z, acceleration * delta)
-		)
+		# Momentum-based acceleration (lerp on full velocity vector XZ)
+		var horiz_velocity = Vector3(velocity.x, 0.0, velocity.z)
+		var horiz_target = Vector3(target_velocity.x, 0.0, target_velocity.z)
+		var new_horiz = horiz_velocity.lerp(horiz_target, acceleration * delta)
+		velocity = Vector3(new_horiz.x, velocity.y, new_horiz.z)
 		
 		# Rotate player to face movement direction
 		if move_direction.length() > 0.1:
@@ -64,17 +108,26 @@ func _physics_process(delta: float) -> void:
 			rotation.y = lerp_angle(rotation.y, target_rotation, rotation_speed * delta)
 	else:
 		# Fallback: move relative to player's own forward
-		var move_direction = Vector3(input_vector.x, 0, input_vector.y)
-		var target_velocity = move_direction * (sprint_speed if is_sprinting else walk_speed)
-		velocity = Vector3(
-			lerp(velocity.x, target_velocity.x, acceleration * delta),
-			velocity.y,
-			lerp(velocity.z, target_velocity.z, acceleration * delta)
-		)
+		move_direction = Vector3(input_vector.x, 0, input_vector.y)
+		var current_speed = sprint_speed if is_sprinting else walk_speed
+		target_velocity = move_direction * current_speed
+		
+		var horiz_velocity = Vector3(velocity.x, 0.0, velocity.z)
+		var horiz_target = Vector3(target_velocity.x, 0.0, target_velocity.z)
+		var new_horiz = horiz_velocity.lerp(horiz_target, acceleration * delta)
+		velocity = Vector3(new_horiz.x, velocity.y, new_horiz.z)
 	
-	# Jump
-	if is_grounded and input_handler.is_action_just_pressed("jump"):
+	# Jump with coyote time and jump buffer
+	var can_jump = is_grounded or coyote_timer > 0.0
+	if can_jump and jump_buffer_timer > 0.0:
 		velocity = Vector3(velocity.x, jump_velocity, velocity.z)
+		coyote_timer = 0.0
+		jump_buffer_timer = 0.0
+		
+		# Trigger jump animation
+		if anim_sync:
+			anim_sync.travel("Jump")
+			anim_sync.set_jump_phase(0)  # Jump start
 	
 	# Sprint toggle
 	if input_handler.is_action_pressed("sprint"):
@@ -84,11 +137,21 @@ func _physics_process(delta: float) -> void:
 	
 	# Apply friction when not moving
 	if input_vector.length() < 0.1:
-		velocity = Vector3(
-			lerp(velocity.x, 0.0, friction * delta),
-			velocity.y,
-			lerp(velocity.z, 0.0, friction * delta)
-		)
+		var horiz_vel = Vector3(velocity.x, 0.0, velocity.z)
+		var new_horiz = horiz_vel.lerp(Vector3.ZERO, friction * delta)
+		velocity = Vector3(new_horiz.x, velocity.y, new_horiz.z)
+	
+	# Slope sliding: if on floor but slope too steep, slide down
+	if is_grounded:
+		var floor_normal = get_floor_normal()
+		var floor_angle = acos(floor_normal.y)
+		if floor_angle > floor_max_angle:
+			# Slide along floor normal
+			var slide_dir = (floor_normal * velocity.dot(floor_normal)).normalized()
+			velocity = Vector3(slide_dir.x * velocity.length(), velocity.y, slide_dir.z * velocity.length())
+	
+	# Sync animation state
+	_update_animation_state(move_direction)
 	
 	# React to interact and vehicle enter/exit input actions
 	if input_handler.is_action_just_pressed("interact"):
@@ -97,10 +160,32 @@ func _physics_process(delta: float) -> void:
 		_on_enter_exit_vehicle()
 	
 	move_and_slide()
+	
+	# Post-move: check for landing
+	if not was_grounded and is_grounded and anim_sync:
+		anim_sync.set_jump_phase(2)  # Jump land
+
+func _update_animation_state(move_direction: Vector3) -> void:
+	if not anim_sync:
+		return
+	
+	var horiz_speed = Vector3(velocity.x, 0.0, velocity.z).length()
+	
+	if not is_grounded:
+		# In air - handled by jump phases
+		return
+	elif horiz_speed < 0.1:
+		anim_sync.travel("Idle")
+		anim_sync.set_locomotion_speed(0.0)
+	elif is_sprinting:
+		anim_sync.travel("Locomotion")
+		anim_sync.set_locomotion_speed(sprint_speed)
+	else:
+		anim_sync.travel("Locomotion")
+		anim_sync.set_locomotion_speed(walk_speed)
 
 func _on_interact() -> void:
 	print("Interact pressed")
-	# Raycast to interactable objects
 	var space_state = get_world_3d().direct_space_state
 	var from = global_position + Vector3(0, 1, 0)
 	var to = from + camera.global_transform.basis.z * -1.0 * 3.0
@@ -120,7 +205,6 @@ func _on_enter_exit_vehicle() -> void:
 		_enter_vehicle()
 
 func _enter_vehicle() -> void:
-	# Find nearby vehicle
 	var space_state = get_world_3d().direct_space_state
 	var from = global_position
 	var to = from + Vector3(0, -2, 0)
@@ -132,6 +216,8 @@ func _enter_vehicle() -> void:
 		current_vehicle = result.collider
 		if current_vehicle.has_method("enter_vehicle"):
 			current_vehicle.enter_vehicle(self)
+		if anim_sync:
+			anim_sync.travel("VehicleEnter")
 		set_physics_process(false)
 		visible = false
 
@@ -142,6 +228,8 @@ func _exit_vehicle() -> void:
 	set_physics_process(true)
 	visible = true
 	global_position = global_position + Vector3(0, 1, 0)
+	if anim_sync:
+		anim_sync.travel("VehicleExit")
 
 func take_damage(amount: float) -> void:
 	health -= amount
@@ -150,5 +238,4 @@ func take_damage(amount: float) -> void:
 
 func _Die() -> void:
 	print("Player died")
-	# Respawn logic would go here
 	health = max_health
