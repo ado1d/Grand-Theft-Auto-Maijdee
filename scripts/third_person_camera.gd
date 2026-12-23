@@ -25,7 +25,7 @@ class_name ThirdPersonCamera
 
 var target: Node3D = null
 var current_yaw: float = 0.0
-var current_pitch: float = -30.0
+var current_pitch: float = 30.0
 var current_distance: float = 5.0
 var desired_distance: float = 5.0
 var current_fov: float = 75.0
@@ -56,8 +56,8 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseMotion:
 		current_yaw -= event.relative.x * rotation_speed * 0.001
-		current_pitch -= event.relative.y * rotation_speed * 0.001
-		current_pitch = clamp(current_pitch, -80.0, -10.0)
+		current_pitch += event.relative.y * rotation_speed * 0.001
+		current_pitch = clamp(current_pitch, 10.0, 80.0)
 	
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
@@ -82,8 +82,8 @@ func _process(delta: float) -> void:
 	var right_stick_y = Input.get_joy_axis(0, 3)
 	if abs(right_stick_x) > 0.15 or abs(right_stick_y) > 0.15:
 		current_yaw += right_stick_x * rotation_speed * delta
-		current_pitch -= right_stick_y * rotation_speed * delta
-		current_pitch = clamp(current_pitch, -80.0, -10.0)
+		current_pitch += right_stick_y * rotation_speed * delta
+		current_pitch = clamp(current_pitch, 10.0, 80.0)
 	
 	# Zoom with gamepad triggers
 	var left_trigger = Input.get_joy_axis(0, 4)

@@ -131,6 +131,14 @@ with void beyond it. Three layers of protection added:
 Also hardened two checkers that were attribute-order sensitive (`material-wiring`)
 and unique_id sensitive (`controls-camera`).
 
+## Camera Pitch Convention Fix (added later)
+
+The view sat at ground level looking up. Root cause: with `current_pitch = -30°`, the
+orbit formula placed the camera **0.5 m below the player's feet**, so the collision ray
+snapped it to the ground surface. Pitch is now positive (default 30°, clamp 10..80°)
+which puts the camera above and behind the player looking down; mouse and gamepad
+pitch signs were flipped to match (mouse up looks up, stick up looks up).
+
 ## Deviations from Plan
 
 - **Image-model texture generation unavailable** ("Insufficient credits") — replaced with a Node/zlib procedural generator producing tileable PNGs. WHAT: Task 1 method changed. WHY: no credits for the image provider.
