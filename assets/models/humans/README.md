@@ -1,24 +1,25 @@
 # Humanoid character assets
 
-## CesiumMan.glb
+## pedestrian.glb / pedestrian_blue.glb / pedestrian_olive.glb
+
+- User-supplied character models with three clothing variants (white/blue/olive kurta).
+- Rigged humanoid, 1.75 m tall, with **Walk** and **Idle** animation clips.
+- Materials: skin, kurta, trousers, hair, shoes (textures auto-extracted on import).
+- License: supplied by the project owner — verify before public distribution.
+- Wired through `scenes/characters/human_character.tscn`; `GltfCharacter` picks a
+  variant deterministically from the NPC name, normalizes height, swaps the
+  procedural fallback out, and switches Walk/Idle by movement speed.
+
+## CesiumMan.glb (fallback / reference)
 
 - Source: Khronos glTF Sample Assets — https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CesiumMan
 - Author: Cesium (Analytical Graphics, Inc.)
 - License: **CC-BY 4.0** — https://creativecommons.org/licenses/by/4.0/
 - Attribution: “CesiumMan” © Cesium, licensed under CC-BY 4.0.
-- Usage: rigged humanoid with a single walk animation, imported by
-  `scenes/characters/human_character.tscn` and used for the player and NPCs.
+- Kept as a licensing-clean fallback and as a comparison reference.
 
-## Replacing with higher-quality models
+## Replacing or adding models
 
-Drop additional `.glb` files here and point `scenes/characters/human_character.tscn`
-at them, or create additional character scenes. The `GltfCharacter` script:
-
-- normalizes height to `target_height`
-- plays the first animation clip, scaled by movement speed
-- hides the procedural `Visuals` fallback when a model is present
-
-Recommended export settings for better realism:
-- Y-up, meters, origin at the feet
-- a skeleton with a walk clip named `walk` (idle/run optional)
-- height ≈ 1.75 m
+Drop a `.glb` here and either point `human_character.tscn` at it or add it to the
+`variants` array. Export requirements: Y-up, meters, origin at the feet, one
+skeleton, clips named `Walk` (required) and `Idle` (recommended), height ≈ 1.75 m.

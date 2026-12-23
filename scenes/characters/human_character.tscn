@@ -1,9 +1,12 @@
-[gd_scene load_steps=3 format=3 id="uid://human-character-scene"]
+[gd_scene load_steps=5 format=3 id="uid://human-character-scene"]
 
 [ext_resource type="Script" id="uid://gltf-character-script" path="res://scripts/gltf_character.gd"]
-[ext_resource type="PackedScene" id="uid://cesium-man-model" path="res://assets/models/humans/CesiumMan.glb"]
+[ext_resource type="PackedScene" id="uid://pedestrian-model" path="res://assets/models/humans/pedestrian.glb"]
+[ext_resource type="PackedScene" id="uid://pedestrian-blue-model" path="res://assets/models/humans/pedestrian_blue.glb"]
+[ext_resource type="PackedScene" id="uid://pedestrian-olive-model" path="res://assets/models/humans/pedestrian_olive.glb"]
 
 [node name="HumanCharacter" type="Node3D"]
 script = ExtResource("uid://gltf-character-script")
+variants = [ExtResource("uid://pedestrian-model"), ExtResource("uid://pedestrian-blue-model"), ExtResource("uid://pedestrian-olive-model")]
 
-[node name="Model" parent="." instance=ExtResource("uid://cesium-man-model")]
+[node name="Model" parent="." instance=ExtResource("uid://pedestrian-model")]

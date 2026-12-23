@@ -87,6 +87,20 @@ Implemented the texture-driven realism pass from `realistic-graphics.plan.md`:
 - **Building** — concrete plinth, door step and six window sills on the shophouse.
 - New checker `D:\tmp\check-controls-camera.js` (RED first, then GREEN).
 
+## Pedestrian Models Integrated (added later)
+
+User-supplied `pedestrian.glb`, `pedestrian_blue.glb`, `pedestrian_olive.glb`
+(1.75 m, rigged, **Walk** + **Idle** clips) replaced CesiumMan as the character:
+
+- `GltfCharacter` now picks a clothing variant deterministically from the NPC name,
+  frees the default model and instances the chosen one, normalizes height, and
+  switches between Walk and Idle clips based on movement speed (Walk playback is
+  scaled by speed).
+- `human_character.tscn` declares all three variants; player and NPCs inherit them.
+- `check-gltf-model.js` upgraded to verify the GLB files really contain Walk/Idle
+  clips and skins, that the character scene lists the variants, and that the script
+  plays both clips.
+
 ## Deviations from Plan
 
 - **Image-model texture generation unavailable** ("Insufficient credits") — replaced with a Node/zlib procedural generator producing tileable PNGs. WHAT: Task 1 method changed. WHY: no credits for the image provider.
