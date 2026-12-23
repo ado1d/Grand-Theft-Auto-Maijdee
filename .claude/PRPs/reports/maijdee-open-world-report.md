@@ -112,3 +112,13 @@ inline properties and was left as a sub_resource.
 
 Validation: `node "D:\tmp\check-material-wiring.js"` → `MATERIAL WIRING CHECK OK (31 files)`;
 all pre-existing checkers still pass.
+
+## Camera Scene Repair (added later)
+
+Root cause: commit `10ddf1f` mangled `scenes/camera/camera.tscn` — the `[script type="ThirdPersonCamera" ...]` attachment was dropped and the Environment ext_resource was converted into an invalid `[sub_resource type="Environment"]` (abstract class, cannot be instantiated).
+
+Effects: the camera scene failed to load / the Camera3D node had no `ThirdPersonCamera` script, so `main.gd`'s `camera.set_target(player)` failed and no camera existed in the tree; with no active Camera3D the game window showed nothing when running via Play (F5).
+
+Fix: `scenes/camera/camera.tscn` now declares an `[ext_resource type="Script" id="uid://third-person-camera-script" path="res://scripts/third_person_camera.gd"]` and the Camera3D node has `script = ExtResource("uid://third-person-camera-script")`; the abstract Environment sub_resource and its `environment = SubResource(...)` property were removed.
+
+Validation: `check-godot-parse.js` was extended to flag abstract sub_resource types (Environment, Sky, SkyMultiband, GradientTexture2D, Texture2D, AudioStream) — RED (camera.tscn: `sub_resource type="Environment" is abstract and cannot be instantiated`) before the fix; new `check-camera-script.js` (RED: `Camera3D node has no script = ExtResource(...) attached`) also passed after. All checkers pass.
