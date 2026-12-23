@@ -34,8 +34,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if driver == null:
-		engine_force = lerp(engine_force, 0, acceleration * delta * 0.5)
-		steering = lerp(steering, 0, acceleration * delta)
+		engine_force = lerp(engine_force, 0.0, acceleration * delta * 0.5)
+		steering = lerp(steering, 0.0, acceleration * delta)
 		return
 	
 	# Get input
@@ -49,10 +49,10 @@ func _physics_process(delta: float) -> void:
 		engine_force = lerp(engine_force, -reverse_speed * 100, acceleration * delta)
 		is_braking = false
 	else:
-		engine_force = lerp(engine_force, 0, acceleration * delta)
+		engine_force = lerp(engine_force, 0.0, acceleration * delta)
 	
 	if input_handler.is_action_pressed("sprint"):  # Brake
-		engine_force = lerp(engine_force, 0, brake_force * delta)
+		engine_force = lerp(engine_force, 0.0, brake_force * delta)
 		is_braking = true
 	else:
 		is_braking = false

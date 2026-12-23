@@ -85,9 +85,9 @@ func _physics_process(delta: float) -> void:
 	# Apply friction when not moving
 	if input_vector.length() < 0.1:
 		velocity = Vector3(
-			lerp(velocity.x, 0, friction * delta),
+			lerp(velocity.x, 0.0, friction * delta),
 			velocity.y,
-			lerp(velocity.z, 0, friction * delta)
+			lerp(velocity.z, 0.0, friction * delta)
 		)
 	
 	# React to interact and vehicle enter/exit input actions
