@@ -69,6 +69,18 @@ water tank; and the zones are populated with more buildings and NPCs.
 |---|---|
 | `D:\tmp\check-npc-building-detail.js` | NPC humanoid parts + walk palette script, building windows/door/sign/roof/tank/storeys/materials, zone building & NPC counts |
 
+## Lighting & Player Humanoid Pass (added later)
+
+The in-game screenshot showed a flat, unlit world (pitch-black surfaces, grey background) and the player still rendered as a giant white capsule.
+
+Fixes:
+- **WorldEnvironment** — new `scenes/environment/world_environment.tscn` instanced in `main.tscn`, backed by `assets/environment/environment.tres` (ProceduralSky background, sky-based ambient light, ACES tonemapping), `sky.tres`, `sky_material.tres`. The world is now lit by sky ambient instead of rendering black.
+- **Sun** — `DirectionalLight3D` now has an angled rotation, warm colour, `light_energy = 1.3`, and a longer shadow distance (150 m).
+- **Player humanoid** — `player.tscn` no longer uses a `CapsuleMesh`; it now has the same low-poly body as NPCs (Torso/Head/ArmL/ArmR/LegL/LegR) driven by `npc_visuals.gd` (palette + procedural walk cycle). Capsule collision retained.
+- **Checker updates** — `check-player-texture.js` accepts the humanoid Torso; new `check-lighting-humanoid.js` regression checker (RED: 12 issues → GREEN).
+
+Validation: 18 static checkers pass (tcn integrity 34 files, parse 57 files, lighting/humanoid OK).
+
 ## Next Steps
 
 - Remaining plan tasks: lane-based traffic AI (Task 8), landmark interiors (Task 10), foot IK (Task 12), player vehicle enter/exit animation (Task 14)

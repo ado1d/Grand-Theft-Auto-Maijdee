@@ -1,15 +1,25 @@
-[gd_scene load_steps=7 format=3 id="uid://player-scene"]
+[gd_scene load_steps=11 format=3 id="uid://player-scene"]
 
 [ext_resource type="Script" id="uid://player-controller-script" path="res://scripts/player_controller.gd"]
 [ext_resource type="Script" id="uid://player-anim-sync-script" path="res://scripts/player_anim_sync.gd"]
+[ext_resource type="Script" id="uid://npc-visuals-script" path="res://scripts/npc_visuals.gd"]
 
 [sub_resource type="CapsuleShape3D" id="capsule_shape"]
 radius = 0.5
 height = 2.0
 
-[sub_resource type="CapsuleMesh" id="placeholder_mesh"]
-radius = 0.5
-height = 2.0
+[sub_resource type="BoxMesh" id="torso_mesh"]
+size = Vector3(0.46, 0.66, 0.26)
+
+[sub_resource type="SphereMesh" id="head_mesh"]
+radius = 0.15
+height = 0.3
+
+[sub_resource type="BoxMesh" id="arm_mesh"]
+size = Vector3(0.1, 0.5, 0.12)
+
+[sub_resource type="BoxMesh" id="leg_mesh"]
+size = Vector3(0.15, 0.66, 0.17)
 
 [sub_resource type="AnimationNodeStateMachine" id="anim_state_machine"]
 
@@ -21,8 +31,44 @@ script = ExtResource("uid://player-controller-script")
 collision_layer = 1
 collision_mask = 1
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("placeholder_mesh")
+[node name="Visuals" type="Node3D" parent="."]
+script = ExtResource("uid://npc-visuals-script")
+
+[node name="Torso" type="MeshInstance3D" parent="Visuals"]
+mesh = SubResource("torso_mesh")
+translation = Vector3(0, 1.15, 0)
+
+[node name="Head" type="MeshInstance3D" parent="Visuals"]
+mesh = SubResource("head_mesh")
+translation = Vector3(0, 1.57, 0)
+
+[node name="ArmL" type="Node3D" parent="Visuals"]
+translation = Vector3(-0.3, 1.42, 0)
+
+[node name="ArmLMesh" type="MeshInstance3D" parent="Visuals/ArmL"]
+mesh = SubResource("arm_mesh")
+translation = Vector3(0, -0.25, 0)
+
+[node name="ArmR" type="Node3D" parent="Visuals"]
+translation = Vector3(0.3, 1.42, 0)
+
+[node name="ArmRMesh" type="MeshInstance3D" parent="Visuals/ArmR"]
+mesh = SubResource("arm_mesh")
+translation = Vector3(0, -0.25, 0)
+
+[node name="LegL" type="Node3D" parent="Visuals"]
+translation = Vector3(-0.11, 0.82, 0)
+
+[node name="LegLMesh" type="MeshInstance3D" parent="Visuals/LegL"]
+mesh = SubResource("leg_mesh")
+translation = Vector3(0, -0.33, 0)
+
+[node name="LegR" type="Node3D" parent="Visuals"]
+translation = Vector3(0.11, 0.82, 0)
+
+[node name="LegRMesh" type="MeshInstance3D" parent="Visuals/LegR"]
+mesh = SubResource("leg_mesh")
+translation = Vector3(0, -0.33, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("capsule_shape")

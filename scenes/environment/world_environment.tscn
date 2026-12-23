@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 id="uid://world-environment-scene"]
+
+[ext_resource type="Environment" id="environment_resource" path="res://assets/environment/environment.tres"]
+
+[node name="WorldEnvironment" type="WorldEnvironment"]
+environment = ExtResource("environment_resource")

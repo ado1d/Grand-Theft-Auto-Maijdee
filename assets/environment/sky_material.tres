@@ -1,0 +1,11 @@
+[gd_resource type="ProceduralSkyMaterial" load_steps=1 format=3 id="uid://maijdee-sky-material"]
+
+[resource]
+sky_top_color = Color(0.24, 0.42, 0.72, 1)
+sky_horizon_color = Color(0.71, 0.76, 0.8, 1)
+sky_curve = 0.15
+ground_bottom_color = Color(0.2, 0.18, 0.15, 1)
+ground_horizon_color = Color(0.6, 0.55, 0.48, 1)
+ground_curve = 0.02
+sun_angle_max = 30.0
+sun_curve = 0.1

@@ -1,0 +1,6 @@
+[gd_resource type="Sky" load_steps=2 format=3 id="uid://maijdee-sky"]
+
+[ext_resource type="ProceduralSkyMaterial" id="sky_material" path="res://assets/environment/sky_material.tres"]
+
+[resource]
+sky_material = ExtResource("sky_material")
