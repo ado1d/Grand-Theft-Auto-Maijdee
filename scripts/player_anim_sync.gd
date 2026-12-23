@@ -25,15 +25,13 @@ func _setup_state_machine() -> void:
 		push_error("PlayerAnimSync: AnimationTree root is not a StateMachine")
 		return
 	
-	# Get the BlendSpace1D sub-resource for locomotion blending
-	var locomotion_blend: AnimationNodeBlendSpace1D = anim_tree.find_node("Locomotion", true, false) as AnimationNodeBlendSpace1D
-	if not locomotion_blend:
-		# Try to find it in the sub-resources
-		for i in range(anim_tree.get_sub_resource_count()):
-			var res = anim_tree.get_sub_resource(i)
-			if res is AnimationNodeBlendSpace1D:
-				locomotion_blend = res
-				break
+	# Find the BlendSpace1D sub-resource for locomotion blending
+	var locomotion_blend: AnimationNodeBlendSpace1D = null
+	for i in range(anim_tree.get_sub_resource_count()):
+		var res = anim_tree.get_sub_resource(i)
+		if res is AnimationNodeBlendSpace1D:
+			locomotion_blend = res
+			break
 	
 	# Add states to the state machine
 	# Idle state (AnimationNodeAnimation)
