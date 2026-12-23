@@ -11,18 +11,12 @@ class_name Main
 var player: PlayerController = null
 var camera: ThirdPersonCamera = null
 var input_handler: InputHandler = null
-var world_time: WorldTime = null
 
 func _ready() -> void:
-	# Initialize input handler
-	input_handler = InputHandler.new()
-	add_child(input_handler)
-	input_handler.name = "InputHandler"
-	
-	# Initialize world time
-	world_time = WorldTime.new()
-	add_child(world_time)
-	world_time.name = "WorldTime"
+	# InputHandler is defined in the main scene
+	input_handler = get_node_or_null("/root/Main/InputHandler") as InputHandler
+	if input_handler == null:
+		push_error("InputHandler node not found in the main scene")
 
 	# Phase 4: Living City systems
 	var traffic_ai = TrafficAI.new()
@@ -69,7 +63,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	# Pause menu
-	if input_handler.is_action_just_pressed("pause"):
+	if input_handler and input_handler.is_action_just_pressed("pause"):
 		var paused = get_tree().paused
 		get_tree().paused = not paused
 		Input.set_mouse_mode(
