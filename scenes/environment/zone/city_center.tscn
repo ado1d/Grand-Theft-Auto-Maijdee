@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 id="uid://city-center-scene"]
+[gd_scene load_steps=11 format=3 id="uid://city-center-scene"]
 
 [ext_resource type="PackedScene" id="uid://road-straight-scene" path="res://scenes/environment/road_network/road_straight.tscn"]
 
@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" id="uid://electric-pole-scene" path="res://scenes/environment/urban_assets/electric_pole.tscn"]
 
 [ext_resource type="PackedScene" id="uid://npc-scene" path="res://scenes/npc/npc.tscn"]
+
+[ext_resource type="PackedScene" id="uid://cable-span-scene" path="res://scenes/environment/urban_assets/cable_span.tscn"]
 
 [node name="CityCenterZone" type="Node3D"]
 
@@ -64,3 +66,10 @@ translation = Vector3(6, 0, 18)
 
 [node name="ElectricPole3" parent="." instance=ExtResource("uid://electric-pole-scene")]
 translation = Vector3(-10, 0, -12)
+
+[node name="CableSpan1" parent="." instance=ExtResource("uid://cable-span-scene")]
+translation = Vector3(0, 5.2, 0)
+
+[node name="CableSpan2" parent="." instance=ExtResource("uid://cable-span-scene")]
+translation = Vector3(8, 5.0, 0)
+rotation = Vector3(0, 1.5708, 0)

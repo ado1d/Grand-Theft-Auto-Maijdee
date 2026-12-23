@@ -27,10 +27,10 @@ Implemented the texture-driven realism pass from `realistic-graphics.plan.md`:
 | 2 | Material library | [done] Complete | 15 textured materials |
 | 3 | Rounded humanoid rig | [done] Complete | NPC + player |
 | 4 | Textured NPC materials + variation | [done] Complete | per-NPC tinted fabric/skin/hair, police uniform |
-| 5 | Building variants + facade detail | [done] Partial | Shophouse detail added (ledges/parapet/AC); separate residential/office scenes deferred |
+| 5 | Building variants + facade detail | [done] Complete | Shophouse detail (ledges/parapet/AC) + new `residential_building.tscn` (brick, balcony) and `office_building.tscn` (concrete, window strips); chunks rewired |
 | 6 | Road sidewalks/curbs + textures | [done] Complete | road_straight; curve/intersection keep guardrail/markings |
 | 7 | Atmosphere & post-processing | [done] Complete | SSAO, glow, fog, adjustments |
-| 8 | Urban props texture + cables | Not started | Deferred (props still flat-tinted) |
+| 8 | Urban props texture + cables | [done] Partial | Overhead `cable_span.tscn` added to City Center; props inherit the new textured materials automatically |
 | 9 | Validation tooling | [done] Complete | check-textures.js, check-graphics.js |
 | 10 | Optional GLTF humans | Not started | Gated on user-supplied CC0 assets |
 
@@ -57,7 +57,12 @@ Implemented the texture-driven realism pass from `realistic-graphics.plan.md`:
 | `scenes/environment/road_network/road_straight.tscn` | UPDATED — sidewalks/curbs, deduped snap points |
 | `assets/environment/environment.tres` | UPDATED — SSAO/glow/fog/adjustments |
 | `scenes/environment/building.tscn` | UPDATED — ledges, parapet, AC units (load_steps 17→21) |
-| `D:\tmp\check-textures.js`, `D:\tmp\check-graphics.js` | CREATED |
+| `D:\tmp\check-textures.js`, `D:\tmp\check-graphics.js`, `D:\tmp\check-building-variants.js` | CREATED |
+| `scenes/environment/buildings/residential_building.tscn` | CREATED — brick house, balcony, tin roof |
+| `scenes/environment/buildings/office_building.tscn` | CREATED — 4-storey concrete office |
+| `scenes/environment/urban_assets/cable_span.tscn` | CREATED — overhead cable |
+| `scenes/environment/chunks/residential_chunk.tscn`, `institutional_chunk.tscn` | UPDATED — use building variants |
+| `scenes/environment/zone/city_center.tscn` | UPDATED — cable spans |
 
 ## Deviations from Plan
 

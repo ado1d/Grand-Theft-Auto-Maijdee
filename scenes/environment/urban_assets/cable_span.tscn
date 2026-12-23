@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 id="uid://cable-span-scene"]
+
+[ext_resource type="StandardMaterial3D" id="metal_material" path="res://assets/materials/metal.tres"]
+
+[sub_resource type="CylinderMesh" id="cable_mesh"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 16.0
+radial_segments = 6
+rings = 1
+
+[node name="CableSpan" type="Node3D"]
+
+[node name="Cable" type="MeshInstance3D" parent="."]
+mesh = SubResource("cable_mesh")
+material_override = ExtResource("metal_material")
+rotation = Vector3(0, 0, 1.5708)
