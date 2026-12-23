@@ -1,12 +1,12 @@
 [gd_scene load_steps=4 format=3 id="uid://wall-piece-scene"]
 
-[ext_resource type="StandardMaterial3D" id="concrete_material" path="res://assets/materials/concrete.tres"]
+[ext_resource type="StandardMaterial3D" id="brick_material" path="res://assets/materials/brick.tres"]
 
 [sub_resource type="BoxMesh" id="wall_mesh"]
-size = Vector3(4, 3, 2)
+size = Vector3(4, 3, 0.3)
 
 [sub_resource type="BoxShape3D" id="wall_collision"]
-size = Vector3(4, 3, 2)
+size = Vector3(4, 3, 0.3)
 
 [node name="WallPiece" type="StaticBody3D"]
 collision_layer = 1
@@ -14,19 +14,7 @@ collision_mask = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("wall_mesh")
-material_override = ExtResource("concrete_material")
+material_override = ExtResource("brick_material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("wall_collision")
-
-[node name="SnapPointFront" type="Marker3D" parent="."]
-translation = Vector3(0, 0, 2)
-
-[node name="SnapPointBack" type="Marker3D" parent="."]
-translation = Vector3(0, 0, -2)
-
-[node name="SnapPointLeft" type="Marker3D" parent="."]
-translation = Vector3(-2, 0, 0)
-
-[node name="SnapPointRight" type="Marker3D" parent="."]
-translation = Vector3(2, 0, 0)

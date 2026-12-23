@@ -1,29 +1,36 @@
-[gd_scene load_steps=6 format=3 id="uid://window-piece-scene"]
+[gd_scene load_steps=7 format=3 id="uid://window-piece-scene"]
 
-[ext_resource type="StandardMaterial3D" id="concrete_material" path="res://assets/materials/concrete.tres"]
 [ext_resource type="StandardMaterial3D" id="glass_material" path="res://assets/materials/glass.tres"]
+[ext_resource type="StandardMaterial3D" id="frame_material" path="res://assets/materials/concrete.tres"]
 
-[sub_resource type="BoxMesh" id="window_mesh"]
-size = Vector3(4, 3, 2)
+[sub_resource type="BoxMesh" id="frame_mesh"]
+size = Vector3(2.2, 2.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="frame_collision"]
+size = Vector3(2.2, 2.2, 0.3)
 
 [sub_resource type="PlaneMesh" id="glass_mesh"]
-size = Vector2(8, 20)
+size = Vector2(1.8, 1.8)
 
-[sub_resource type="BoxShape3D" id="window_collision"]
-size = Vector3(4, 3, 2)
+[sub_resource type="BoxShape3D" id="glass_collision"]
+size = Vector3(1.8, 1.8, 0.05)
 
 [node name="WindowPiece" type="StaticBody3D"]
 collision_layer = 1
 collision_mask = 1
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("window_mesh")
-material_override = ExtResource("concrete_material")
+[node name="Frame" type="MeshInstance3D" parent="."]
+mesh = SubResource("frame_mesh")
+material_override = ExtResource("frame_material")
 
-[node name="WindowGlass" type="MeshInstance3D" parent="."]
+[node name="FrameCollision" type="CollisionShape3D" parent="."]
+shape = SubResource("frame_collision")
+
+[node name="Glass" type="MeshInstance3D" parent="."]
 mesh = SubResource("glass_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(0, 0, 0.1)
+translation = Vector3(0, 0, 0.15)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("window_collision")
+[node name="GlassCollision" type="CollisionShape3D" parent="."]
+shape = SubResource("glass_collision")
+translation = Vector3(0, 0, 0.15)

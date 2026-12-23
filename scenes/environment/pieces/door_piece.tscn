@@ -1,24 +1,46 @@
-[gd_scene load_steps=4 format=3 id="uid://door-piece-scene"]
+[gd_scene load_steps=7 format=3 id="uid://door-piece-scene"]
 
-[ext_resource type="StandardMaterial3D" id="metal_material" path="res://assets/materials/metal.tres"]
+[ext_resource type="StandardMaterial3D" id="door_material" path="res://assets/materials/metal.tres"]
+[ext_resource type="StandardMaterial3D" id="frame_material" path="res://assets/materials/concrete.tres"]
+
+[sub_resource type="BoxMesh" id="door_frame_mesh"]
+size = Vector3(2.2, 3.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="door_frame_collision"]
+size = Vector3(2.2, 3.2, 0.3)
 
 [sub_resource type="BoxMesh" id="door_mesh"]
-size = Vector3(4, 3, 2)
+size = Vector3(1.8, 2.8, 0.1)
 
-[sub_resource type="BoxMesh" id="doorframe_mesh"]
-size = Vector3(4, 3, 2)
+[sub_resource type="BoxShape3D" id="door_collision"]
+size = Vector3(1.8, 2.8, 0.1)
 
 [node name="DoorPiece" type="StaticBody3D"]
 collision_layer = 1
 collision_mask = 1
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("door_mesh")
-material_override = ExtResource("metal_material")
-
 [node name="DoorFrame" type="MeshInstance3D" parent="."]
-mesh = SubResource("doorframe_mesh")
-material_override = ExtResource("metal_material")
+mesh = SubResource("door_frame_mesh")
+material_override = ExtResource("frame_material")
 
-[node name="EntranceMarker" type="Marker3D" parent="."]
-translation = Vector3(0, 0, 0.1)
+[node name="DoorFrameCollision" type="CollisionShape3D" parent="."]
+shape = SubResource("door_frame_collision")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+mesh = SubResource("door_mesh")
+material_override = ExtResource("door_material")
+translation = Vector3(0, 0, 0.2)
+
+[node name="DoorCollision" type="CollisionShape3D" parent="."]
+shape = SubResource("door_collision")
+translation = Vector3(0, 0, 0.2)
+
+[node name="DoorTrigger" type="Area3D" parent="."]
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="DoorTriggerShape" type="CollisionShape3D" parent="DoorTrigger"]
+shape = SubResource("door_collision")
+translation = Vector3(0, 1.5, 0.5)

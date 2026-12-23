@@ -3,10 +3,10 @@
 [ext_resource type="StandardMaterial3D" id="roof_material" path="res://assets/materials/roof.tres"]
 
 [sub_resource type="BoxMesh" id="roof_mesh"]
-size = Vector3(4, 3, 2)
+size = Vector3(4, 0.3, 4)
 
 [sub_resource type="BoxShape3D" id="roof_collision"]
-size = Vector3(4, 3, 2)
+size = Vector3(4, 0.3, 4)
 
 [node name="RoofPiece" type="StaticBody3D"]
 collision_layer = 1

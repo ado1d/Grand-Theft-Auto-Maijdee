@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 id="uid://roof-corner-scene"]
+
+[ext_resource type="StandardMaterial3D" id="roof_material" path="res://assets/materials/roof.tres"]
+
+[sub_resource type="BoxMesh" id="roof_corner_mesh"]
+size = Vector3(4, 0.3, 4)
+
+[sub_resource type="BoxShape3D" id="roof_corner_collision"]
+size = Vector3(4, 0.3, 4)
+
+[node name="RoofCorner" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("roof_corner_mesh")
+material_override = ExtResource("roof_material")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("roof_corner_collision")
