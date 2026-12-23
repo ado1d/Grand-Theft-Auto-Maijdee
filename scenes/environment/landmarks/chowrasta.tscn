@@ -1,9 +1,10 @@
 [gd_scene load_steps=3 format=3 id="uid://chowrasta-scene"]
 
 [sub_resource type="BoxShape3D" id="plaza_collision"]
+size = Vector3(8, 0.2, 20)
 
 [sub_resource type="PlaneMesh" id="plaza_mesh"]
-size = Vector3(8, 20, 0)
+size = Vector2(8, 20)
 
 [node name="Chowrasta" type="Node3D"]
 

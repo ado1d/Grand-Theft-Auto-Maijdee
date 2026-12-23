@@ -3,7 +3,7 @@
 [ext_resource type="StandardMaterial3D" id="asphalt_material" path="res://assets/materials/asphalt.tres"]
 
 [sub_resource type="PlaneMesh" id="curve_mesh"]
-size = Vector3(14.14, 14.14, 0)
+size = Vector2(14.14, 14.14)
 
 [sub_resource type="BoxShape3D" id="curve_collision"]
 size = Vector3(14.14, 0.2, 14.14)

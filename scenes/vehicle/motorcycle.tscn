@@ -3,6 +3,7 @@
 [ext_resource type="StandardMaterial3D" id="motorcycle_material" path="res://assets/materials/motorcycle.tres"]
 
 [sub_resource type="BoxShape3D" id="motorcycle_collision"]
+size = Vector3(4, 3, 2)
 
 [sub_resource type="BoxMesh" id="motorcycle_mesh"]
 size = Vector3(4, 3, 2)

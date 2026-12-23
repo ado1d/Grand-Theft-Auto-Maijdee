@@ -3,9 +3,10 @@
 [ext_resource type="PackedScene" id="uid://road-scene" path="res://scenes/environment/road.tscn"]
 
 [sub_resource type="BoxShape3D" id="ground_shape"]
+size = Vector3(8, 0.2, 20)
 
 [sub_resource type="PlaneMesh" id="ground_mesh"]
-size = Vector3(8, 20, 0)
+size = Vector2(8, 20)
 
 [node name="StreetEnvironment" type="Node3D"]
 

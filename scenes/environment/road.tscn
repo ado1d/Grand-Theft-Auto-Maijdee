@@ -3,9 +3,10 @@
 [ext_resource type="StandardMaterial3D" id="asphalt_material" path="res://assets/materials/asphalt.tres"]
 
 [sub_resource type="PlaneMesh" id="road_mesh"]
-size = Vector3(8, 20, 0)
+size = Vector2(8, 20)
 
 [sub_resource type="BoxShape3D" id="road_collision"]
+size = Vector3(8, 0.2, 20)
 
 [node name="Road" type="StaticBody3D"]
 collision_layer = 1

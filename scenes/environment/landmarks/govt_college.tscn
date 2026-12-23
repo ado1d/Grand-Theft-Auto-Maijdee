@@ -6,6 +6,7 @@
 size = Vector3(4, 3, 2)
 
 [sub_resource type="BoxShape3D" id="college_collision"]
+size = Vector3(4, 3, 2)
 
 [node name="GovtCollege" type="StaticBody3D"]
 collision_layer = 1

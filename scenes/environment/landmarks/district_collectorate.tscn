@@ -6,6 +6,7 @@
 size = Vector3(4, 3, 2)
 
 [sub_resource type="BoxShape3D" id="collectorate_collision"]
+size = Vector3(4, 3, 2)
 
 [node name="DistrictCollectorate" type="StaticBody3D"]
 collision_layer = 1
