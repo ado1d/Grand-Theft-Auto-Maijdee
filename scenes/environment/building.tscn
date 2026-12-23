@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 id="uid://building-scene"]
+[gd_scene load_steps=21 format=3 id="uid://building-scene"]
 
 [ext_resource type="StandardMaterial3D" id="plaster_material" path="res://assets/materials/plaster.tres"]
 [ext_resource type="StandardMaterial3D" id="concrete_material" path="res://assets/materials/concrete.tres"]
@@ -31,6 +31,18 @@ size = Vector3(1.2, 1.2, 1.2)
 
 [sub_resource type="BoxMesh" id="awning_mesh"]
 size = Vector3(3.6, 0.08, 1.0)
+
+[sub_resource type="BoxMesh" id="ledge_mesh"]
+size = Vector3(4.2, 0.12, 4.2)
+
+[sub_resource type="BoxMesh" id="parapet_h_mesh"]
+size = Vector3(4.4, 0.5, 0.2)
+
+[sub_resource type="BoxMesh" id="parapet_v_mesh"]
+size = Vector3(0.2, 0.5, 4.4)
+
+[sub_resource type="BoxMesh" id="ac_unit_mesh"]
+size = Vector3(0.8, 0.5, 0.5)
 
 [sub_resource type="BoxShape3D" id="building_collision"]
 size = Vector3(4, 9, 4)
@@ -145,6 +157,46 @@ translation = Vector3(0, 9.12, 0)
 mesh = SubResource("tank_mesh")
 material_override = ExtResource("metal_material")
 translation = Vector3(1.1, 9.85, -1.0)
+
+[node name="Ledge1" type="MeshInstance3D" parent="."]
+mesh = SubResource("ledge_mesh")
+material_override = ExtResource("concrete_material")
+translation = Vector3(0, 3.0, 0)
+
+[node name="Ledge2" type="MeshInstance3D" parent="."]
+mesh = SubResource("ledge_mesh")
+material_override = ExtResource("concrete_material")
+translation = Vector3(0, 6.0, 0)
+
+[node name="ParapetFront" type="MeshInstance3D" parent="."]
+mesh = SubResource("parapet_h_mesh")
+material_override = ExtResource("plaster_material")
+translation = Vector3(0, 9.4, 2.15)
+
+[node name="ParapetBack" type="MeshInstance3D" parent="."]
+mesh = SubResource("parapet_h_mesh")
+material_override = ExtResource("plaster_material")
+translation = Vector3(0, 9.4, -2.15)
+
+[node name="ParapetLeft" type="MeshInstance3D" parent="."]
+mesh = SubResource("parapet_v_mesh")
+material_override = ExtResource("plaster_material")
+translation = Vector3(-2.15, 9.4, 0)
+
+[node name="ParapetRight" type="MeshInstance3D" parent="."]
+mesh = SubResource("parapet_v_mesh")
+material_override = ExtResource("plaster_material")
+translation = Vector3(2.15, 9.4, 0)
+
+[node name="ACUnit1" type="MeshInstance3D" parent="."]
+mesh = SubResource("ac_unit_mesh")
+material_override = ExtResource("metal_material")
+translation = Vector3(1.3, 4.0, 2.1)
+
+[node name="ACUnit2" type="MeshInstance3D" parent="."]
+mesh = SubResource("ac_unit_mesh")
+material_override = ExtResource("metal_material")
+translation = Vector3(-1.3, 7.0, 2.1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("building_collision")

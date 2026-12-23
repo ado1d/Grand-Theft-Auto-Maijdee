@@ -1,6 +1,10 @@
-[gd_resource type="StandardMaterial3D" load_steps=1 format=3 id="uid://concrete-material"]
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 id="uid://concrete-material"]
+
+[ext_resource type="Texture2D" id="albedo" path="res://assets/textures/concrete_panel.png"]
 
 [resource]
-albedo_color = Color(0.7, 0.7, 0.72, 1.0)
-roughness = 0.8
-metallic = 0.1
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("albedo")
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+roughness = 0.9
+metallic = 0.0

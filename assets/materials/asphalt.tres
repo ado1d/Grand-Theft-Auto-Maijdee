@@ -1,6 +1,10 @@
-[gd_resource type="StandardMaterial3D" load_steps=1 format=3 id="uid://asphalt-material"]
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 id="uid://asphalt-material"]
+
+[ext_resource type="Texture2D" id="albedo" path="res://assets/textures/asphalt_worn.png"]
 
 [resource]
-albedo_color = Color(0.15, 0.15, 0.18, 1.0)
-roughness = 0.9
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("albedo")
+uv1_scale = Vector3(4, 4, 4)
+roughness = 0.92
 metallic = 0.0

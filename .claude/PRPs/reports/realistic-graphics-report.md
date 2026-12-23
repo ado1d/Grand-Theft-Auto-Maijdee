@@ -1,0 +1,82 @@
+# Implementation Report: Realistic Graphics Pass
+
+## Summary
+
+Implemented the texture-driven realism pass from `realistic-graphics.plan.md`:
+- Procedural seamless texture set (14 PNGs) and a fully textured material library
+- Rounded, detailed, textured humanoid rig for both NPCs and the player
+  (capsule torso, tapered cylinder limbs, hands, shoes, hair, eyes, collar)
+- Textured asphalt with raised sidewalks and curbs on the main road
+- SSAO / glow / fog / color-correction post-processing on top of the sky environment
+- Facade detail on the shophouse: floor ledges, parapet ring and AC units
+- Two new regression checkers (textures, graphics)
+
+## Assessment vs Reality
+
+| Metric | Predicted (Plan) | Actual |
+|---|---|---|
+| Complexity | Large | Large |
+| Confidence | 8/10 | 8/10 (static checks); runtime unverified |
+| Files Changed | 30+ | 25 (14 textures, 15 materials, 4 scenes) |
+
+## Tasks Completed
+
+| # | Task | Status | Notes |
+|---|---|---|---|
+| 1 | Texture set | [done] Complete | Deviated: procedural generator instead of image model (no credits) |
+| 2 | Material library | [done] Complete | 15 textured materials |
+| 3 | Rounded humanoid rig | [done] Complete | NPC + player |
+| 4 | Textured NPC materials + variation | [done] Complete | per-NPC tinted fabric/skin/hair, police uniform |
+| 5 | Building variants + facade detail | [done] Partial | Shophouse detail added (ledges/parapet/AC); separate residential/office scenes deferred |
+| 6 | Road sidewalks/curbs + textures | [done] Complete | road_straight; curve/intersection keep guardrail/markings |
+| 7 | Atmosphere & post-processing | [done] Complete | SSAO, glow, fog, adjustments |
+| 8 | Urban props texture + cables | Not started | Deferred (props still flat-tinted) |
+| 9 | Validation tooling | [done] Complete | check-textures.js, check-graphics.js |
+| 10 | Optional GLTF humans | Not started | Gated on user-supplied CC0 assets |
+
+## Validation Results
+
+| Level | Status | Notes |
+|---|---|---|
+| Static Analysis | [done] Pass | 21 checkers |
+| Unit Tests | [done] Pass | 2 new checkers (RED first, then GREEN) |
+| Build | N/A | No Godot binary in this environment |
+| Integration | N/A | No server |
+| Edge Cases | [done] Pass | seams mitigated by low UV scale; tint duplication per NPC |
+
+## Files Changed
+
+| File | Action |
+|---|---|
+| `assets/textures/*.png` | CREATED ×14 (asphalt, sidewalk, plaster×2, brick, concrete, roof, rust, fabric×4, skin, hair) |
+| `assets/materials/{asphalt,plaster,brick,concrete,roof,metal}.tres` | UPDATED with albedo_texture + uv1_scale |
+| `assets/materials/{sidewalk,plaster_beige,fabric_white,fabric_blue,fabric_maroon,fabric_mustard,fabric_dark,skin,hair}.tres` | CREATED |
+| `scripts/npc_visuals.gd` | UPDATED — textured material tints, new part binding |
+| `scenes/npc/npc.tscn` | UPDATED — rounded textured humanoid |
+| `scenes/player/player.tscn` | UPDATED — same rig for the player |
+| `scenes/environment/road_network/road_straight.tscn` | UPDATED — sidewalks/curbs, deduped snap points |
+| `assets/environment/environment.tres` | UPDATED — SSAO/glow/fog/adjustments |
+| `scenes/environment/building.tscn` | UPDATED — ledges, parapet, AC units (load_steps 17→21) |
+| `D:\tmp\check-textures.js`, `D:\tmp\check-graphics.js` | CREATED |
+
+## Deviations from Plan
+
+- **Image-model texture generation unavailable** ("Insufficient credits") — replaced with a Node/zlib procedural generator producing tileable PNGs. WHAT: Task 1 method changed. WHY: no credits for the image provider.
+- **Building variants reduced** — one detailed shophouse instead of three scenes, to keep zone footprints stable. Residential/office variants remain future work.
+- **Props texture pass (Task 8) deferred.**
+
+## Issues Encountered
+
+- The old player check rejected any `CapsuleMesh`; updated it to accept the rounded torso while rejecting the legacy `placeholder_mesh`.
+
+## Tests Written
+
+| Test File | Coverage |
+|---|---|
+| `D:\tmp\check-textures.js` | ≥10 textures, every material albedo_texture resolves, ≥10 textured materials |
+| `D:\tmp\check-graphics.js` | SSAO/glow/fog flags, rounded rig parts, sidewalk/curb nodes, textured plaster/asphalt |
+
+## Next Steps
+
+- Task 5 remainder (residential/office building variants), Task 8 (props + cables), Task 10 (GLTF humans for GTA-level character fidelity)
+- Run `/code-review`, then `/prp-commit`

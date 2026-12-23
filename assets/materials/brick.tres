@@ -1,6 +1,10 @@
-[gd_resource type="StandardMaterial3D" load_steps=1 format=3 id="uid://brick-material"]
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 id="uid://brick-material"]
+
+[ext_resource type="Texture2D" id="albedo" path="res://assets/textures/brick_red.png"]
 
 [resource]
-albedo_color = Color(0.75, 0.45, 0.4, 1.0)
-roughness = 0.85
-metallic = 0.05
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("albedo")
+uv1_scale = Vector3(2, 2, 2)
+roughness = 0.88
+metallic = 0.0
