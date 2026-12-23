@@ -33,9 +33,9 @@ func _setup_state_machine() -> void:
 	
 	# Locomotion state (BlendSpace1D for walk/run/sprint blending)
 	var locomotion_node = AnimationNodeBlendSpace1D.new()
-	locomotion_node.add_animation("walk")    # at position 0
-	locomotion_node.add_animation("run")     # at position 1
-	locomotion_node.add_animation("sprint")  # at position 2
+	locomotion_node.add_animation_point("walk", 0.0)    # at position 0
+	locomotion_node.add_animation_point("run", 1.0)     # at position 1
+	locomotion_node.add_animation_point("sprint", 2.0)  # at position 2
 	locomotion_node.blend_times = [0.2, 0.2]
 	state_machine.add_node(STATE_LOCOMOTION, locomotion_node, Vector2(300, 100))
 	
