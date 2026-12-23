@@ -11,6 +11,14 @@
 [ext_resource type="PackedScene" path="res://scenes/environment/world_environment.tscn" id="uid://world-environment-scene"]
 [ext_resource type="Script" uid="uid://4cqulc4xnxk3" path="res://scripts/world_time.gd" id="uid://world-time-script"]
 
+[ext_resource type="StandardMaterial3D" path="res://assets/materials/mud.tres" id="uid://world-floor-material"]
+
+[sub_resource type="BoxMesh" id="world_floor_mesh"]
+size = Vector3(400, 1, 400)
+
+[sub_resource type="BoxShape3D" id="world_floor_shape"]
+size = Vector3(400, 1, 400)
+
 [node name="Main" type="Node3D" unique_id=2112697205]
 script = ExtResource("uid://main-script")
 
@@ -37,7 +45,21 @@ script = ExtResource("uid://lod-manager-script")
 [node name="EnvironmentStreaming" type="Node" parent="." unique_id=277219645]
 script = ExtResource("uid://environment-streaming-script")
 
+[node name="WorldFloor" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldFloor"]
+mesh = SubResource("world_floor_mesh")
+material_override = ExtResource("uid://world-floor-material")
+translation = Vector3(0, -0.55, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldFloor"]
+shape = SubResource("world_floor_shape")
+translation = Vector3(0, -0.55, 0)
+
 [node name="Player" parent="." unique_id=1993982439 instance=ExtResource("uid://player-scene")]
+translation = Vector3(0, 1.2, 0)
 
 [node name="Camera3D" parent="." unique_id=584167616 instance=ExtResource("uid://camera-scene")]
 

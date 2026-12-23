@@ -117,6 +117,20 @@ User-supplied `pedestrian.glb`, `pedestrian_blue.glb`, `pedestrian_olive.glb`
 Remaining plan items: foot IK (Task 12 — needs bone-level IK nodes) and a player
 vehicle enter/exit animation (Task 14 — our vehicles have no door clips).
 
+## Player Fall-Through Fix (added later)
+
+The player fell forever after launch — the playable ground was only an 8 m road strip
+with void beyond it. Three layers of protection added:
+1. **WorldFloor** — a 400×400 m textured StaticBody3D safety floor at main-scene level
+   (top at y = −0.05), so any point in the map has collidable ground.
+2. **Spawn above ground** — Player instance now spawns at y = 1.2 and settles onto the
+   road/floor instead of starting embedded in the thin road collider.
+3. **Fall recovery** — `player_controller.gd` respawns at `spawn_point` when the player
+   drops below `respawn_height` (−10 m), so a hole can never soft-lock the game.
+
+Also hardened two checkers that were attribute-order sensitive (`material-wiring`)
+and unique_id sensitive (`controls-camera`).
+
 ## Deviations from Plan
 
 - **Image-model texture generation unavailable** ("Insufficient credits") — replaced with a Node/zlib procedural generator producing tileable PNGs. WHAT: Task 1 method changed. WHY: no credits for the image provider.

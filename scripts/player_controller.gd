@@ -17,6 +17,10 @@ class_name PlayerController
 @export var coyote_time: float = 0.1
 @export var jump_buffer_time: float = 0.15
 
+# Fall recovery
+@export var spawn_point: Vector3 = Vector3(0, 1.2, 0)
+@export var respawn_height: float = -10.0
+
 # Physics polish (built-in CharacterBody3D properties set in _ready)
 var step_height: float = 0.3
 var floor_max_angle_deg: float = 45.0
@@ -50,6 +54,11 @@ func _ready() -> void:
 		anim_sync = PlayerAnimSync.new(anim_tree)
 
 func _physics_process(delta: float) -> void:
+	# Never fall forever: recover to the spawn point below the world.
+	if global_position.y < respawn_height:
+		global_position = spawn_point
+		velocity = Vector3.ZERO
+		return
 	if input_handler == null:
 		return
 	if current_vehicle != null:
