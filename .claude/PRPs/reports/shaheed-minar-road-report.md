@@ -106,6 +106,23 @@ road in front, and a washed-out view. Root causes and fixes:
   ground; tree foliage enlarged (radius 2.4, 4 clusters).
 - **Traffic**: third parked truck on the left kerb.
 
+## Photo-faithful Rebuild (4-storey academic building)
+
+Rebuilt `academic_building.tscn` to match the reference Street View (Image 2):
+
+- **4 storeys** (4 m each, 16 m tall, 64 m long, 10 m deep): 64 arch bays
+  (16 bays × 4 floors)
+- **Arch bay piece**: white round columns on brick piers, 9 white voussoirs
+  per arch, brick spandrel, white railing with 5 balusters, dark recess panel
+  behind (all in `arch_veranda_piece.tscn`, re-instantiated 64 times)
+- **White trim**: plinth, three string courses, cornice, roof slab, parapets
+- **Central white porch** (12 m): 4 white columns, white entablature,
+  **gold band**, **triangular pediment** (two sloped beams) with gold sign board,
+  two steps
+- **Rooftop stair-head boxes** at ±18 m
+- Back facade: 21 glass windows across 3 upper floors
+- New `gold_trim.tres` material; `recess_dark.tres` moved into the bay piece
+
 ## Next Steps
 
 - Runtime screenshot check in Godot to tune building scale, camera marker, prop spacing
