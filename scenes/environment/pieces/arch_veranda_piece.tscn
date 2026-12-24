@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 id="uid://arch-veranda-scene"]
+[gd_scene load_steps=8 format=3 id="uid://arch-veranda-scene"]
 
 [ext_resource type="StandardMaterial3D" id="brick_material" path="res://assets/materials/brick.tres"]
 [ext_resource type="StandardMaterial3D" id="trim_material" path="res://assets/materials/plaster_white.tres"]
@@ -11,6 +11,12 @@ size = Vector3(0.45, 0.3, 0.45)
 
 [sub_resource type="BoxMesh" id="band_mesh"]
 size = Vector3(4, 0.18, 0.5)
+
+[sub_resource type="BoxMesh" id="rail_mesh"]
+size = Vector3(3.2, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="bar_mesh"]
+size = Vector3(0.05, 0.9, 0.05)
 
 [node name="ArchVerandaPiece" type="Node3D"]
 
@@ -26,43 +32,43 @@ translation = Vector3(1.6, 0.9, 0)
 
 [node name="Arch1" type="MeshInstance3D" parent="."]
 mesh = SubResource("voussoir_mesh")
-material_override = ExtResource("brick_material")
+material_override = ExtResource("trim_material")
 translation = Vector3(1.5, 1.8, 0)
 rotation = Vector3(0, 0, 1.5708)
 
 [node name="Arch2" type="MeshInstance3D" parent="."]
 mesh = SubResource("voussoir_mesh")
-material_override = ExtResource("brick_material")
+material_override = ExtResource("trim_material")
 translation = Vector3(1.299, 2.55, 0)
 rotation = Vector3(0, 0, 2.0944)
 
 [node name="Arch3" type="MeshInstance3D" parent="."]
 mesh = SubResource("voussoir_mesh")
-material_override = ExtResource("brick_material")
+material_override = ExtResource("trim_material")
 translation = Vector3(0.75, 3.099, 0)
 rotation = Vector3(0, 0, 2.618)
 
 [node name="Arch4" type="MeshInstance3D" parent="."]
 mesh = SubResource("voussoir_mesh")
-material_override = ExtResource("brick_material")
+material_override = ExtResource("trim_material")
 translation = Vector3(0, 3.3, 0)
 rotation = Vector3(0, 0, 3.1416)
 
 [node name="Arch5" type="MeshInstance3D" parent="."]
 mesh = SubResource("voussoir_mesh")
-material_override = ExtResource("brick_material")
+material_override = ExtResource("trim_material")
 translation = Vector3(-0.75, 3.099, 0)
 rotation = Vector3(0, 0, 3.6652)
 
 [node name="Arch6" type="MeshInstance3D" parent="."]
 mesh = SubResource("voussoir_mesh")
-material_override = ExtResource("brick_material")
+material_override = ExtResource("trim_material")
 translation = Vector3(-1.299, 2.55, 0)
 rotation = Vector3(0, 0, 4.1888)
 
 [node name="Arch7" type="MeshInstance3D" parent="."]
 mesh = SubResource("voussoir_mesh")
-material_override = ExtResource("brick_material")
+material_override = ExtResource("trim_material")
 translation = Vector3(-1.5, 1.8, 0)
 rotation = Vector3(0, 0, 4.7124)
 
@@ -70,3 +76,33 @@ rotation = Vector3(0, 0, 4.7124)
 mesh = SubResource("band_mesh")
 material_override = ExtResource("trim_material")
 translation = Vector3(0, 1.8, 0)
+
+[node name="Railing" type="MeshInstance3D" parent="."]
+mesh = SubResource("rail_mesh")
+material_override = ExtResource("trim_material")
+translation = Vector3(0, 1.05, 0.05)
+
+[node name="Bar1" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("trim_material")
+translation = Vector3(-1.2, 0.58, 0.05)
+
+[node name="Bar2" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("trim_material")
+translation = Vector3(-0.6, 0.58, 0.05)
+
+[node name="Bar3" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("trim_material")
+translation = Vector3(0, 0.58, 0.05)
+
+[node name="Bar4" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("trim_material")
+translation = Vector3(0.6, 0.58, 0.05)
+
+[node name="Bar5" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("trim_material")
+translation = Vector3(1.2, 0.58, 0.05)

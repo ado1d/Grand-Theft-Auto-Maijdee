@@ -1,9 +1,11 @@
-[gd_scene load_steps=14 format=3 id="uid://academic-building-scene"]
+[gd_scene load_steps=21 format=3 id="uid://academic-building-scene"]
 
 [ext_resource type="StandardMaterial3D" id="brick_material" path="res://assets/materials/brick_red_large.tres"]
 [ext_resource type="StandardMaterial3D" id="trim_material" path="res://assets/materials/plaster_white.tres"]
 [ext_resource type="StandardMaterial3D" id="glass_material" path="res://assets/materials/glass.tres"]
 [ext_resource type="PackedScene" id="uid://arch-veranda-scene" path="res://scenes/environment/pieces/arch_veranda_piece.tscn"]
+[ext_resource type="StandardMaterial3D" id="recess_material" path="res://assets/materials/recess_dark.tres"]
+[ext_resource type="StandardMaterial3D" id="sign_material" path="res://assets/materials/sign_green.tres"]
 
 [sub_resource type="BoxMesh" id="band_mesh"]
 size = Vector3(60, 3.4, 10)
@@ -28,6 +30,21 @@ size = Vector3(61.6, 0.7, 0.3)
 
 [sub_resource type="BoxMesh" id="win_mesh"]
 size = Vector3(1.4, 1.8, 0.08)
+
+[sub_resource type="BoxMesh" id="recess_mesh"]
+size = Vector3(3, 2.5, 0.06)
+
+[sub_resource type="BoxMesh" id="porch_mesh"]
+size = Vector3(10, 3.6, 2.6)
+
+[sub_resource type="BoxMesh" id="porch_roof_mesh"]
+size = Vector3(11.2, 0.4, 3.2)
+
+[sub_resource type="BoxMesh" id="porch_column_mesh"]
+size = Vector3(0.5, 3.6, 0.5)
+
+[sub_resource type="BoxMesh" id="porch_sign_mesh"]
+size = Vector3(6, 0.9, 0.14)
 
 [sub_resource type="BoxShape3D" id="building_collision"]
 size = Vector3(60, 11, 10)
@@ -95,6 +112,31 @@ translation = Vector3(0, 11.12, 5.15)
 mesh = SubResource("parapet_mesh")
 material_override = ExtResource("trim_material")
 translation = Vector3(0, 11.12, -5.95)
+
+[node name="PorchBody" type="MeshInstance3D" parent="."]
+mesh = SubResource("porch_mesh")
+material_override = ExtResource("trim_material")
+translation = Vector3(0, 1.8, 6.2)
+
+[node name="PorchRoof" type="MeshInstance3D" parent="."]
+mesh = SubResource("porch_roof_mesh")
+material_override = ExtResource("trim_material")
+translation = Vector3(0, 3.9, 6.2)
+
+[node name="PorchColumnL" type="MeshInstance3D" parent="."]
+mesh = SubResource("porch_column_mesh")
+material_override = ExtResource("trim_material")
+translation = Vector3(-4.6, 1.8, 7.3)
+
+[node name="PorchColumnR" type="MeshInstance3D" parent="."]
+mesh = SubResource("porch_column_mesh")
+material_override = ExtResource("trim_material")
+translation = Vector3(4.6, 1.8, 7.3)
+
+[node name="PorchSign" type="MeshInstance3D" parent="."]
+mesh = SubResource("porch_sign_mesh")
+material_override = ExtResource("sign_material")
+translation = Vector3(0, 4.55, 7.84)
 
 [node name="ArchF1_1" parent="." instance=ExtResource("uid://arch-veranda-scene")]
 translation = Vector3(-22, 0, 5.1)
@@ -203,6 +245,186 @@ translation = Vector3(18, 6.8, 5.1)
 
 [node name="ArchF3_12" parent="." instance=ExtResource("uid://arch-veranda-scene")]
 translation = Vector3(22, 6.8, 5.1)
+
+[node name="RecessF1_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-22, 1.45, 4.63)
+
+[node name="RecessF1_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-18, 1.45, 4.63)
+
+[node name="RecessF1_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-14, 1.45, 4.63)
+
+[node name="RecessF1_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-10, 1.45, 4.63)
+
+[node name="RecessF1_5" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-6, 1.45, 4.63)
+
+[node name="RecessF1_6" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-2, 1.45, 4.63)
+
+[node name="RecessF1_7" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(2, 1.45, 4.63)
+
+[node name="RecessF1_8" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(6, 1.45, 4.63)
+
+[node name="RecessF1_9" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(10, 1.45, 4.63)
+
+[node name="RecessF1_10" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(14, 1.45, 4.63)
+
+[node name="RecessF1_11" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(18, 1.45, 4.63)
+
+[node name="RecessF1_12" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(22, 1.45, 4.63)
+
+[node name="RecessF2_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-22, 4.85, 4.63)
+
+[node name="RecessF2_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-18, 4.85, 4.63)
+
+[node name="RecessF2_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-14, 4.85, 4.63)
+
+[node name="RecessF2_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-10, 4.85, 4.63)
+
+[node name="RecessF2_5" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-6, 4.85, 4.63)
+
+[node name="RecessF2_6" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-2, 4.85, 4.63)
+
+[node name="RecessF2_7" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(2, 4.85, 4.63)
+
+[node name="RecessF2_8" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(6, 4.85, 4.63)
+
+[node name="RecessF2_9" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(10, 4.85, 4.63)
+
+[node name="RecessF2_10" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(14, 4.85, 4.63)
+
+[node name="RecessF2_11" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(18, 4.85, 4.63)
+
+[node name="RecessF2_12" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(22, 4.85, 4.63)
+
+[node name="RecessF3_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-22, 8.25, 4.63)
+
+[node name="RecessF3_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-18, 8.25, 4.63)
+
+[node name="RecessF3_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-14, 8.25, 4.63)
+
+[node name="RecessF3_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-10, 8.25, 4.63)
+
+[node name="RecessF3_5" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-6, 8.25, 4.63)
+
+[node name="RecessF3_6" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(-2, 8.25, 4.63)
+
+[node name="RecessF3_7" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(2, 8.25, 4.63)
+
+[node name="RecessF3_8" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(6, 8.25, 4.63)
+
+[node name="RecessF3_9" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(10, 8.25, 4.63)
+
+[node name="RecessF3_10" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(14, 8.25, 4.63)
+
+[node name="RecessF3_11" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(18, 8.25, 4.63)
+
+[node name="RecessF3_12" type="MeshInstance3D" parent="."]
+mesh = SubResource("recess_mesh")
+material_override = ExtResource("recess_material")
+translation = Vector3(22, 8.25, 4.63)
 
 [node name="WindowBack1_1" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")

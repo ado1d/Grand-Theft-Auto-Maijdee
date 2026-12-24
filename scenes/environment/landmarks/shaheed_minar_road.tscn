@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" id="uid://truck-scene" path="res://scenes/vehicle/truck.tscn"]
 [ext_resource type="PackedScene" id="uid://rickshaw-scene" path="res://scenes/vehicle/rickshaw.tscn"]
 [ext_resource type="PackedScene" id="uid://npc-scene" path="res://scenes/npc/npc.tscn"]
-[ext_resource type="StandardMaterial3D" id="grass_material" path="res://assets/materials/vegetation.tres"]
+[ext_resource type="StandardMaterial3D" id="grass_material" path="res://assets/materials/grass.tres"]
 
 [sub_resource type="BoxMesh" id="compound_ground_mesh"]
 size = Vector3(64, 0.1, 13)
@@ -114,6 +114,9 @@ translation = Vector3(-10, 0, 1.6)
 [node name="Truck2" parent="." instance=ExtResource("uid://truck-scene")]
 translation = Vector3(12, 0, -1.6)
 rotation = Vector3(0, 3.14159, 0)
+
+[node name="Truck3" parent="." instance=ExtResource("uid://truck-scene")]
+translation = Vector3(-24, 0, 4.2)
 
 [node name="Rickshaw1" parent="." instance=ExtResource("uid://rickshaw-scene")]
 translation = Vector3(2, 0, 3.4)

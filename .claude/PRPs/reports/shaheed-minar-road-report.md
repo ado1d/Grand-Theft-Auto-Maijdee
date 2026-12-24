@@ -94,6 +94,18 @@ road in front, and a washed-out view. Root causes and fixes:
 6. **Layout** — grass compound (vegetation), fence at z = −11, trees inside the
    compound (z = −12.3), poles/cables outside the sidewalks (z = 11.3).
 
+## Fidelity Pass (added later)
+
+- **White arch trim**: arch voussoirs now plaster_white over brick columns; veranda
+  railing added (rail + 5 bars) to every bay.
+- **Veranda depth**: 36 dark recess panels (`recess_dark.tres`) behind the arches so
+  the arcade reads with strong light/dark contrast.
+- **White central porch + sign**: 10 m porch body, roof slab, two columns and a green
+  sign board at the main entrance.
+- **Greenery**: procedural grass texture (`grass.png`) + `grass.tres` for the compound
+  ground; tree foliage enlarged (radius 2.4, 4 clusters).
+- **Traffic**: third parked truck on the left kerb.
+
 ## Next Steps
 
 - Runtime screenshot check in Godot to tune building scale, camera marker, prop spacing
