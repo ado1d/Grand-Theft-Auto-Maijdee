@@ -76,21 +76,39 @@ position = Vector3(24, 0, -11)
 position = Vector3(28, 0, -11)
 
 [node name="Tree1" parent="." instance=ExtResource("uid://tree-scene")]
+seed_value = 11
+leaf_count = 520
+canopy_scale = 1.0
 position = Vector3(-26, 0, -12.3)
 
 [node name="Tree2" parent="." instance=ExtResource("uid://tree-scene")]
+seed_value = 18
+leaf_count = 550
+canopy_scale = 1.12
 position = Vector3(-18, 0, -12.3)
 
 [node name="Tree3" parent="." instance=ExtResource("uid://tree-scene")]
+seed_value = 25
+leaf_count = 580
+canopy_scale = 0.95
 position = Vector3(-2, 0, -12.3)
 
 [node name="Tree4" parent="." instance=ExtResource("uid://tree-scene")]
+seed_value = 32
+leaf_count = 610
+canopy_scale = 1.18
 position = Vector3(10, 0, -12.3)
 
 [node name="Tree5" parent="." instance=ExtResource("uid://tree-scene")]
+seed_value = 39
+leaf_count = 640
+canopy_scale = 0.92
 position = Vector3(18, 0, -12.3)
 
 [node name="Tree6" parent="." instance=ExtResource("uid://tree-scene")]
+seed_value = 46
+leaf_count = 670
+canopy_scale = 1.08
 position = Vector3(26, 0, -12.3)
 
 [node name="Pole1" parent="." instance=ExtResource("uid://electric-pole-scene")]

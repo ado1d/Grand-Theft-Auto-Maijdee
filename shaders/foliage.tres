@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 id="uid://foliage-material"]
+
+[ext_resource type="Shader" id="shader" path="res://shaders/foliage.gdshader"]
+[ext_resource type="Texture2D" id="albedo" path="res://assets/textures/leaf_cluster.png"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("shader")
+shader_parameter/albedo_tex = ExtResource("albedo")
+shader_parameter/alpha_scissor = 0.42
+shader_parameter/roughness_value = 0.82
+shader_parameter/sway_strength = 0.035
+shader_parameter/sway_speed = 1.1
+shader_parameter/translucency = 0.55
+shader_parameter/backlight_color = Color(0.32, 0.46, 0.12, 1)

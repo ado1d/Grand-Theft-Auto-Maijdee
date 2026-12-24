@@ -27,3 +27,6 @@ user://logs/
 # Temporary
 *.tmp
 *.temp
+
+# Local render previews
+.shots/
