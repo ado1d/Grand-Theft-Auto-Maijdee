@@ -76,6 +76,24 @@ gate gap, 6 trees, 3 electric poles with 2 cable spans, a 14 m wide road with 2 
 |---|---|
 | `D:\tmp\check-shaheed-minar.js` | required scenes, materials, bands, arch bays, boundary wall bars, road width, trees, poles, cables, vehicles, NPCs, open_world instance |
 
+## Layout & Facade Correction (after first in-game screenshot)
+
+The screenshot showed the landmark reading as a flat brick block with no arches, no
+road in front, and a washed-out view. Root causes and fixes:
+
+1. **Road was perpendicular and 20 m long** (`road_wide` is 14×20 with its long axis
+   on Z, used unrotated at the origin). Now three `road_wide` tiles are rotated 90°
+   and laid along X (x = −20, 0, 20) so the road runs parallel to the 60 m facade.
+2. **Arch bays were buried in the wall** (arches at z = 4.85, band face at z = 5.0).
+   Bands are now recessed to z = −0.4 (front face 4.6), arch bays stand proud at
+   z = 5.1, and white veranda slabs separate the storeys — the arcade now reads.
+3. **Trim was nearly flush** — cornice 61.6×0.45×11.4, string courses 60.9×0.3×10.7,
+   plinth 61×0.9×10.8 so the white bands are visible at distance.
+4. **Brick too bright** — `brick_red_large` albedo tinted to Color(0.78, 0.72, 0.68).
+5. **Fog hid the scene** — `environment.tres` fog_density 0.008 → 0.0025.
+6. **Layout** — grass compound (vegetation), fence at z = −11, trees inside the
+   compound (z = −12.3), poles/cables outside the sidewalks (z = 11.3).
+
 ## Next Steps
 
 - Runtime screenshot check in Godot to tune building scale, camera marker, prop spacing

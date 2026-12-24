@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" id="albedo" path="res://assets/textures/brick_red.png"]
 
 [resource]
-albedo_color = Color(1, 1, 1, 1)
+albedo_color = Color(0.78, 0.72, 0.68, 1)
 albedo_texture = ExtResource("albedo")
 uv1_scale = Vector3(4, 4, 4)
 roughness = 0.88

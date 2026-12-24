@@ -9,95 +9,104 @@
 [ext_resource type="PackedScene" id="uid://truck-scene" path="res://scenes/vehicle/truck.tscn"]
 [ext_resource type="PackedScene" id="uid://rickshaw-scene" path="res://scenes/vehicle/rickshaw.tscn"]
 [ext_resource type="PackedScene" id="uid://npc-scene" path="res://scenes/npc/npc.tscn"]
-[ext_resource type="StandardMaterial3D" id="compound_material" path="res://assets/materials/concrete.tres"]
+[ext_resource type="StandardMaterial3D" id="grass_material" path="res://assets/materials/vegetation.tres"]
 
 [sub_resource type="BoxMesh" id="compound_ground_mesh"]
-size = Vector3(64, 0.1, 14)
+size = Vector3(64, 0.1, 13)
 
 [node name="ShaheedMinarRoad" type="Node3D"]
 
 [node name="CompoundGround" type="MeshInstance3D" parent="."]
 mesh = SubResource("compound_ground_mesh")
-material_override = ExtResource("compound_material")
-translation = Vector3(0, -0.05, -16)
+material_override = ExtResource("grass_material")
+translation = Vector3(0, -0.05, -17.5)
 
 [node name="Road" parent="." instance=ExtResource("uid://road-wide-scene")]
 translation = Vector3(0, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="RoadWest" parent="." instance=ExtResource("uid://road-wide-scene")]
+translation = Vector3(-20, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="RoadEast" parent="." instance=ExtResource("uid://road-wide-scene")]
+translation = Vector3(20, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
 
 [node name="AcademicBuilding" parent="." instance=ExtResource("uid://academic-building-scene")]
-translation = Vector3(0, 0, -18)
+translation = Vector3(0, 0, -19)
 
 [node name="Wall01" parent="." instance=ExtResource("uid://boundary-wall-scene")]
-translation = Vector3(-28, 0, -9)
+translation = Vector3(-28, 0, -11)
 
 [node name="Wall02" parent="." instance=ExtResource("uid://boundary-wall-scene")]
-translation = Vector3(-24, 0, -9)
+translation = Vector3(-24, 0, -11)
 
 [node name="Wall03" parent="." instance=ExtResource("uid://boundary-wall-scene")]
-translation = Vector3(-20, 0, -9)
+translation = Vector3(-20, 0, -11)
 
 [node name="Wall04" parent="." instance=ExtResource("uid://boundary-wall-scene")]
-translation = Vector3(-16, 0, -9)
+translation = Vector3(-16, 0, -11)
 
 [node name="Wall05" parent="." instance=ExtResource("uid://boundary-wall-scene")]
-translation = Vector3(-12, 0, -9)
+translation = Vector3(-12, 0, -11)
 
 [node name="Wall06" parent="." instance=ExtResource("uid://boundary-wall-scene")]
-translation = Vector3(-8, 0, -9)
+translation = Vector3(-8, 0, -11)
 
 [node name="Wall07" parent="." instance=ExtResource("uid://boundary-wall-scene")]
-translation = Vector3(4, 0, -9)
+translation = Vector3(4, 0, -11)
 
 [node name="Wall08" parent="." instance=ExtResource("uid://boundary-wall-scene")]
-translation = Vector3(8, 0, -9)
+translation = Vector3(8, 0, -11)
 
 [node name="Wall09" parent="." instance=ExtResource("uid://boundary-wall-scene")]
-translation = Vector3(12, 0, -9)
+translation = Vector3(12, 0, -11)
 
 [node name="Wall10" parent="." instance=ExtResource("uid://boundary-wall-scene")]
-translation = Vector3(16, 0, -9)
+translation = Vector3(16, 0, -11)
 
 [node name="Wall11" parent="." instance=ExtResource("uid://boundary-wall-scene")]
-translation = Vector3(20, 0, -9)
+translation = Vector3(20, 0, -11)
 
 [node name="Wall12" parent="." instance=ExtResource("uid://boundary-wall-scene")]
-translation = Vector3(24, 0, -9)
+translation = Vector3(24, 0, -11)
 
 [node name="Wall13" parent="." instance=ExtResource("uid://boundary-wall-scene")]
-translation = Vector3(28, 0, -9)
+translation = Vector3(28, 0, -11)
 
 [node name="Tree1" parent="." instance=ExtResource("uid://tree-scene")]
-translation = Vector3(-24, 0, -7.5)
+translation = Vector3(-26, 0, -12.3)
 
 [node name="Tree2" parent="." instance=ExtResource("uid://tree-scene")]
-translation = Vector3(-16, 0, -7.5)
+translation = Vector3(-18, 0, -12.3)
 
 [node name="Tree3" parent="." instance=ExtResource("uid://tree-scene")]
-translation = Vector3(-2, 0, -7.5)
+translation = Vector3(-2, 0, -12.3)
 
 [node name="Tree4" parent="." instance=ExtResource("uid://tree-scene")]
-translation = Vector3(10, 0, -7.5)
+translation = Vector3(10, 0, -12.3)
 
 [node name="Tree5" parent="." instance=ExtResource("uid://tree-scene")]
-translation = Vector3(18, 0, -7.5)
+translation = Vector3(18, 0, -12.3)
 
 [node name="Tree6" parent="." instance=ExtResource("uid://tree-scene")]
-translation = Vector3(26, 0, -7.5)
+translation = Vector3(26, 0, -12.3)
 
 [node name="Pole1" parent="." instance=ExtResource("uid://electric-pole-scene")]
-translation = Vector3(-12, 0, 9.8)
+translation = Vector3(-12, 0, 11.3)
 
 [node name="Pole2" parent="." instance=ExtResource("uid://electric-pole-scene")]
-translation = Vector3(4, 0, 9.8)
+translation = Vector3(4, 0, 11.3)
 
 [node name="Pole3" parent="." instance=ExtResource("uid://electric-pole-scene")]
-translation = Vector3(20, 0, 9.8)
+translation = Vector3(20, 0, 11.3)
 
 [node name="Cable1" parent="." instance=ExtResource("uid://cable-span-scene")]
-translation = Vector3(-4, 5.2, 9.8)
+translation = Vector3(-4, 5.2, 11.3)
 
 [node name="Cable2" parent="." instance=ExtResource("uid://cable-span-scene")]
-translation = Vector3(12, 5.2, 9.8)
+translation = Vector3(12, 5.2, 11.3)
 
 [node name="Truck1" parent="." instance=ExtResource("uid://truck-scene")]
 translation = Vector3(-10, 0, 1.6)
@@ -127,7 +136,7 @@ translation = Vector3(0, 0, 9.2)
 translation = Vector3(8, 0, 9.0)
 
 [node name="Pedestrian4" parent="." instance=ExtResource("uid://npc-scene")]
-translation = Vector3(-18, 0, 8.8)
+translation = Vector3(-18, 0, 8.9)
 
 [node name="ScreenshotCamera" type="Marker3D" parent="."]
 translation = Vector3(4, 2.6, 11)
