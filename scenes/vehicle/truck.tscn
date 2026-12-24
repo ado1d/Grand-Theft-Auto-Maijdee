@@ -1,0 +1,74 @@
+[gd_scene load_steps=8 format=3 id="uid://truck-scene"]
+
+[ext_resource type="StandardMaterial3D" id="car_material" path="res://assets/materials/car.tres"]
+[ext_resource type="StandardMaterial3D" id="metal_material" path="res://assets/materials/metal.tres"]
+[ext_resource type="StandardMaterial3D" id="glass_material" path="res://assets/materials/glass.tres"]
+
+[sub_resource type="BoxMesh" id="cab_mesh"]
+size = Vector3(2.4, 2.6, 2.5)
+
+[sub_resource type="BoxMesh" id="cargo_mesh"]
+size = Vector3(4.2, 2.8, 2.6)
+
+[sub_resource type="CylinderMesh" id="wheel_mesh"]
+top_radius = 0.55
+bottom_radius = 0.55
+height = 0.4
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxMesh" id="windshield_mesh"]
+size = Vector3(0.06, 0.9, 2.0)
+
+[node name="Truck" type="Node3D"]
+
+[node name="Cargo" type="MeshInstance3D" parent="."]
+mesh = SubResource("cargo_mesh")
+material_override = ExtResource("metal_material")
+translation = Vector3(0.6, 1.9, 0)
+
+[node name="Cab" type="MeshInstance3D" parent="."]
+mesh = SubResource("cab_mesh")
+material_override = ExtResource("car_material")
+translation = Vector3(-2.9, 1.6, 0)
+
+[node name="Windshield" type="MeshInstance3D" parent="."]
+mesh = SubResource("windshield_mesh")
+material_override = ExtResource("glass_material")
+translation = Vector3(-4.06, 2.0, 0)
+
+[node name="WheelFL" type="MeshInstance3D" parent="."]
+mesh = SubResource("wheel_mesh")
+material_override = ExtResource("metal_material")
+translation = Vector3(-2.9, 0.55, -1.2)
+rotation = Vector3(1.5708, 0, 0)
+
+[node name="WheelFR" type="MeshInstance3D" parent="."]
+mesh = SubResource("wheel_mesh")
+material_override = ExtResource("metal_material")
+translation = Vector3(-2.9, 0.55, 1.2)
+rotation = Vector3(1.5708, 0, 0)
+
+[node name="WheelML" type="MeshInstance3D" parent="."]
+mesh = SubResource("wheel_mesh")
+material_override = ExtResource("metal_material")
+translation = Vector3(0.2, 0.55, -1.2)
+rotation = Vector3(1.5708, 0, 0)
+
+[node name="WheelMR" type="MeshInstance3D" parent="."]
+mesh = SubResource("wheel_mesh")
+material_override = ExtResource("metal_material")
+translation = Vector3(0.2, 0.55, 1.2)
+rotation = Vector3(1.5708, 0, 0)
+
+[node name="WheelRL" type="MeshInstance3D" parent="."]
+mesh = SubResource("wheel_mesh")
+material_override = ExtResource("metal_material")
+translation = Vector3(2.2, 0.55, -1.2)
+rotation = Vector3(1.5708, 0, 0)
+
+[node name="WheelRR" type="MeshInstance3D" parent="."]
+mesh = SubResource("wheel_mesh")
+material_override = ExtResource("metal_material")
+translation = Vector3(2.2, 0.55, 1.2)
+rotation = Vector3(1.5708, 0, 0)

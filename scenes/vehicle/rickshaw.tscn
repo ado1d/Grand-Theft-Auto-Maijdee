@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3 id="uid://rickshaw-scene"]
+
+[ext_resource type="StandardMaterial3D" id="metal_material" path="res://assets/materials/metal.tres"]
+[ext_resource type="StandardMaterial3D" id="canopy_material" path="res://assets/materials/fabric_maroon.tres"]
+
+[sub_resource type="BoxMesh" id="frame_mesh"]
+size = Vector3(1.6, 0.12, 1.0)
+
+[sub_resource type="BoxMesh" id="seat_mesh"]
+size = Vector3(0.5, 0.5, 0.9)
+
+[sub_resource type="BoxMesh" id="canopy_mesh"]
+size = Vector3(1.1, 0.1, 1.0)
+
+[sub_resource type="CylinderMesh" id="wheel_mesh"]
+top_radius = 0.35
+bottom_radius = 0.35
+height = 0.08
+radial_segments = 14
+rings = 1
+
+[node name="Rickshaw" type="Node3D"]
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+mesh = SubResource("frame_mesh")
+material_override = ExtResource("metal_material")
+translation = Vector3(0, 0.45, 0)
+
+[node name="Seat" type="MeshInstance3D" parent="."]
+mesh = SubResource("seat_mesh")
+material_override = ExtResource("canopy_material")
+translation = Vector3(-0.3, 0.85, 0)
+
+[node name="Canopy" type="MeshInstance3D" parent="."]
+mesh = SubResource("canopy_mesh")
+material_override = ExtResource("canopy_material")
+translation = Vector3(0.1, 1.65, 0)
+
+[node name="WheelL" type="MeshInstance3D" parent="."]
+mesh = SubResource("wheel_mesh")
+material_override = ExtResource("metal_material")
+translation = Vector3(-0.4, 0.35, -0.55)
+rotation = Vector3(1.5708, 0, 0)
+
+[node name="WheelR" type="MeshInstance3D" parent="."]
+mesh = SubResource("wheel_mesh")
+material_override = ExtResource("metal_material")
+translation = Vector3(-0.4, 0.35, 0.55)
+rotation = Vector3(1.5708, 0, 0)
+
+[node name="WheelF" type="MeshInstance3D" parent="."]
+mesh = SubResource("wheel_mesh")
+material_override = ExtResource("metal_material")
+translation = Vector3(0.85, 0.35, 0)
+rotation = Vector3(1.5708, 0, 0)

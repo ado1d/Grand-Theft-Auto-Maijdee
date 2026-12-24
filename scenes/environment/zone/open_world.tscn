@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 id="uid://open-world-scene"]
+[gd_scene load_steps=6 format=3 id="uid://open-world-scene"]
 
 [ext_resource type="PackedScene" id="uid://city-center-scene" path="res://scenes/environment/zone/city_center.tscn"]
 
@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" id="uid://residential-chunk-scene" path="res://scenes/environment/chunks/residential_chunk.tscn"]
 
 [ext_resource type="PackedScene" id="uid://institutional-chunk-scene" path="res://scenes/environment/chunks/institutional_chunk.tscn"]
+
+[ext_resource type="PackedScene" id="uid://shaheed-minar-road-scene" path="res://scenes/environment/landmarks/shaheed_minar_road.tscn"]
 
 [node name="OpenWorld" type="Node3D"]
 
@@ -17,3 +19,6 @@
 [node name="ResidentialChunk" parent="." instance=ExtResource("uid://residential-chunk-scene")]
 
 [node name="InstitutionalChunk" parent="." instance=ExtResource("uid://institutional-chunk-scene")]
+
+[node name="ShaheedMinarRoad" parent="." instance=ExtResource("uid://shaheed-minar-road-scene")]
+translation = Vector3(120, 0, 0)

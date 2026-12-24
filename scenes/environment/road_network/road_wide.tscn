@@ -1,0 +1,125 @@
+[gd_scene load_steps=14 format=3 id="uid://road-wide-scene"]
+
+[ext_resource type="StandardMaterial3D" id="asphalt_material" path="res://assets/materials/asphalt.tres"]
+[ext_resource type="StandardMaterial3D" id="road_markings_white" path="res://assets/materials/road_markings_white.tres"]
+[ext_resource type="StandardMaterial3D" id="road_markings_yellow" path="res://assets/materials/road_markings_yellow.tres"]
+[ext_resource type="StandardMaterial3D" id="sidewalk_material" path="res://assets/materials/sidewalk.tres"]
+[ext_resource type="StandardMaterial3D" id="mud_material" path="res://assets/materials/mud.tres"]
+
+[sub_resource type="PlaneMesh" id="road_wide_mesh"]
+size = Vector2(14, 20)
+
+[sub_resource type="BoxShape3D" id="road_wide_collision"]
+size = Vector3(14, 0.2, 20)
+
+[sub_resource type="PlaneMesh" id="dash_mesh"]
+size = Vector2(0.15, 2.0)
+
+[sub_resource type="PlaneMesh" id="edge_line_mesh"]
+size = Vector2(0.15, 20)
+
+[sub_resource type="PlaneMesh" id="crosswalk_mesh"]
+size = Vector2(4.0, 0.5)
+
+[sub_resource type="BoxMesh" id="sidewalk_mesh"]
+size = Vector3(1.4, 0.08, 20)
+
+[sub_resource type="BoxMesh" id="curb_mesh"]
+size = Vector3(0.16, 0.12, 20)
+
+[sub_resource type="BoxMesh" id="shoulder_mesh"]
+size = Vector3(1.4, 0.04, 20)
+
+[node name="RoadWide" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("road_wide_mesh")
+material_override = ExtResource("asphalt_material")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("road_wide_collision")
+
+[node name="ShoulderL" type="MeshInstance3D" parent="."]
+mesh = SubResource("shoulder_mesh")
+material_override = ExtResource("mud_material")
+translation = Vector3(-10.55, 0.01, 0)
+
+[node name="ShoulderR" type="MeshInstance3D" parent="."]
+mesh = SubResource("shoulder_mesh")
+material_override = ExtResource("mud_material")
+translation = Vector3(10.55, 0.01, 0)
+
+[node name="SidewalkL" type="MeshInstance3D" parent="."]
+mesh = SubResource("sidewalk_mesh")
+material_override = ExtResource("sidewalk_material")
+translation = Vector3(-9.45, 0.04, 0)
+
+[node name="SidewalkR" type="MeshInstance3D" parent="."]
+mesh = SubResource("sidewalk_mesh")
+material_override = ExtResource("sidewalk_material")
+translation = Vector3(9.45, 0.04, 0)
+
+[node name="CurbL" type="MeshInstance3D" parent="."]
+mesh = SubResource("curb_mesh")
+material_override = ExtResource("sidewalk_material")
+translation = Vector3(-8.72, 0.06, 0)
+
+[node name="CurbR" type="MeshInstance3D" parent="."]
+mesh = SubResource("curb_mesh")
+material_override = ExtResource("sidewalk_material")
+translation = Vector3(8.72, 0.06, 0)
+
+[node name="LaneMarkings" type="Node3D" parent="."]
+
+[node name="Dash1" type="MeshInstance3D" parent="LaneMarkings"]
+mesh = SubResource("dash_mesh")
+material_override = ExtResource("road_markings_yellow")
+translation = Vector3(0, 0.02, -8)
+
+[node name="Dash2" type="MeshInstance3D" parent="LaneMarkings"]
+mesh = SubResource("dash_mesh")
+material_override = ExtResource("road_markings_yellow")
+translation = Vector3(0, 0.02, -4)
+
+[node name="Dash3" type="MeshInstance3D" parent="LaneMarkings"]
+mesh = SubResource("dash_mesh")
+material_override = ExtResource("road_markings_yellow")
+translation = Vector3(0, 0.02, 0)
+
+[node name="Dash4" type="MeshInstance3D" parent="LaneMarkings"]
+mesh = SubResource("dash_mesh")
+material_override = ExtResource("road_markings_yellow")
+translation = Vector3(0, 0.02, 4)
+
+[node name="Dash5" type="MeshInstance3D" parent="LaneMarkings"]
+mesh = SubResource("dash_mesh")
+material_override = ExtResource("road_markings_yellow")
+translation = Vector3(0, 0.02, 8)
+
+[node name="EdgeLineLeft" type="MeshInstance3D" parent="LaneMarkings"]
+mesh = SubResource("edge_line_mesh")
+material_override = ExtResource("road_markings_white")
+translation = Vector3(-7.85, 0.02, 0)
+
+[node name="EdgeLineRight" type="MeshInstance3D" parent="LaneMarkings"]
+mesh = SubResource("edge_line_mesh")
+material_override = ExtResource("road_markings_white")
+translation = Vector3(7.85, 0.02, 0)
+
+[node name="CrosswalkStart" type="MeshInstance3D" parent="LaneMarkings"]
+mesh = SubResource("crosswalk_mesh")
+material_override = ExtResource("road_markings_white")
+translation = Vector3(0, 0.02, -9.5)
+
+[node name="CrosswalkEnd" type="MeshInstance3D" parent="LaneMarkings"]
+mesh = SubResource("crosswalk_mesh")
+material_override = ExtResource("road_markings_white")
+translation = Vector3(0, 0.02, 9.5)
+
+[node name="SnapPointStart" type="Marker3D" parent="."]
+translation = Vector3(0, 0, -10)
+
+[node name="SnapPointEnd" type="Marker3D" parent="."]
+translation = Vector3(0, 0, 10)

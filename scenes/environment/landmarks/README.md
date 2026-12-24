@@ -16,3 +16,17 @@ Recognizable Maijdee, Noakhali landmarks for the game world.
 ## Implementation
 
 Each landmark is a composed scene using modular building pieces + unique landmark assets.
+
+## Shaheed Minar Road (real-world landmark)
+
+`shaheed_minar_road.tscn` recreates the Shaheed Minar Road Street View (Noakhali,
+22.86685 N 91.09892 E): a 60 m red-brick 3-storey academic building with 36 arch
+veranda bays and white trim, brick boundary wall with iron fence and gate, trees,
+electric poles with cables, a 14 m wide road with trucks, rickshaws and pedestrians.
+
+- Instance location in `open_world.tscn`: `Vector3(120, 0, 0)`
+- Supporting props: `urban_assets/boundary_wall.tscn`, `urban_assets/tree.tscn`,
+  `pieces/arch_veranda_piece.tscn`, `vehicle/truck.tscn`, `vehicle/rickshaw.tscn`,
+  `road_network/road_wide.tscn`
+- Materials: `materials/brick_red_large.tres`, `materials/plaster_white.tres`
+- Validation: `D:\tmp\check-shaheed-minar.js`

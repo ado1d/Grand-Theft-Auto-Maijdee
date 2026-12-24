@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 id="uid://tree-scene"]
+
+[ext_resource type="StandardMaterial3D" id="trunk_material" path="res://assets/materials/plaster_beige.tres"]
+[ext_resource type="StandardMaterial3D" id="foliage_material" path="res://assets/materials/vegetation.tres"]
+
+[sub_resource type="CylinderMesh" id="trunk_mesh"]
+top_radius = 0.2
+bottom_radius = 0.3
+height = 4.0
+radial_segments = 10
+rings = 2
+
+[sub_resource type="SphereMesh" id="foliage_mesh"]
+radius = 1.9
+height = 3.4
+radial_segments = 14
+rings = 8
+
+[node name="Tree" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+mesh = SubResource("trunk_mesh")
+material_override = ExtResource("trunk_material")
+translation = Vector3(0, 2, 0)
+
+[node name="Foliage1" type="MeshInstance3D" parent="."]
+mesh = SubResource("foliage_mesh")
+material_override = ExtResource("foliage_material")
+translation = Vector3(0, 4.8, 0)
+
+[node name="Foliage2" type="MeshInstance3D" parent="."]
+mesh = SubResource("foliage_mesh")
+material_override = ExtResource("foliage_material")
+translation = Vector3(1.1, 4.3, 0.5)
+scale = Vector3(0.75, 0.75, 0.75)
+
+[node name="Foliage3" type="MeshInstance3D" parent="."]
+mesh = SubResource("foliage_mesh")
+material_override = ExtResource("foliage_material")
+translation = Vector3(-0.9, 4.1, -0.4)
+scale = Vector3(0.65, 0.65, 0.65)
