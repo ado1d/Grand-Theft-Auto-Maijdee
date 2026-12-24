@@ -23,7 +23,7 @@ material_override = ExtResource("concrete_material")
 [node name="Signboard" type="MeshInstance3D" parent="."]
 mesh = SubResource("signboard_mesh")
 material_override = ExtResource("metal_material")
-translation = Vector3(0, 2.5, 0)
+position = Vector3(0, 2.5, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("tea_stall_collision")

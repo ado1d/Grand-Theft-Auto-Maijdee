@@ -24,32 +24,32 @@ rings = 1
 [node name="Frame" type="MeshInstance3D" parent="."]
 mesh = SubResource("frame_mesh")
 material_override = ExtResource("metal_material")
-translation = Vector3(0, 0.45, 0)
+position = Vector3(0, 0.45, 0)
 
 [node name="Seat" type="MeshInstance3D" parent="."]
 mesh = SubResource("seat_mesh")
 material_override = ExtResource("canopy_material")
-translation = Vector3(-0.3, 0.85, 0)
+position = Vector3(-0.3, 0.85, 0)
 
 [node name="Canopy" type="MeshInstance3D" parent="."]
 mesh = SubResource("canopy_mesh")
 material_override = ExtResource("canopy_material")
-translation = Vector3(0.1, 1.65, 0)
+position = Vector3(0.1, 1.65, 0)
 
 [node name="WheelL" type="MeshInstance3D" parent="."]
 mesh = SubResource("wheel_mesh")
 material_override = ExtResource("metal_material")
-translation = Vector3(-0.4, 0.35, -0.55)
+position = Vector3(-0.4, 0.35, -0.55)
 rotation = Vector3(1.5708, 0, 0)
 
 [node name="WheelR" type="MeshInstance3D" parent="."]
 mesh = SubResource("wheel_mesh")
 material_override = ExtResource("metal_material")
-translation = Vector3(-0.4, 0.35, 0.55)
+position = Vector3(-0.4, 0.35, 0.55)
 rotation = Vector3(1.5708, 0, 0)
 
 [node name="WheelF" type="MeshInstance3D" parent="."]
 mesh = SubResource("wheel_mesh")
 material_override = ExtResource("metal_material")
-translation = Vector3(0.85, 0.35, 0)
+position = Vector3(0.85, 0.35, 0)
 rotation = Vector3(1.5708, 0, 0)

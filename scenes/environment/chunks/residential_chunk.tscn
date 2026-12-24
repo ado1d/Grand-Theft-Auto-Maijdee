@@ -11,28 +11,28 @@
 [node name="ResidentialChunk" type="Node3D"]
 
 [node name="House1" parent="." instance=ExtResource("uid://residential-building-scene")]
-translation = Vector3(5, 0, 5)
+position = Vector3(5, 0, 5)
 
 [node name="House2" parent="." instance=ExtResource("uid://residential-building-scene")]
-translation = Vector3(-5, 0, 5)
+position = Vector3(-5, 0, 5)
 
 [node name="House3" parent="." instance=ExtResource("uid://residential-building-scene")]
-translation = Vector3(5, 0, -5)
+position = Vector3(5, 0, -5)
 
 [node name="House4" parent="." instance=ExtResource("uid://residential-building-scene")]
-translation = Vector3(-5, 0, -5)
+position = Vector3(-5, 0, -5)
 
 [node name="TeaStall" parent="." instance=ExtResource("uid://tea-stall-scene")]
-translation = Vector3(0, 0, 10)
+position = Vector3(0, 0, 10)
 
 [node name="ElectricPole1" parent="." instance=ExtResource("uid://electric-pole-scene")]
-translation = Vector3(10, 0, 0)
+position = Vector3(10, 0, 0)
 
 [node name="ElectricPole2" parent="." instance=ExtResource("uid://electric-pole-scene")]
-translation = Vector3(-10, 0, 0)
+position = Vector3(-10, 0, 0)
 
 [node name="NpcResident1" parent="." instance=ExtResource("uid://npc-scene")]
-translation = Vector3(2, 0, 0)
+position = Vector3(2, 0, 0)
 
 [node name="NpcResident2" parent="." instance=ExtResource("uid://npc-scene")]
-translation = Vector3(-3, 0, 8)
+position = Vector3(-3, 0, 8)

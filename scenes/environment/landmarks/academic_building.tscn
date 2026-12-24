@@ -65,435 +65,435 @@ collision_mask = 1
 [node name="Band1" type="MeshInstance3D" parent="."]
 mesh = SubResource("band_mesh")
 material_override = ExtResource("brick_material")
-translation = Vector3(0, 2, -0.4)
+position = Vector3(0, 2, -0.4)
 
 [node name="Band2" type="MeshInstance3D" parent="."]
 mesh = SubResource("band_mesh")
 material_override = ExtResource("brick_material")
-translation = Vector3(0, 6, -0.4)
+position = Vector3(0, 6, -0.4)
 
 [node name="Band3" type="MeshInstance3D" parent="."]
 mesh = SubResource("band_mesh")
 material_override = ExtResource("brick_material")
-translation = Vector3(0, 10, -0.4)
+position = Vector3(0, 10, -0.4)
 
 [node name="Band4" type="MeshInstance3D" parent="."]
 mesh = SubResource("band_mesh")
 material_override = ExtResource("brick_material")
-translation = Vector3(0, 14, -0.4)
+position = Vector3(0, 14, -0.4)
 
 [node name="Plinth" type="MeshInstance3D" parent="."]
 mesh = SubResource("plinth_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(0, 0.45, -0.4)
+position = Vector3(0, 0.45, -0.4)
 
 [node name="String1" type="MeshInstance3D" parent="."]
 mesh = SubResource("string_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(0, 4, -0.4)
+position = Vector3(0, 4, -0.4)
 
 [node name="String2" type="MeshInstance3D" parent="."]
 mesh = SubResource("string_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(0, 8, -0.4)
+position = Vector3(0, 8, -0.4)
 
 [node name="String3" type="MeshInstance3D" parent="."]
 mesh = SubResource("string_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(0, 12, -0.4)
+position = Vector3(0, 12, -0.4)
 
 [node name="Cornice" type="MeshInstance3D" parent="."]
 mesh = SubResource("cornice_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(0, 16.12, -0.4)
+position = Vector3(0, 16.12, -0.4)
 
 [node name="Roof" type="MeshInstance3D" parent="."]
 mesh = SubResource("roof_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(0, 16.42, -0.4)
+position = Vector3(0, 16.42, -0.4)
 
 [node name="ParapetFront" type="MeshInstance3D" parent="."]
 mesh = SubResource("parapet_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(0, 16.9, 5.15)
+position = Vector3(0, 16.9, 5.15)
 
 [node name="ParapetBack" type="MeshInstance3D" parent="."]
 mesh = SubResource("parapet_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(0, 16.9, -5.95)
+position = Vector3(0, 16.9, -5.95)
 
 [node name="StairBoxL" type="MeshInstance3D" parent="."]
 mesh = SubResource("stairbox_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(-18, 17.7, -0.4)
+position = Vector3(-18, 17.7, -0.4)
 
 [node name="StairBoxR" type="MeshInstance3D" parent="."]
 mesh = SubResource("stairbox_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(18, 17.7, -0.4)
+position = Vector3(18, 17.7, -0.4)
 
 [node name="PorchBody" type="MeshInstance3D" parent="."]
 mesh = SubResource("porch_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(0, 2.1, 6.4)
+position = Vector3(0, 2.1, 6.4)
 
 [node name="PorchRoof" type="MeshInstance3D" parent="."]
 mesh = SubResource("porch_roof_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(0, 4.45, 6.4)
+position = Vector3(0, 4.45, 6.4)
 
 [node name="PorchGoldBand" type="MeshInstance3D" parent="."]
 mesh = SubResource("gold_band_mesh")
 material_override = ExtResource("gold_material")
-translation = Vector3(0, 4.05, 6.4)
+position = Vector3(0, 4.05, 6.4)
 
 [node name="PedimentLeft" type="MeshInstance3D" parent="."]
 mesh = SubResource("pediment_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(-3.1, 5.68, 6.9)
+position = Vector3(-3.1, 5.68, 6.9)
 rotation = Vector3(0, 0, 0.23)
 
 [node name="PedimentRight" type="MeshInstance3D" parent="."]
 mesh = SubResource("pediment_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(3.1, 5.68, 6.9)
+position = Vector3(3.1, 5.68, 6.9)
 rotation = Vector3(0, 0, -0.23)
 
 [node name="PedimentSign" type="MeshInstance3D" parent="."]
 mesh = SubResource("pediment_sign_mesh")
 material_override = ExtResource("gold_material")
-translation = Vector3(0, 5.35, 7.35)
+position = Vector3(0, 5.35, 7.35)
 
 [node name="PorchColumn1" type="MeshInstance3D" parent="."]
 mesh = SubResource("porch_column_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(-5.2, 2.1, 8.0)
+position = Vector3(-5.2, 2.1, 8.0)
 
 [node name="PorchColumn2" type="MeshInstance3D" parent="."]
 mesh = SubResource("porch_column_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(-1.7, 2.1, 8.0)
+position = Vector3(-1.7, 2.1, 8.0)
 
 [node name="PorchColumn3" type="MeshInstance3D" parent="."]
 mesh = SubResource("porch_column_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(1.7, 2.1, 8.0)
+position = Vector3(1.7, 2.1, 8.0)
 
 [node name="PorchColumn4" type="MeshInstance3D" parent="."]
 mesh = SubResource("porch_column_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(5.2, 2.1, 8.0)
+position = Vector3(5.2, 2.1, 8.0)
 
 [node name="PorchStep1" type="MeshInstance3D" parent="."]
 mesh = SubResource("porch_step_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(0, 0.09, 8.7)
+position = Vector3(0, 0.09, 8.7)
 
 [node name="PorchStep2" type="MeshInstance3D" parent="."]
 mesh = SubResource("porch_step_mesh")
 material_override = ExtResource("trim_material")
-translation = Vector3(0, 0.27, 8.35)
+position = Vector3(0, 0.27, 8.35)
 
 [node name="ArchF1_1" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-30, 0, 5.1)
+position = Vector3(-30, 0, 5.1)
 
 [node name="ArchF1_2" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-26, 0, 5.1)
+position = Vector3(-26, 0, 5.1)
 
 [node name="ArchF1_3" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-22, 0, 5.1)
+position = Vector3(-22, 0, 5.1)
 
 [node name="ArchF1_4" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-18, 0, 5.1)
+position = Vector3(-18, 0, 5.1)
 
 [node name="ArchF1_5" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-14, 0, 5.1)
+position = Vector3(-14, 0, 5.1)
 
 [node name="ArchF1_6" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-10, 0, 5.1)
+position = Vector3(-10, 0, 5.1)
 
 [node name="ArchF1_7" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-6, 0, 5.1)
+position = Vector3(-6, 0, 5.1)
 
 [node name="ArchF1_8" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-2, 0, 5.1)
+position = Vector3(-2, 0, 5.1)
 
 [node name="ArchF1_9" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(2, 0, 5.1)
+position = Vector3(2, 0, 5.1)
 
 [node name="ArchF1_10" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(6, 0, 5.1)
+position = Vector3(6, 0, 5.1)
 
 [node name="ArchF1_11" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(10, 0, 5.1)
+position = Vector3(10, 0, 5.1)
 
 [node name="ArchF1_12" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(14, 0, 5.1)
+position = Vector3(14, 0, 5.1)
 
 [node name="ArchF1_13" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(18, 0, 5.1)
+position = Vector3(18, 0, 5.1)
 
 [node name="ArchF1_14" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(22, 0, 5.1)
+position = Vector3(22, 0, 5.1)
 
 [node name="ArchF1_15" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(26, 0, 5.1)
+position = Vector3(26, 0, 5.1)
 
 [node name="ArchF1_16" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(30, 0, 5.1)
+position = Vector3(30, 0, 5.1)
 
 [node name="ArchF2_1" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-30, 4, 5.1)
+position = Vector3(-30, 4, 5.1)
 
 [node name="ArchF2_2" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-26, 4, 5.1)
+position = Vector3(-26, 4, 5.1)
 
 [node name="ArchF2_3" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-22, 4, 5.1)
+position = Vector3(-22, 4, 5.1)
 
 [node name="ArchF2_4" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-18, 4, 5.1)
+position = Vector3(-18, 4, 5.1)
 
 [node name="ArchF2_5" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-14, 4, 5.1)
+position = Vector3(-14, 4, 5.1)
 
 [node name="ArchF2_6" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-10, 4, 5.1)
+position = Vector3(-10, 4, 5.1)
 
 [node name="ArchF2_7" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-6, 4, 5.1)
+position = Vector3(-6, 4, 5.1)
 
 [node name="ArchF2_8" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-2, 4, 5.1)
+position = Vector3(-2, 4, 5.1)
 
 [node name="ArchF2_9" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(2, 4, 5.1)
+position = Vector3(2, 4, 5.1)
 
 [node name="ArchF2_10" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(6, 4, 5.1)
+position = Vector3(6, 4, 5.1)
 
 [node name="ArchF2_11" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(10, 4, 5.1)
+position = Vector3(10, 4, 5.1)
 
 [node name="ArchF2_12" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(14, 4, 5.1)
+position = Vector3(14, 4, 5.1)
 
 [node name="ArchF2_13" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(18, 4, 5.1)
+position = Vector3(18, 4, 5.1)
 
 [node name="ArchF2_14" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(22, 4, 5.1)
+position = Vector3(22, 4, 5.1)
 
 [node name="ArchF2_15" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(26, 4, 5.1)
+position = Vector3(26, 4, 5.1)
 
 [node name="ArchF2_16" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(30, 4, 5.1)
+position = Vector3(30, 4, 5.1)
 
 [node name="ArchF3_1" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-30, 8, 5.1)
+position = Vector3(-30, 8, 5.1)
 
 [node name="ArchF3_2" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-26, 8, 5.1)
+position = Vector3(-26, 8, 5.1)
 
 [node name="ArchF3_3" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-22, 8, 5.1)
+position = Vector3(-22, 8, 5.1)
 
 [node name="ArchF3_4" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-18, 8, 5.1)
+position = Vector3(-18, 8, 5.1)
 
 [node name="ArchF3_5" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-14, 8, 5.1)
+position = Vector3(-14, 8, 5.1)
 
 [node name="ArchF3_6" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-10, 8, 5.1)
+position = Vector3(-10, 8, 5.1)
 
 [node name="ArchF3_7" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-6, 8, 5.1)
+position = Vector3(-6, 8, 5.1)
 
 [node name="ArchF3_8" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-2, 8, 5.1)
+position = Vector3(-2, 8, 5.1)
 
 [node name="ArchF3_9" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(2, 8, 5.1)
+position = Vector3(2, 8, 5.1)
 
 [node name="ArchF3_10" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(6, 8, 5.1)
+position = Vector3(6, 8, 5.1)
 
 [node name="ArchF3_11" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(10, 8, 5.1)
+position = Vector3(10, 8, 5.1)
 
 [node name="ArchF3_12" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(14, 8, 5.1)
+position = Vector3(14, 8, 5.1)
 
 [node name="ArchF3_13" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(18, 8, 5.1)
+position = Vector3(18, 8, 5.1)
 
 [node name="ArchF3_14" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(22, 8, 5.1)
+position = Vector3(22, 8, 5.1)
 
 [node name="ArchF3_15" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(26, 8, 5.1)
+position = Vector3(26, 8, 5.1)
 
 [node name="ArchF3_16" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(30, 8, 5.1)
+position = Vector3(30, 8, 5.1)
 
 [node name="ArchF4_1" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-30, 12, 5.1)
+position = Vector3(-30, 12, 5.1)
 
 [node name="ArchF4_2" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-26, 12, 5.1)
+position = Vector3(-26, 12, 5.1)
 
 [node name="ArchF4_3" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-22, 12, 5.1)
+position = Vector3(-22, 12, 5.1)
 
 [node name="ArchF4_4" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-18, 12, 5.1)
+position = Vector3(-18, 12, 5.1)
 
 [node name="ArchF4_5" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-14, 12, 5.1)
+position = Vector3(-14, 12, 5.1)
 
 [node name="ArchF4_6" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-10, 12, 5.1)
+position = Vector3(-10, 12, 5.1)
 
 [node name="ArchF4_7" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-6, 12, 5.1)
+position = Vector3(-6, 12, 5.1)
 
 [node name="ArchF4_8" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(-2, 12, 5.1)
+position = Vector3(-2, 12, 5.1)
 
 [node name="ArchF4_9" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(2, 12, 5.1)
+position = Vector3(2, 12, 5.1)
 
 [node name="ArchF4_10" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(6, 12, 5.1)
+position = Vector3(6, 12, 5.1)
 
 [node name="ArchF4_11" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(10, 12, 5.1)
+position = Vector3(10, 12, 5.1)
 
 [node name="ArchF4_12" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(14, 12, 5.1)
+position = Vector3(14, 12, 5.1)
 
 [node name="ArchF4_13" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(18, 12, 5.1)
+position = Vector3(18, 12, 5.1)
 
 [node name="ArchF4_14" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(22, 12, 5.1)
+position = Vector3(22, 12, 5.1)
 
 [node name="ArchF4_15" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(26, 12, 5.1)
+position = Vector3(26, 12, 5.1)
 
 [node name="ArchF4_16" parent="." instance=ExtResource("uid://arch-veranda-scene")]
-translation = Vector3(30, 12, 5.1)
+position = Vector3(30, 12, 5.1)
 
 [node name="WindowBack1_1" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(-24, 6.4, -5.46)
+position = Vector3(-24, 6.4, -5.46)
 
 [node name="WindowBack1_2" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(-16, 6.4, -5.46)
+position = Vector3(-16, 6.4, -5.46)
 
 [node name="WindowBack1_3" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(-8, 6.4, -5.46)
+position = Vector3(-8, 6.4, -5.46)
 
 [node name="WindowBack1_4" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(0, 6.4, -5.46)
+position = Vector3(0, 6.4, -5.46)
 
 [node name="WindowBack1_5" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(8, 6.4, -5.46)
+position = Vector3(8, 6.4, -5.46)
 
 [node name="WindowBack1_6" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(16, 6.4, -5.46)
+position = Vector3(16, 6.4, -5.46)
 
 [node name="WindowBack1_7" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(24, 6.4, -5.46)
+position = Vector3(24, 6.4, -5.46)
 
 [node name="WindowBack2_1" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(-24, 10.4, -5.46)
+position = Vector3(-24, 10.4, -5.46)
 
 [node name="WindowBack2_2" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(-16, 10.4, -5.46)
+position = Vector3(-16, 10.4, -5.46)
 
 [node name="WindowBack2_3" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(-8, 10.4, -5.46)
+position = Vector3(-8, 10.4, -5.46)
 
 [node name="WindowBack2_4" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(0, 10.4, -5.46)
+position = Vector3(0, 10.4, -5.46)
 
 [node name="WindowBack2_5" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(8, 10.4, -5.46)
+position = Vector3(8, 10.4, -5.46)
 
 [node name="WindowBack2_6" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(16, 10.4, -5.46)
+position = Vector3(16, 10.4, -5.46)
 
 [node name="WindowBack2_7" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(24, 10.4, -5.46)
+position = Vector3(24, 10.4, -5.46)
 
 [node name="WindowBack3_1" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(-24, 14.4, -5.46)
+position = Vector3(-24, 14.4, -5.46)
 
 [node name="WindowBack3_2" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(-16, 14.4, -5.46)
+position = Vector3(-16, 14.4, -5.46)
 
 [node name="WindowBack3_3" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(-8, 14.4, -5.46)
+position = Vector3(-8, 14.4, -5.46)
 
 [node name="WindowBack3_4" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(0, 14.4, -5.46)
+position = Vector3(0, 14.4, -5.46)
 
 [node name="WindowBack3_5" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(8, 14.4, -5.46)
+position = Vector3(8, 14.4, -5.46)
 
 [node name="WindowBack3_6" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(16, 14.4, -5.46)
+position = Vector3(16, 14.4, -5.46)
 
 [node name="WindowBack3_7" type="MeshInstance3D" parent="."]
 mesh = SubResource("win_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(24, 14.4, -5.46)
+position = Vector3(24, 14.4, -5.46)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("building_collision")
-translation = Vector3(0, 8.25, -0.4)
+position = Vector3(0, 8.25, -0.4)
 
 [node name="EntranceMarker" type="Marker3D" parent="."]
-translation = Vector3(0, 0, 10)
+position = Vector3(0, 0, 10)

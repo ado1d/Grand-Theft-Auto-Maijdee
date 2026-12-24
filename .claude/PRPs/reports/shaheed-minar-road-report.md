@@ -123,6 +123,19 @@ Rebuilt `academic_building.tscn` to match the reference Street View (Image 2):
 - Back facade: 21 glass windows across 3 upper floors
 - New `gold_trim.tres` material; `recess_dark.tres` moved into the bay piece
 
+## Critical Fix — Godot 4 `position` vs `translation` (root cause of "nothing renders")
+
+- All 32 `.tscn` files (443 occurrences) used Godot 3's `translation = Vector3(...)`,
+  which Godot 4 **silently ignores** (the Node3D property is `position`). Every
+  building, arch bay, landmark sub-node and NPC was collapsing onto the origin.
+- Replaced `translation =` → `position =` across `scenes/**/*.tscn` (and `main.tscn`
+  WorldFloor — its 1 m mud slab sat 0.5 m high and buried the road).
+- Arch voussoirs rebuilt as 13 smaller white blocks per arch (continuous arc).
+- Brick tint deepened (brick-red, no longer salmon); foliage darker green.
+- `scripts/main.gd` now spawns the player at `(120, 1.2, 8)` on Shaheed Minar Road,
+  on the south sidewalk facing the academic building.
+- Verified with real Godot 4.8 renders (screenshots at `tools/` were used and removed).
+
 ## Next Steps
 
 - Runtime screenshot check in Godot to tune building scale, camera marker, prop spacing

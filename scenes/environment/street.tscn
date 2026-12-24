@@ -11,7 +11,7 @@ size = Vector2(8, 20)
 [node name="StreetEnvironment" type="Node3D"]
 
 [node name="Road" parent="." instance=ExtResource("uid://road-scene")]
-translation = Vector3(0, 0, 0)
+position = Vector3(0, 0, 0)
 
 [node name="StaticBody3D_Ground" type="StaticBody3D" parent="."]
 

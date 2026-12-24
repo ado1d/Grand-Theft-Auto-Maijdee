@@ -18,16 +18,16 @@ script = ExtResource("uid://traffic-light-script")
 [node name="Pole" type="MeshInstance3D" parent="."]
 mesh = SubResource("pole_mesh")
 material_override = ExtResource("pole_material")
-translation = Vector3(0, 1.5, 0)
+position = Vector3(0, 1.5, 0)
 
 [node name="BulbRed" type="MeshInstance3D" parent="."]
 mesh = SubResource("bulb_mesh")
-translation = Vector3(0, 2.9, 0.12)
+position = Vector3(0, 2.9, 0.12)
 
 [node name="BulbYellow" type="MeshInstance3D" parent="."]
 mesh = SubResource("bulb_mesh")
-translation = Vector3(0, 2.5, 0.12)
+position = Vector3(0, 2.5, 0.12)
 
 [node name="BulbGreen" type="MeshInstance3D" parent="."]
 mesh = SubResource("bulb_mesh")
-translation = Vector3(0, 2.1, 0.12)
+position = Vector3(0, 2.1, 0.12)

@@ -21,4 +21,4 @@
 [node name="InstitutionalChunk" parent="." instance=ExtResource("uid://institutional-chunk-scene")]
 
 [node name="ShaheedMinarRoad" parent="." instance=ExtResource("uid://shaheed-minar-road-scene")]
-translation = Vector3(120, 0, 0)
+position = Vector3(120, 0, 0)

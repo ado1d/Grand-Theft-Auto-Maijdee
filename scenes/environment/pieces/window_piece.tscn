@@ -29,8 +29,8 @@ shape = SubResource("frame_collision")
 [node name="Glass" type="MeshInstance3D" parent="."]
 mesh = SubResource("glass_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(0, 0, 0.15)
+position = Vector3(0, 0, 0.15)
 
 [node name="GlassCollision" type="CollisionShape3D" parent="."]
 shape = SubResource("glass_collision")
-translation = Vector3(0, 0, 0.15)
+position = Vector3(0, 0, 0.15)

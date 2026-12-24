@@ -59,6 +59,12 @@ func _ready() -> void:
 		add_child(street)
 		street.name = "StreetEnvironment"
 	
+	# Start the player on Shaheed Minar Road, facing the academic building.
+	var scene_player := get_node_or_null("Player") as PlayerController
+	if scene_player:
+		scene_player.global_position = Vector3(120, 1.2, 8)
+		scene_player.spawn_point = Vector3(120, 1.2, 8)
+
 	print("MAIJDÉE: OPEN WORLD - Phase 1 Prototype initialized")
 
 func _process(_delta: float) -> void:

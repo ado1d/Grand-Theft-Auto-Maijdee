@@ -25,56 +25,56 @@
 [node name="CityCenterZone" type="Node3D"]
 
 [node name="RoadMain" parent="." instance=ExtResource("uid://road-straight-scene")]
-translation = Vector3(0, 0, 0)
+position = Vector3(0, 0, 0)
 
 [node name="RoadTurn" parent="." instance=ExtResource("uid://road-curve-scene")]
-translation = Vector3(0, 0, -20)
+position = Vector3(0, 0, -20)
 
 [node name="RoadCross" parent="." instance=ExtResource("uid://road-intersection-scene")]
-translation = Vector3(0, 0, -10)
+position = Vector3(0, 0, -10)
 
 [node name="CityShop1" parent="." instance=ExtResource("uid://building-scene")]
-translation = Vector3(10, 0, 5)
+position = Vector3(10, 0, 5)
 
 [node name="Chowrasta" parent="." instance=ExtResource("uid://chowrasta-scene")]
-translation = Vector3(-12, 0, 0)
+position = Vector3(-12, 0, 0)
 
 [node name="BusTerminal" parent="." instance=ExtResource("uid://bus-terminal-scene")]
-translation = Vector3(12, 0, 0)
+position = Vector3(12, 0, 0)
 
 [node name="TeaStall" parent="." instance=ExtResource("uid://tea-stall-scene")]
-translation = Vector3(5, 0, 10)
+position = Vector3(5, 0, 10)
 
 [node name="ElectricPole1" parent="." instance=ExtResource("uid://electric-pole-scene")]
-translation = Vector3(-8, 0, 0)
+position = Vector3(-8, 0, 0)
 
 [node name="ElectricPole2" parent="." instance=ExtResource("uid://electric-pole-scene")]
-translation = Vector3(8, 0, 0)
+position = Vector3(8, 0, 0)
 
 [node name="NpcPedestrian" parent="." instance=ExtResource("uid://npc-scene")]
-translation = Vector3(0, 0, 15)
+position = Vector3(0, 0, 15)
 
 [node name="CityShop2" parent="." instance=ExtResource("uid://building-scene")]
-translation = Vector3(-10, 0, 8)
+position = Vector3(-10, 0, 8)
 
 [node name="CityShop3" parent="." instance=ExtResource("uid://building-scene")]
-translation = Vector3(10, 0, -14)
+position = Vector3(10, 0, -14)
 
 [node name="NpcPedestrian2" parent="." instance=ExtResource("uid://npc-scene")]
-translation = Vector3(-4, 0, 12)
+position = Vector3(-4, 0, 12)
 
 [node name="NpcPedestrian3" parent="." instance=ExtResource("uid://npc-scene")]
-translation = Vector3(6, 0, 18)
+position = Vector3(6, 0, 18)
 
 [node name="ElectricPole3" parent="." instance=ExtResource("uid://electric-pole-scene")]
-translation = Vector3(-10, 0, -12)
+position = Vector3(-10, 0, -12)
 
 [node name="CableSpan1" parent="." instance=ExtResource("uid://cable-span-scene")]
-translation = Vector3(0, 5.2, 0)
+position = Vector3(0, 5.2, 0)
 
 [node name="CableSpan2" parent="." instance=ExtResource("uid://cable-span-scene")]
-translation = Vector3(8, 5.0, 0)
+position = Vector3(8, 5.0, 0)
 rotation = Vector3(0, 1.5708, 0)
 
 [node name="BusTerminalInterior" parent="." instance=ExtResource("uid://bus-terminal-interior-scene")]
-translation = Vector3(0, -60, 0)
+position = Vector3(0, -60, 0)

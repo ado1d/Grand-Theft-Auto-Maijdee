@@ -27,7 +27,7 @@ shape = SubResource("terminal_collision")
 script = ExtResource("uid://door-interaction-script")
 target_position = Vector3(0, -59.9, 3.5)
 cooldown_seconds = 1.5
-translation = Vector3(0, 1.2, 2.4)
+position = Vector3(0, 1.2, 2.4)
 
 [node name="EntranceShape" type="CollisionShape3D" parent="Entrance"]
 shape = SubResource("entrance_shape")

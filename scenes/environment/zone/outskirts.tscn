@@ -11,13 +11,13 @@
 [node name="OutskirtsZone" type="Node3D"]
 
 [node name="RoadOutskirts" parent="." instance=ExtResource("uid://road-straight-scene")]
-translation = Vector3(0, 0, 0)
+position = Vector3(0, 0, 0)
 
 [node name="OutskirtsHouse1" parent="." instance=ExtResource("uid://building-scene")]
-translation = Vector3(10, 0, 5)
+position = Vector3(10, 0, 5)
 
 [node name="ElectricPole1" parent="." instance=ExtResource("uid://electric-pole-scene")]
-translation = Vector3(0, 0, 20)
+position = Vector3(0, 0, 20)
 
 [node name="NpcPedestrian" parent="." instance=ExtResource("uid://npc-scene")]
-translation = Vector3(0, 0, -15)
+position = Vector3(0, 0, -15)

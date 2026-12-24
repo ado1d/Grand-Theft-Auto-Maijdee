@@ -9,16 +9,16 @@
 [node name="CommercialChunk" type="Node3D"]
 
 [node name="Shop1" parent="." instance=ExtResource("uid://building-scene")]
-translation = Vector3(5, 0, 0)
+position = Vector3(5, 0, 0)
 
 [node name="Shop2" parent="." instance=ExtResource("uid://building-scene")]
-translation = Vector3(-5, 0, 0)
+position = Vector3(-5, 0, 0)
 
 [node name="Market" parent="." instance=ExtResource("uid://local-market-scene")]
-translation = Vector3(0, 0, 10)
+position = Vector3(0, 0, 10)
 
 [node name="Signboard1" parent="." instance=ExtResource("uid://bangla-signboard-scene")]
-translation = Vector3(5, 3, 0)
+position = Vector3(5, 3, 0)
 
 [node name="Signboard2" parent="." instance=ExtResource("uid://bangla-signboard-scene")]
-translation = Vector3(-5, 3, 0)
+position = Vector3(-5, 3, 0)

@@ -9,7 +9,7 @@ size = Vector2(8, 20)
 [node name="Chowrasta" type="Node3D"]
 
 [node name="CenterPlaza" type="StaticBody3D" parent="."]
-translation = Vector3(0, 0, 0)
+position = Vector3(0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CenterPlaza"]
 shape = SubResource("plaza_collision")

@@ -11,16 +11,16 @@
 [node name="InstitutionalChunk" type="Node3D"]
 
 [node name="Office1" parent="." instance=ExtResource("uid://office-building-scene")]
-translation = Vector3(5, 0, 0)
+position = Vector3(5, 0, 0)
 
 [node name="Office2" parent="." instance=ExtResource("uid://office-building-scene")]
-translation = Vector3(-5, 0, 0)
+position = Vector3(-5, 0, 0)
 
 [node name="Collectorate" parent="." instance=ExtResource("uid://district-collectorate-scene")]
-translation = Vector3(0, 0, 15)
+position = Vector3(0, 0, 15)
 
 [node name="College" parent="." instance=ExtResource("uid://govt-college-scene")]
-translation = Vector3(0, 0, 25)
+position = Vector3(0, 0, 25)
 
 [node name="NpcStudent1" parent="." instance=ExtResource("uid://npc-scene")]
-translation = Vector3(3, 0, 5)
+position = Vector3(3, 0, 5)

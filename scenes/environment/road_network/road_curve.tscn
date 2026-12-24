@@ -33,7 +33,7 @@ rotation = Vector3(-0.1745, 0, 0)
 [node name="GuardrailOuter" type="MeshInstance3D" parent="."]
 mesh = SubResource("guardrail_mesh")
 material_override = ExtResource("guardrail_material")
-translation = Vector3(7.2, 0.5, 0)
+position = Vector3(7.2, 0.5, 0)
 rotation = Vector3(-0.1745, 0, 0)
 
 [node name="LaneMarkings" type="Node3D" parent="."]
@@ -41,10 +41,10 @@ rotation = Vector3(-0.1745, 0, 0)
 [node name="InnerMarking" type="MeshInstance3D" parent="LaneMarkings"]
 mesh = SubResource("inner_marking_mesh")
 material_override = ExtResource("road_markings_yellow")
-translation = Vector3(-6.8, 0.02, 0)
+position = Vector3(-6.8, 0.02, 0)
 
 [node name="SnapPointStart" type="Marker3D" parent="."]
-translation = Vector3(0, 0, -10)
+position = Vector3(0, 0, -10)
 
 [node name="SnapPointEnd" type="Marker3D" parent="."]
-translation = Vector3(10, 0, 0)
+position = Vector3(10, 0, 0)

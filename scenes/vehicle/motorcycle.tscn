@@ -20,7 +20,7 @@ collision_mask = 1
 shape = SubResource("motorcycle_collision")
 
 [node name="WheelF" type="VehicleWheel3D" parent="."]
-translation = Vector3(0.0, 0.3, 0.8)
+position = Vector3(0.0, 0.3, 0.8)
 use_as_steering = true
 suspension_stiffness = 40.0
 damping_compression = 0.3
@@ -29,7 +29,7 @@ suspension_travel = 0.25
 wheel_radius = 0.3
 
 [node name="WheelR" type="VehicleWheel3D" parent="."]
-translation = Vector3(0.0, 0.3, -0.7)
+position = Vector3(0.0, 0.3, -0.7)
 use_as_traction = true
 suspension_stiffness = 40.0
 damping_compression = 0.3

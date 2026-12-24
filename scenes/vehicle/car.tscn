@@ -20,7 +20,7 @@ collision_mask = 1
 shape = SubResource("car_collision")
 
 [node name="WheelFL" type="VehicleWheel3D" parent="."]
-translation = Vector3(-0.9, 0.4, 1.1)
+position = Vector3(-0.9, 0.4, 1.1)
 use_as_steering = true
 suspension_stiffness = 35.0
 damping_compression = 0.3
@@ -29,7 +29,7 @@ suspension_travel = 0.3
 wheel_radius = 0.35
 
 [node name="WheelFR" type="VehicleWheel3D" parent="."]
-translation = Vector3(0.9, 0.4, 1.1)
+position = Vector3(0.9, 0.4, 1.1)
 use_as_steering = true
 suspension_stiffness = 35.0
 damping_compression = 0.3
@@ -38,7 +38,7 @@ suspension_travel = 0.3
 wheel_radius = 0.35
 
 [node name="WheelRL" type="VehicleWheel3D" parent="."]
-translation = Vector3(-0.9, 0.4, -1.1)
+position = Vector3(-0.9, 0.4, -1.1)
 use_as_traction = true
 suspension_stiffness = 35.0
 damping_compression = 0.3
@@ -47,7 +47,7 @@ suspension_travel = 0.3
 wheel_radius = 0.35
 
 [node name="WheelRR" type="VehicleWheel3D" parent="."]
-translation = Vector3(0.9, 0.4, -1.1)
+position = Vector3(0.9, 0.4, -1.1)
 use_as_traction = true
 suspension_stiffness = 35.0
 damping_compression = 0.3

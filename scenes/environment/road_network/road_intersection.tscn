@@ -38,23 +38,23 @@ shape = SubResource("intersection_collision")
 [node name="CrosswalkNorth" type="MeshInstance3D" parent="LaneMarkings"]
 mesh = SubResource("crosswalk_mesh")
 material_override = ExtResource("road_markings_white")
-translation = Vector3(0, 0.02, -8.5)
+position = Vector3(0, 0.02, -8.5)
 
 [node name="CrosswalkSouth" type="MeshInstance3D" parent="LaneMarkings"]
 mesh = SubResource("crosswalk_mesh")
 material_override = ExtResource("road_markings_white")
-translation = Vector3(0, 0.02, 8.5)
+position = Vector3(0, 0.02, 8.5)
 
 [node name="CrosswalkEast" type="MeshInstance3D" parent="LaneMarkings"]
 mesh = SubResource("crosswalk_mesh")
 material_override = ExtResource("road_markings_white")
-translation = Vector3(8.5, 0.02, 0)
+position = Vector3(8.5, 0.02, 0)
 rotation = Vector3(0, 1.5708, 0)
 
 [node name="CrosswalkWest" type="MeshInstance3D" parent="LaneMarkings"]
 mesh = SubResource("crosswalk_mesh")
 material_override = ExtResource("road_markings_white")
-translation = Vector3(-8.5, 0.02, 0)
+position = Vector3(-8.5, 0.02, 0)
 rotation = Vector3(0, 1.5708, 0)
 
 [node name="TurnArrows" type="Node3D" parent="."]
@@ -62,51 +62,51 @@ rotation = Vector3(0, 1.5708, 0)
 [node name="ArrowNorth" type="MeshInstance3D" parent="TurnArrows"]
 mesh = SubResource("turn_arrow_mesh")
 material_override = ExtResource("road_markings_white")
-translation = Vector3(0, 0.02, -4)
+position = Vector3(0, 0.02, -4)
 
 [node name="ArrowSouth" type="MeshInstance3D" parent="TurnArrows"]
 mesh = SubResource("turn_arrow_mesh")
 material_override = ExtResource("road_markings_white")
-translation = Vector3(0, 0.02, 4)
+position = Vector3(0, 0.02, 4)
 rotation = Vector3(0, 3.14159, 0)
 
 [node name="ArrowEast" type="MeshInstance3D" parent="TurnArrows"]
 mesh = SubResource("turn_arrow_mesh")
 material_override = ExtResource("road_markings_white")
-translation = Vector3(4, 0.02, 0)
+position = Vector3(4, 0.02, 0)
 rotation = Vector3(0, -1.5708, 0)
 
 [node name="ArrowWest" type="MeshInstance3D" parent="TurnArrows"]
 mesh = SubResource("turn_arrow_mesh")
 material_override = ExtResource("road_markings_white")
-translation = Vector3(-4, 0.02, 0)
+position = Vector3(-4, 0.02, 0)
 rotation = Vector3(0, 1.5708, 0)
 
 [node name="TrafficLights" type="Node3D" parent="."]
 
 [node name="LightNorth" parent="TrafficLights" instance=ExtResource("uid://traffic-light-scene")]
-translation = Vector3(-3, 0, -8)
+position = Vector3(-3, 0, -8)
 rotation = Vector3(0, 3.14159, 0)
 
 [node name="LightSouth" parent="TrafficLights" instance=ExtResource("uid://traffic-light-scene")]
-translation = Vector3(3, 0, 8)
+position = Vector3(3, 0, 8)
 
 [node name="LightEast" parent="TrafficLights" instance=ExtResource("uid://traffic-light-scene")]
-translation = Vector3(8, 0, 3)
+position = Vector3(8, 0, 3)
 rotation = Vector3(0, 1.5708, 0)
 
 [node name="LightWest" parent="TrafficLights" instance=ExtResource("uid://traffic-light-scene")]
-translation = Vector3(-8, 0, -3)
+position = Vector3(-8, 0, -3)
 rotation = Vector3(0, -1.5708, 0)
 
 [node name="SnapPointNorth" type="Marker3D" parent="."]
-translation = Vector3(0, 0, -10)
+position = Vector3(0, 0, -10)
 
 [node name="SnapPointSouth" type="Marker3D" parent="."]
-translation = Vector3(0, 0, 10)
+position = Vector3(0, 0, 10)
 
 [node name="SnapPointEast" type="Marker3D" parent="."]
-translation = Vector3(10, 0, 0)
+position = Vector3(10, 0, 0)
 
 [node name="SnapPointWest" type="Marker3D" parent="."]
-translation = Vector3(-10, 0, 0)
+position = Vector3(-10, 0, 0)

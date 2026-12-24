@@ -26,54 +26,54 @@ collision_mask = 1
 [node name="Base" type="MeshInstance3D" parent="."]
 mesh = SubResource("base_mesh")
 material_override = ExtResource("concrete_material")
-translation = Vector3(0, 6, 0)
+position = Vector3(0, 6, 0)
 
 [node name="Roof" type="MeshInstance3D" parent="."]
 mesh = SubResource("roof_mesh")
 material_override = ExtResource("concrete_material")
-translation = Vector3(0, 12.15, 0)
+position = Vector3(0, 12.15, 0)
 
 [node name="StairBox" type="MeshInstance3D" parent="."]
 mesh = SubResource("stair_box_mesh")
 material_override = ExtResource("metal_material")
-translation = Vector3(1.4, 13.25, 0)
+position = Vector3(1.4, 13.25, 0)
 
 [node name="WindowFront1" type="MeshInstance3D" parent="."]
 mesh = SubResource("window_strip_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(0, 3, 2.51)
+position = Vector3(0, 3, 2.51)
 
 [node name="WindowFront2" type="MeshInstance3D" parent="."]
 mesh = SubResource("window_strip_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(0, 6, 2.51)
+position = Vector3(0, 6, 2.51)
 
 [node name="WindowFront3" type="MeshInstance3D" parent="."]
 mesh = SubResource("window_strip_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(0, 9, 2.51)
+position = Vector3(0, 9, 2.51)
 
 [node name="WindowBack1" type="MeshInstance3D" parent="."]
 mesh = SubResource("window_strip_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(0, 3, -2.51)
+position = Vector3(0, 3, -2.51)
 rotation = Vector3(0, 3.14159, 0)
 
 [node name="WindowBack2" type="MeshInstance3D" parent="."]
 mesh = SubResource("window_strip_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(0, 6, -2.51)
+position = Vector3(0, 6, -2.51)
 rotation = Vector3(0, 3.14159, 0)
 
 [node name="WindowBack3" type="MeshInstance3D" parent="."]
 mesh = SubResource("window_strip_mesh")
 material_override = ExtResource("glass_material")
-translation = Vector3(0, 9, -2.51)
+position = Vector3(0, 9, -2.51)
 rotation = Vector3(0, 3.14159, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("building_collision")
-translation = Vector3(0, 6, 0)
+position = Vector3(0, 6, 0)
 
 [node name="EntranceMarker" type="Marker3D" parent="."]
-translation = Vector3(0, 0, 2.8)
+position = Vector3(0, 0, 2.8)
