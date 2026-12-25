@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3 id="uid://chrome-material"]
+
+[resource]
+albedo_color = Color(0.78, 0.8, 0.82, 1)
+roughness = 0.22
+metallic = 0.9

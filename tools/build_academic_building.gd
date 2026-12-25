@@ -53,6 +53,8 @@ func _initialize() -> void:
 	_build_roof()
 	_build_porch()
 	_build_side_walls()
+	_build_corner_pilasters()
+	_build_side_stairs()
 
 	_save_scene()
 
@@ -76,6 +78,13 @@ func _quad_uv(st: SurfaceTool, p0: Vector3, p1: Vector3, p2: Vector3, p3: Vector
 		st.set_normal(entry[1])
 		st.set_uv(entry[2])
 		st.add_vertex(entry[0])
+
+
+func _tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, n: Vector3) -> void:
+	for p in [a, b, c]:
+		st.set_normal(n)
+		st.set_uv(_uv_for(p, n))
+		st.add_vertex(p)
 
 
 func _uv_for(p: Vector3, n: Vector3) -> Vector2:
@@ -302,6 +311,10 @@ func _build_roof() -> void:
 	for zside in [4.42, -4.42]:
 		_box(brick, Vector3(0, TOTAL_H + 0.95, zside), Vector3(L + 0.3, 0.85, 0.3))
 		_box(trim, Vector3(0, TOTAL_H + 1.42, zside), Vector3(L + 0.5, 0.12, 0.4))
+	# Brick caps on the rooftop stair heads.
+	for x in [-16.0, 14.0]:
+		_box(brick, Vector3(x, TOTAL_H + 3.45, -1.4), Vector3(5.4, 0.46, 3.6))
+		_box(trim, Vector3(x, TOTAL_H + 3.76, -1.4), Vector3(5.7, 0.16, 3.9))
 	# Side parapets.
 	for sx in [-1.0, 1.0]:
 		_box(brick, Vector3(sx * (L * 0.5 + 0.0), TOTAL_H + 0.95, 0), Vector3(0.3, 0.85, DEPTH + 0.3))
@@ -309,19 +322,106 @@ func _build_roof() -> void:
 
 
 func _build_porch() -> void:
-	# Modest flat entrance canopy at the centre of the facade.
+	# Pedimented entrance portico (white), as in the reference photos.
 	var cx := 0.0
-	_box(trim, Vector3(cx, 3.62, 6.0), Vector3(8.0, 0.36, 3.0))
-	_box(trim, Vector3(cx, 3.88, 6.0), Vector3(8.4, 0.16, 3.4))
-	for px in [-3.5, -1.2, 1.2, 3.5]:
-		_box(trim, Vector3(cx + px, 1.75, 7.0), Vector3(0.42, 3.5, 0.42))
-		_box(trim, Vector3(cx + px, 3.36, 7.0), Vector3(0.58, 0.2, 0.58))
-		_box(trim, Vector3(cx + px, 0.14, 7.0), Vector3(0.56, 0.28, 0.56))
+	_box(trim, Vector3(cx, 3.55, 6.0), Vector3(8.2, 0.32, 3.0))
+	_box(trim, Vector3(cx, 3.80, 6.0), Vector3(8.8, 0.2, 3.4))
+	# Columns with bases and capitals.
+	for px in [-3.45, -1.15, 1.15, 3.45]:
+		_box(trim, Vector3(cx + px, 1.72, 7.0), Vector3(0.42, 3.4, 0.42))
+		_box(trim, Vector3(cx + px, 3.30, 7.0), Vector3(0.6, 0.22, 0.6))
+		_box(trim, Vector3(cx + px, 0.16, 7.0), Vector3(0.58, 0.3, 0.58))
+	# Entablature.
+	_box(trim, Vector3(cx, 4.06, 6.15), Vector3(9.2, 0.3, 3.6))
+	# Triangular pediment prism.
+	var hw := 4.6
+	var zb := 7.05
+	var zf := 7.62
+	var base_y := 4.21
+	var apex_y := 5.42
+	var af := Vector3(cx - hw, base_y, zf)
+	var bf := Vector3(cx + hw, base_y, zf)
+	var cf := Vector3(cx, apex_y, zf)
+	var ab := Vector3(cx - hw, base_y, zb)
+	var bb := Vector3(cx + hw, base_y, zb)
+	var cb := Vector3(cx, apex_y, zb)
+	_tri(trim, af, bf, cf, Vector3(0, 0, 1))
+	_tri(trim, bb, ab, cb, Vector3(0, 0, -1))
+	var nl := Vector3(-1.1, 4.3, 0).normalized()
+	var nr := Vector3(1.1, 4.3, 0).normalized()
+	_quad(trim, af, cf, cb, ab, nl)
+	_quad(trim, bf, bb, cb, cf, nr)
+	# Sign plaque in the tympanum.
+	_box(recess, Vector3(cx, 4.62, zf + 0.02), Vector3(2.8, 0.58, 0.08))
+	_box(trim, Vector3(cx, 4.62, zf + 0.01), Vector3(3.0, 0.72, 0.04))
+	_box(recess, Vector3(cx, 4.62, zf + 0.04), Vector3(2.8, 0.58, 0.06))
 	# Steps.
 	for s in 3:
-		_box(trim, Vector3(cx, 0.1 + float(s) * 0.18, 7.55 + float(s) * 0.34), Vector3(8.2, 0.36 - float(s) * 0.18, 0.5))
-	# Sign board on the canopy edge.
-	_box(recess, Vector3(cx, 4.18, 7.5), Vector3(4.4, 0.62, 0.12))
+		_box(trim, Vector3(cx, 0.1 + float(s) * 0.18, 7.55 + float(s) * 0.34), Vector3(8.4, 0.36 - float(s) * 0.18, 0.5))
+
+
+func _build_corner_pilasters() -> void:
+	# White vertical strips framing both ends of the facade.
+	for sx in [-1.0, 1.0]:
+		_box(trim, Vector3(sx * (L * 0.5 - 0.32), TOTAL_H * 0.5, 4.54), Vector3(0.64, TOTAL_H, 0.12))
+		_box(trim, Vector3(sx * (L * 0.5 - 0.32), TOTAL_H * 0.5, 2.86), Vector3(0.64, TOTAL_H, 0.12))
+
+
+func _build_side_stairs() -> void:
+	# White external staircase attached to the east end wall (visible in the
+	# Street View reference as zig-zagging flights up the side of the block).
+	var x_center := L * 0.5 + 0.95
+	var width := 1.8
+	var z0 := -2.2
+	var flight_run := 4.6
+	var steps := 13
+	for f in FLOORS:
+		var y_floor := float(f) * FLOOR_H
+		var step_h := FLOOR_H / float(steps)
+		var step_d := flight_run / float(steps)
+		var dir := 1.0 if f % 2 == 0 else -1.0
+		for k in steps:
+			var y := y_floor + float(k + 1) * step_h * 0.5
+			var z := z0 + (float(k) + 0.5) * step_d if dir > 0.0 else z0 + flight_run - (float(k) + 0.5) * step_d
+			_box(trim, Vector3(x_center, y, z), Vector3(width, step_h, step_d + 0.015))
+			# Stepped outer parapet wall.
+			_box(trim, Vector3(x_center + width * 0.5, y_floor + float(k + 1) * step_h * 0.5 + 0.45, z),
+				Vector3(0.1, float(k + 1) * step_h + 0.9, step_d + 0.02))
+		# Landing at the top of each flight.
+		var z_land := z0 - 0.7 if dir > 0.0 else z0 + flight_run + 0.7
+		var y_land := y_floor + FLOOR_H
+		_box(trim, Vector3(x_center, y_land - 0.1, z_land), Vector3(width + 0.1, 0.2, 1.5))
+		_box(trim, Vector3(x_center, y_land + 0.5, z_land + (0.75 if dir > 0.0 else -0.75)), Vector3(width + 0.1, 1.0, 0.1))
+		# Support post under the landing.
+		_box(trim, Vector3(x_center + width * 0.5 - 0.1, y_land * 0.5, z_land), Vector3(0.22, y_land, 0.22))
+		# Sloped handrail along the flight.
+		var rail_len := sqrt(flight_run * flight_run + FLOOR_H * FLOOR_H)
+		_add_sloped_rail(x_center + width * 0.5, y_floor, z0, dir, rail_len, flight_run)
+
+
+func _add_sloped_rail(x: float, y_floor: float, z0: float, dir: float, rail_len: float, flight_run: float) -> void:
+	# Build a thin box rotated around X so it follows the stair slope.
+	var angle := atan2(FLOOR_H, flight_run) * dir
+	var basis := Basis(Vector3(1, 0, 0), -angle)
+	var cz := z0 + flight_run * 0.5
+	var cy := y_floor + FLOOR_H * 0.5 + 0.95
+	var c := Vector3(x, cy, cz)
+	var hx := 0.05
+	var hy := 0.06
+	var hz := rail_len * 0.5
+	var corners := [
+		Vector3(-hx, -hy, -hz), Vector3(hx, -hy, -hz), Vector3(hx, hy, -hz), Vector3(-hx, hy, -hz),
+		Vector3(-hx, -hy, hz), Vector3(hx, -hy, hz), Vector3(hx, hy, hz), Vector3(-hx, hy, hz),
+	]
+	var p := []
+	for corner in corners:
+		p.append(c + basis * corner)
+	_quad(trim, p[0], p[1], p[2], p[3], basis * Vector3(0, 0, -1))
+	_quad(trim, p[5], p[4], p[7], p[6], basis * Vector3(0, 0, 1))
+	_quad(trim, p[4], p[0], p[3], p[7], basis * Vector3(-1, 0, 0))
+	_quad(trim, p[1], p[5], p[6], p[2], basis * Vector3(1, 0, 0))
+	_quad(trim, p[3], p[2], p[6], p[7], basis * Vector3(0, 1, 0))
+	_quad(trim, p[4], p[5], p[1], p[0], basis * Vector3(0, -1, 0))
 
 
 func _build_side_walls() -> void:

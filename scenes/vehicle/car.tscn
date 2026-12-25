@@ -1,13 +1,10 @@
-[gd_scene load_steps=5 format=3 id="uid://car-scene"]
+[gd_scene load_steps=4 format=3 id="uid://car-scene"]
 
 [ext_resource type="Script" id="uid://vehicle-physics-script" path="res://scripts/vehicle_physics.gd"]
-[ext_resource type="StandardMaterial3D" id="car_material" path="res://assets/materials/car.tres"]
+[ext_resource type="PackedScene" id="car_body_scene" path="res://scenes/vehicle/car_body.tscn"]
 
 [sub_resource type="BoxShape3D" id="car_collision"]
-size = Vector3(4, 3, 2)
-
-[sub_resource type="BoxMesh" id="car_mesh"]
-size = Vector3(4, 3, 2)
+size = Vector3(1.86, 1.3, 4.2)
 
 [node name="Car" type="VehicleBody3D"]
 script = ExtResource("uid://vehicle-physics-script")
@@ -17,10 +14,11 @@ collision_layer = 4
 collision_mask = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
 shape = SubResource("car_collision")
 
 [node name="WheelFL" type="VehicleWheel3D" parent="."]
-position = Vector3(-0.9, 0.4, 1.1)
+position = Vector3(-0.9, 0.4, 1.3)
 use_as_steering = true
 suspension_stiffness = 35.0
 damping_compression = 0.3
@@ -29,7 +27,7 @@ suspension_travel = 0.3
 wheel_radius = 0.35
 
 [node name="WheelFR" type="VehicleWheel3D" parent="."]
-position = Vector3(0.9, 0.4, 1.1)
+position = Vector3(0.9, 0.4, 1.3)
 use_as_steering = true
 suspension_stiffness = 35.0
 damping_compression = 0.3
@@ -38,7 +36,7 @@ suspension_travel = 0.3
 wheel_radius = 0.35
 
 [node name="WheelRL" type="VehicleWheel3D" parent="."]
-position = Vector3(-0.9, 0.4, -1.1)
+position = Vector3(-0.9, 0.4, -1.3)
 use_as_traction = true
 suspension_stiffness = 35.0
 damping_compression = 0.3
@@ -47,7 +45,7 @@ suspension_travel = 0.3
 wheel_radius = 0.35
 
 [node name="WheelRR" type="VehicleWheel3D" parent="."]
-position = Vector3(0.9, 0.4, -1.1)
+position = Vector3(0.9, 0.4, -1.3)
 use_as_traction = true
 suspension_stiffness = 35.0
 damping_compression = 0.3
@@ -55,6 +53,4 @@ damping_relaxation = 0.5
 suspension_travel = 0.3
 wheel_radius = 0.35
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("car_mesh")
-material_override = ExtResource("car_material")
+[node name="Body" parent="." instance=ExtResource("car_body_scene")]

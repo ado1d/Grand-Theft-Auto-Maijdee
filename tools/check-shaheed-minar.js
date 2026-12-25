@@ -52,6 +52,28 @@ if (fs.existsSync('tools/build_academic_building.gd')) {
   if (!/_build_arched_floor/.test(g)) fail('building generator: missing arched top floor builder');
   if (!/_arch_ring\(/.test(g)) fail('building generator: missing arch ring geometry');
   if (!/recess,/.test(g)) fail('building generator: missing dark veranda recess panels');
+  if (!/_build_side_stairs/.test(g)) fail('building generator: missing east-end staircase');
+  if (!/_build_corner_pilasters/.test(g)) fail('building generator: missing corner pilasters');
+  if (!/apex_y/.test(g)) fail('building generator: missing pedimented entrance porch');
+}
+
+for (const f of ['scenes/vehicle/car_body.tscn', 'scenes/vehicle/truck.tscn', 'scenes/vehicle/rickshaw.tscn']) {
+  if (!fs.existsSync(f)) fail(f + ': missing');
+}
+if (fs.existsSync('scenes/vehicle/car.tscn')) {
+  const car = fs.readFileSync('scenes/vehicle/car.tscn', 'utf8');
+  if (!/car_body\.tscn/.test(car)) fail('car.tscn: drivable car must use the detailed car_body model');
+  if (!/VehicleBody3D/.test(car)) fail('car.tscn: drivable car physics body missing');
+}
+if (fs.existsSync('scenes/vehicle/truck.tscn')) {
+  const t = fs.readFileSync('scenes/vehicle/truck.tscn', 'utf8');
+  if (!/tire\.tres/.test(t)) fail('truck.tscn: missing realistic tire material');
+  if (!/cargo_tarp\.tres/.test(t)) fail('truck.tscn: missing cargo tarp');
+}
+if (fs.existsSync('scenes/vehicle/rickshaw.tscn')) {
+  const r = fs.readFileSync('scenes/vehicle/rickshaw.tscn', 'utf8');
+  if (!/car_paint_green\.tres/.test(r)) fail('rickshaw.tscn: missing CNG green paint');
+  if (!/tire\.tres/.test(r)) fail('rickshaw.tscn: missing tire material');
 }
 
 if (fs.existsSync('scenes/environment/urban_assets/tree.tscn')) {
@@ -70,6 +92,15 @@ if (fs.existsSync('scripts/tree_foliage.gd')) {
 if (fs.existsSync('scenes/environment/landmarks/shaheed_minar_road.tscn')) {
   const c = fs.readFileSync('scenes/environment/landmarks/shaheed_minar_road.tscn', 'utf8');
   if (!/grass\.tres/.test(c)) fail('shaheed_minar_road.tscn: compound ground should use grass material');
+  if (!/car_body\.tscn/.test(c)) fail('shaheed_minar_road.tscn: missing parked car in the compound');
+  const bm = (function () {
+    const i = c.indexOf('[node name="AcademicBuilding"');
+    if (i === -1) return null;
+    const line = c.slice(i).split('\n')[1] || '';
+    return line.match(/position = Vector3\(0, 0, (-?[0-9.]+)\)/);
+  })();
+  if (!bm) fail('shaheed_minar_road.tscn: academic building position missing');
+  else if (parseFloat(bm[1]) > -20) fail('shaheed_minar_road.tscn: building too close to the fence (need a garden gap, z <= -20, got ' + bm[1] + ')');
   const trees = (c.match(/instance=ExtResource\("uid:\/\/tree-scene"\)/g) || []).length;
   if (trees < 5) fail('shaheed_minar_road.tscn: expected >=5 trees, found ' + trees);
   const seeds = new Set((c.match(/seed_value = \d+/g) || []));

@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 id="uid://shaheed-minar-road-scene"]
+[gd_scene load_steps=13 format=3 id="uid://shaheed-minar-road-scene"]
 
 [ext_resource type="PackedScene" id="uid://road-wide-scene" path="res://scenes/environment/road_network/road_wide.tscn"]
 [ext_resource type="PackedScene" id="uid://academic-building-scene" path="res://scenes/environment/landmarks/academic_building.tscn"]
@@ -9,17 +9,18 @@
 [ext_resource type="PackedScene" id="uid://truck-scene" path="res://scenes/vehicle/truck.tscn"]
 [ext_resource type="PackedScene" id="uid://rickshaw-scene" path="res://scenes/vehicle/rickshaw.tscn"]
 [ext_resource type="PackedScene" id="uid://npc-scene" path="res://scenes/npc/npc.tscn"]
+[ext_resource type="PackedScene" id="uid://car-body-scene" path="res://scenes/vehicle/car_body.tscn"]
 [ext_resource type="StandardMaterial3D" id="grass_material" path="res://assets/materials/grass.tres"]
 
 [sub_resource type="BoxMesh" id="compound_ground_mesh"]
-size = Vector3(64, 0.1, 13)
+size = Vector3(64, 0.1, 18)
 
 [node name="ShaheedMinarRoad" type="Node3D"]
 
 [node name="CompoundGround" type="MeshInstance3D" parent="."]
 mesh = SubResource("compound_ground_mesh")
 material_override = ExtResource("grass_material")
-position = Vector3(0, -0.05, -17.5)
+position = Vector3(0, -0.05, -20)
 
 [node name="Road" parent="." instance=ExtResource("uid://road-wide-scene")]
 position = Vector3(0, 0, 0)
@@ -34,7 +35,7 @@ position = Vector3(20, 0, 0)
 rotation = Vector3(0, 1.5708, 0)
 
 [node name="AcademicBuilding" parent="." instance=ExtResource("uid://academic-building-scene")]
-position = Vector3(0, 0, -19)
+position = Vector3(0, 0, -22.5)
 
 [node name="Wall01" parent="." instance=ExtResource("uid://boundary-wall-scene")]
 position = Vector3(-28, 0, -11)
@@ -79,37 +80,37 @@ position = Vector3(28, 0, -11)
 seed_value = 11
 leaf_count = 520
 canopy_scale = 1.0
-position = Vector3(-26, 0, -12.3)
+position = Vector3(-26, 0, -13.6)
 
 [node name="Tree2" parent="." instance=ExtResource("uid://tree-scene")]
 seed_value = 18
 leaf_count = 550
 canopy_scale = 1.12
-position = Vector3(-18, 0, -12.3)
+position = Vector3(-18, 0, -13.6)
 
 [node name="Tree3" parent="." instance=ExtResource("uid://tree-scene")]
 seed_value = 25
 leaf_count = 580
 canopy_scale = 0.95
-position = Vector3(-2, 0, -12.3)
+position = Vector3(-2, 0, -13.6)
 
 [node name="Tree4" parent="." instance=ExtResource("uid://tree-scene")]
 seed_value = 32
 leaf_count = 610
 canopy_scale = 1.18
-position = Vector3(10, 0, -12.3)
+position = Vector3(10, 0, -13.6)
 
 [node name="Tree5" parent="." instance=ExtResource("uid://tree-scene")]
 seed_value = 39
 leaf_count = 640
 canopy_scale = 0.92
-position = Vector3(18, 0, -12.3)
+position = Vector3(18, 0, -13.6)
 
 [node name="Tree6" parent="." instance=ExtResource("uid://tree-scene")]
 seed_value = 46
 leaf_count = 670
 canopy_scale = 1.08
-position = Vector3(26, 0, -12.3)
+position = Vector3(26, 0, -13.6)
 
 [node name="Pole1" parent="." instance=ExtResource("uid://electric-pole-scene")]
 position = Vector3(-12, 0, 11.3)
@@ -158,6 +159,10 @@ position = Vector3(8, 0, 9.0)
 
 [node name="Pedestrian4" parent="." instance=ExtResource("uid://npc-scene")]
 position = Vector3(-18, 0, 8.9)
+
+[node name="ParkedCar" parent="." instance=ExtResource("uid://car-body-scene")]
+position = Vector3(-3.2, 0, -14.4)
+rotation = Vector3(0, 1.5708, 0)
 
 [node name="ScreenshotCamera" type="Marker3D" parent="."]
 position = Vector3(4, 2.6, 11)

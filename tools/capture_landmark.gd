@@ -7,7 +7,11 @@ const SHOTS := [
 	{"name": "front_right", "pos": Vector3(18, 4.4, 16), "look": Vector3(4, 6.5, -19), "fov": 52},
 	{"name": "close_detail", "pos": Vector3(-2, 2.2, 2), "look": Vector3(-6, 6.0, -19), "fov": 55},
 	{"name": "street_corner", "pos": Vector3(-26, 2.0, 6), "look": Vector3(0, 7.0, -19), "fov": 48},
-	{"name": "reference_angle", "pos": Vector3(-36, 1.9, 13), "look": Vector3(-4, 8.0, -19), "fov": 62},
+	{"name": "reference_angle", "pos": Vector3(-36, 1.9, 13), "look": Vector3(-4, 8.0, -22), "fov": 62},
+	{"name": "porch_center", "pos": Vector3(0, 2.2, 16), "look": Vector3(0, 4.2, -19), "fov": 55},
+	{"name": "east_stairs", "pos": Vector3(46, 7.0, 16), "look": Vector3(31, 8.0, -20), "fov": 55},
+	{"name": "fence_gap_car", "pos": Vector3(-2, 2.2, 10), "look": Vector3(8, 3.0, -20), "fov": 58},
+	{"name": "reference_angle2", "pos": Vector3(36, 1.8, 14), "look": Vector3(6, 8.5, -22), "fov": 60},
 ]
 
 var _frame := 0
