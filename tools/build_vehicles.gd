@@ -91,7 +91,9 @@ func _box(key: String, c: Vector3, s: Vector3) -> void:
 		Vector3(c.x + h.x, c.y - h.y, c.z + h.z), Vector3(c.x - h.x, c.y - h.y, c.z + h.z), Vector3(0, -1, 0))
 
 
-func _wheel(name: String, pos: Vector3, radius: float, width: float, hub_radius: float, rim_key: String = "chrome") -> void:
+func _wheel(name: String, pos: Vector3, radius: float, width: float, hub_radius: float, rim_key: String = "chrome", axis: String = "x") -> void:
+	# axis = cylinder axle direction: "x" for vehicles driving along Z, "z" for those driving along X.
+	var rot := Vector3(0, 0, PI * 0.5) if axis == "x" else Vector3(PI * 0.5, 0, 0)
 	var tire := MeshInstance3D.new()
 	tire.name = name
 	var tm := CylinderMesh.new()
@@ -103,7 +105,7 @@ func _wheel(name: String, pos: Vector3, radius: float, width: float, hub_radius:
 	tire.mesh = tm
 	tire.material_override = mats["tire"]
 	tire.position = pos
-	tire.rotation = Vector3(0, 0, PI * 0.5)  # axis along X
+	tire.rotation = rot
 	_root.add_child(tire)
 
 	var hub := MeshInstance3D.new()
@@ -117,7 +119,7 @@ func _wheel(name: String, pos: Vector3, radius: float, width: float, hub_radius:
 	hub.mesh = hm
 	hub.material_override = mats[rim_key]
 	hub.position = pos
-	hub.rotation = Vector3(0, 0, PI * 0.5)
+	hub.rotation = rot
 	_root.add_child(hub)
 
 
@@ -258,9 +260,9 @@ func _build_truck(path: String) -> void:
 	_box("cargo_white", Vector3(cabx - 1.275, 0.62, 0), Vector3(0.03, 0.2, 0.56))
 	# Wheels: front single, rear dual pairs.
 	for side in [-1.0, 1.0]:
-		_wheel("TireF" + ("L" if side < 0 else "R"), Vector3(-2.55, 0.52, side * 1.02), 0.52, 0.3, 0.27, "rim")
-		_wheel("TireRout" + ("L" if side < 0 else "R"), Vector3(1.95, 0.52, side * 1.24), 0.52, 0.28, 0.26, "rim")
-		_wheel("TireRin" + ("L" if side < 0 else "R"), Vector3(1.95, 0.52, side * 0.94), 0.52, 0.28, 0.26, "rim")
+		_wheel("TireF" + ("L" if side < 0 else "R"), Vector3(-2.55, 0.52, side * 1.02), 0.52, 0.3, 0.27, "rim", "z")
+		_wheel("TireRout" + ("L" if side < 0 else "R"), Vector3(1.95, 0.52, side * 1.24), 0.52, 0.28, 0.26, "rim", "z")
+		_wheel("TireRin" + ("L" if side < 0 else "R"), Vector3(1.95, 0.52, side * 0.94), 0.52, 0.28, 0.26, "rim", "z")
 	_commit_meshes()
 	_save(path)
 
@@ -303,8 +305,8 @@ func _build_rickshaw(path: String) -> void:
 		_box("tail", Vector3(0.99, 0.86, side * 0.48), Vector3(0.05, 0.1, 0.14))
 		_box("tail", Vector3(-0.99, 0.86, side * 0.42), Vector3(0.05, 0.14, 0.26))
 	# Wheels: 1 front, 2 rear (dark steel rims).
-	_wheel("TireF", Vector3(0.8, 0.28, 0), 0.28, 0.15, 0.15, "rim")
+	_wheel("TireF", Vector3(0.8, 0.28, 0), 0.28, 0.15, 0.15, "rim", "z")
 	for side in [-1.0, 1.0]:
-		_wheel("TireR" + ("L" if side < 0 else "R"), Vector3(-0.55, 0.3, side * 0.64), 0.3, 0.16, 0.16, "rim")
+		_wheel("TireR" + ("L" if side < 0 else "R"), Vector3(-0.55, 0.3, side * 0.64), 0.3, 0.16, 0.16, "rim", "z")
 	_commit_meshes()
 	_save(path)
