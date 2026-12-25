@@ -10,6 +10,8 @@ class_name ThirdPersonCamera
 @export var max_distance: float = 10.0
 @export var height_offset: float = 2.0
 @export var rotation_speed: float = 3.0
+## Mouse look sensitivity in degrees of camera rotation per pixel of mouse motion.
+@export var mouse_sensitivity: float = 0.12
 @export var zoom_speed: float = 2.0
 @export var collision_margin: float = 0.3
 @export var smooth_speed: float = 10.0
@@ -55,8 +57,10 @@ func _input(event: InputEvent) -> void:
 	if Input.get_mouse_mode() != Input.MOUSE_MODE_CAPTURED:
 		return
 	if event is InputEventMouseMotion:
-		current_yaw -= event.relative.x * rotation_speed * 0.001
-		current_pitch += event.relative.y * rotation_speed * 0.001
+		# current_yaw/current_pitch are in degrees, so scale pixel motion
+		# directly by degrees-per-pixel sensitivity.
+		current_yaw -= event.relative.x * mouse_sensitivity
+		current_pitch += event.relative.y * mouse_sensitivity
 		current_pitch = clamp(current_pitch, 10.0, 80.0)
 	
 	if event is InputEventMouseButton:
