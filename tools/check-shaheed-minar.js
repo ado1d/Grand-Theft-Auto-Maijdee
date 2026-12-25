@@ -35,7 +35,7 @@ if (fs.existsSync('scenes/environment/landmarks/academic_building.tscn')) {
   if (!/brick_wall\.tres/.test(b)) fail('academic_building.tscn: missing brick_wall material');
   if (!/plaster_trim\.tres/.test(b)) fail('academic_building.tscn: missing plaster_trim material');
   if (!/window_dark\.tres/.test(b)) fail('academic_building.tscn: missing window_dark material');
-  if (!/recess_dark\.tres/.test(b)) fail('academic_building.tscn: missing recess_dark material');
+  if (!/veranda_shadow\.tres|recess_dark\.tres/.test(b)) fail('academic_building.tscn: missing veranda recess material');
   for (const name of ['BrickWork', 'Trims', 'Windows', 'Recess', 'StairBoxL', 'StairBoxR', 'CollisionShape3D']) {
     if (!new RegExp('\\[node name="' + name + '"').test(b)) fail('academic_building.tscn: missing node ' + name);
   }
@@ -52,7 +52,8 @@ if (fs.existsSync('tools/build_academic_building.gd')) {
   if (!/_build_arched_floor/.test(g)) fail('building generator: missing arched top floor builder');
   if (!/_arch_ring\(/.test(g)) fail('building generator: missing arch ring geometry');
   if (!/recess,/.test(g)) fail('building generator: missing dark veranda recess panels');
-  if (!/_build_side_stairs/.test(g)) fail('building generator: missing east-end staircase');
+  if (!/_build_internal_stairs/.test(g)) fail('building generator: missing internal east-end staircase');
+  if (/_build_side_stairs/.test(g)) fail('building generator: staircase must be inside, not external');
   if (!/_build_corner_pilasters/.test(g)) fail('building generator: missing corner pilasters');
   if (!/apex_y/.test(g)) fail('building generator: missing pedimented entrance porch');
 }

@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3 id="uid://veranda-shadow-material"]
+
+[resource]
+albedo_color = Color(0.15, 0.095, 0.075, 1)
+roughness = 0.96
+metallic = 0.0

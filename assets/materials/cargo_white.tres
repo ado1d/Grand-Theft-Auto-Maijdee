@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3 id="uid://cargo-white-material"]
+
+[resource]
+albedo_color = Color(0.84, 0.84, 0.8, 1)
+roughness = 0.72
+metallic = 0.05

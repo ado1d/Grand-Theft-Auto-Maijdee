@@ -130,68 +130,68 @@ _surfaces = [{
 "vertex_data": PackedByteArray("zcxMvwAAQD9I4QLArkfhvgAAQD9I4QLArkfhvgrXYz9I4QLAzcxMvwAAQD9I4QLArkfhvgrXYz9I4QLAzcxMvwrXYz9I4QLArkfhvgAAQD9SuAbAzcxMvwAAQD9SuAbAzcxMvwrXYz9SuAbArkfhvgAAQD9SuAbAzcxMvwrXYz9SuAbArkfhvgrXYz9SuAbArkfhvgAAQD9I4QLArkfhvgAAQD9SuAbArkfhvgrXYz9SuAbArkfhvgAAQD9I4QLArkfhvgrXYz9SuAbArkfhvgrXYz9I4QLAzcxMvwAAQD9SuAbAzcxMvwAAQD9I4QLAzcxMvwrXYz9I4QLAzcxMvwAAQD9SuAbAzcxMvwrXYz9I4QLAzcxMvwrXYz9SuAbAzcxMvwrXYz9I4QLArkfhvgrXYz9I4QLArkfhvgrXYz9SuAbAzcxMvwrXYz9I4QLArkfhvgrXYz9SuAbAzcxMvwrXYz9SuAbAzcxMvwAAQD9SuAbArkfhvgAAQD9SuAbArkfhvgAAQD9I4QLAzcxMvwAAQD9SuAbArkfhvgAAQD9I4QLAzcxMvwAAQD9I4QLArkfhPgAAQD9I4QLAzcxMPwAAQD9I4QLAzcxMPwrXYz9I4QLArkfhPgAAQD9I4QLAzcxMPwrXYz9I4QLArkfhPgrXYz9I4QLAzcxMPwAAQD9SuAbArkfhPgAAQD9SuAbArkfhPgrXYz9SuAbAzcxMPwAAQD9SuAbArkfhPgrXYz9SuAbAzcxMPwrXYz9SuAbAzcxMPwAAQD9I4QLAzcxMPwAAQD9SuAbAzcxMPwrXYz9SuAbAzcxMPwAAQD9I4QLAzcxMPwrXYz9SuAbAzcxMPwrXYz9I4QLArkfhPgAAQD9SuAbArkfhPgAAQD9I4QLArkfhPgrXYz9I4QLArkfhPgAAQD9SuAbArkfhPgrXYz9I4QLArkfhPgrXYz9SuAbArkfhPgrXYz9I4QLAzcxMPwrXYz9I4QLAzcxMPwrXYz9SuAbArkfhPgrXYz9I4QLAzcxMPwrXYz9SuAbArkfhPgrXYz9SuAbArkfhPgAAQD9SuAbAzcxMPwAAQD9SuAbAzcxMPwAAQD9I4QLArkfhPgAAQD9SuAbAzcxMPwAAQD9I4QLArkfhPgAAQD9I4QLA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
 }]
 
-[node name="CarBody" type="Node3D" unique_id=1469463611]
+[node name="CarBody" type="Node3D" unique_id=1924648147]
 
-[node name="TireFL" type="MeshInstance3D" parent="." unique_id=167348816]
+[node name="TireFL" type="MeshInstance3D" parent="." unique_id=1590526675]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.86, 0.35, 1.3)
 material_override = ExtResource("1_i8g2u")
 mesh = SubResource("CylinderMesh_22s23")
 
-[node name="TireFLHub" type="MeshInstance3D" parent="." unique_id=1362500746]
+[node name="TireFLHub" type="MeshInstance3D" parent="." unique_id=485825042]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.86, 0.35, 1.3)
 material_override = ExtResource("2_cdurc")
 mesh = SubResource("CylinderMesh_dwn0l")
 
-[node name="TireRL" type="MeshInstance3D" parent="." unique_id=275469774]
+[node name="TireRL" type="MeshInstance3D" parent="." unique_id=1345795007]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.86, 0.35, -1.3)
 material_override = ExtResource("1_i8g2u")
 mesh = SubResource("CylinderMesh_rsgj7")
 
-[node name="TireRLHub" type="MeshInstance3D" parent="." unique_id=847092048]
+[node name="TireRLHub" type="MeshInstance3D" parent="." unique_id=622793918]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.86, 0.35, -1.3)
 material_override = ExtResource("2_cdurc")
 mesh = SubResource("CylinderMesh_pv1hb")
 
-[node name="TireFR" type="MeshInstance3D" parent="." unique_id=287600225]
+[node name="TireFR" type="MeshInstance3D" parent="." unique_id=1580013037]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.86, 0.35, 1.3)
 material_override = ExtResource("1_i8g2u")
 mesh = SubResource("CylinderMesh_2xygk")
 
-[node name="TireFRHub" type="MeshInstance3D" parent="." unique_id=158257736]
+[node name="TireFRHub" type="MeshInstance3D" parent="." unique_id=609679725]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.86, 0.35, 1.3)
 material_override = ExtResource("2_cdurc")
 mesh = SubResource("CylinderMesh_07krk")
 
-[node name="TireRR" type="MeshInstance3D" parent="." unique_id=1313812143]
+[node name="TireRR" type="MeshInstance3D" parent="." unique_id=501098297]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.86, 0.35, -1.3)
 material_override = ExtResource("1_i8g2u")
 mesh = SubResource("CylinderMesh_h873x")
 
-[node name="TireRRHub" type="MeshInstance3D" parent="." unique_id=1237278154]
+[node name="TireRRHub" type="MeshInstance3D" parent="." unique_id=727050611]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.86, 0.35, -1.3)
 material_override = ExtResource("2_cdurc")
 mesh = SubResource("CylinderMesh_qj67i")
 
-[node name="Paint White" type="MeshInstance3D" parent="." unique_id=1361985485]
+[node name="Paint White" type="MeshInstance3D" parent="." unique_id=154320272]
 material_override = ExtResource("3_fntlg")
 mesh = SubResource("ArrayMesh_mta5t")
 
-[node name="Glass" type="MeshInstance3D" parent="." unique_id=877111366]
+[node name="Glass" type="MeshInstance3D" parent="." unique_id=1747235505]
 material_override = ExtResource("4_qq6nf")
 mesh = SubResource("ArrayMesh_0lq06")
 
-[node name="Dark" type="MeshInstance3D" parent="." unique_id=1397901782]
+[node name="Dark" type="MeshInstance3D" parent="." unique_id=1032886437]
 material_override = ExtResource("5_vy5mw")
 mesh = SubResource("ArrayMesh_pkd3q")
 
-[node name="Chrome" type="MeshInstance3D" parent="." unique_id=278558223]
+[node name="Chrome" type="MeshInstance3D" parent="." unique_id=1913873676]
 material_override = ExtResource("2_cdurc")
 mesh = SubResource("ArrayMesh_5k3jw")
 
-[node name="Head" type="MeshInstance3D" parent="." unique_id=607091678]
+[node name="Head" type="MeshInstance3D" parent="." unique_id=1143445814]
 material_override = ExtResource("6_acy70")
 mesh = SubResource("ArrayMesh_diuge")
 
-[node name="Tail" type="MeshInstance3D" parent="." unique_id=638649757]
+[node name="Tail" type="MeshInstance3D" parent="." unique_id=1927900119]
 material_override = ExtResource("7_w5mtu")
 mesh = SubResource("ArrayMesh_goqvt")

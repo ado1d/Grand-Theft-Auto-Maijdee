@@ -38,7 +38,7 @@ func _initialize() -> void:
 	brick_material = load("res://assets/materials/brick_wall.tres")
 	trim_material = load("res://assets/materials/plaster_trim.tres")
 	glass_material = load("res://assets/materials/window_dark.tres")
-	recess_material = load("res://assets/materials/recess_dark.tres")
+	recess_material = load("res://assets/materials/veranda_shadow.tres")
 
 	brick = SurfaceTool.new(); brick.begin(Mesh.PRIMITIVE_TRIANGLES)
 	trim = SurfaceTool.new(); trim.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -54,7 +54,7 @@ func _initialize() -> void:
 	_build_porch()
 	_build_side_walls()
 	_build_corner_pilasters()
-	_build_side_stairs()
+	_build_internal_stairs()
 
 	_save_scene()
 
@@ -204,12 +204,17 @@ func _build_veranda_floors() -> void:
 			_box(trim, Vector3(cx, y0 + 3.12, z + 0.01), Vector3(BAY_INNER_W, 0.34, WALL_T + 0.06))
 			# White balustrade.
 			_railing(cx, y0, BAY_INNER_W)
-			# Veranda back wall window with a doorway in every third bay.
+			# East end bays hold the staircase, visible from the street.
+			if i >= BAYS - 2:
+				continue
+			# Veranda back wall: dark shadow, doorway in every third bay,
+			# otherwise a pair of tall white-framed windows like the reference.
 			_box(recess, Vector3(cx, y0 + 1.85, CORE_FRONT_Z + 0.03), Vector3(BAY_INNER_W, 3.5, 0.04))
 			if i % 3 == 1:
-				_window_at(cx, y0 + 1.5, 1.5, 2.6, CORE_FRONT_Z + 0.14, 1)
+				_window_at(cx, y0 + 1.5, 1.45, 2.6, CORE_FRONT_Z + 0.14, 1)
 			else:
-				_window_at(cx, y0 + 2.0, 1.7, 2.1, CORE_FRONT_Z + 0.14, 2)
+				_window_at(cx - 0.64, y0 + 2.0, 0.98, 2.15, CORE_FRONT_Z + 0.14, 1)
+				_window_at(cx + 0.64, y0 + 2.0, 0.98, 2.15, CORE_FRONT_Z + 0.14, 1)
 
 
 
@@ -251,9 +256,11 @@ func _build_arched_floor() -> void:
 			_box(trim, Vector3(cx + sx * (r_in + 0.12), spring_y, z - 0.02), Vector3(0.34, 0.24, 0.46))
 		# Balustrade.
 		_railing(cx, y0, BAY_INNER_W)
-		# Dark veranda interior with a framed window.
-		_box(recess, Vector3(cx, y0 + 1.85, CORE_FRONT_Z + 0.03), Vector3(BAY_INNER_W, 3.5, 0.04))
-		_window_at(cx, y0 + 2.0, 1.7, 2.1, CORE_FRONT_Z + 0.14, 2)
+		# Dark veranda interior with framed windows (or stairs at the east end).
+		if i < BAYS - 2:
+			_box(recess, Vector3(cx, y0 + 1.85, CORE_FRONT_Z + 0.03), Vector3(BAY_INNER_W, 3.5, 0.04))
+			_window_at(cx - 0.64, y0 + 2.0, 0.98, 2.15, CORE_FRONT_Z + 0.14, 1)
+			_window_at(cx + 0.64, y0 + 2.0, 0.98, 2.15, CORE_FRONT_Z + 0.14, 1)
 
 
 func _arch_ring(cx: float, cy: float, z_front: float, z_back: float, r_in: float, r_out: float, segs: int) -> void:
@@ -367,36 +374,30 @@ func _build_corner_pilasters() -> void:
 		_box(trim, Vector3(sx * (L * 0.5 - 0.32), TOTAL_H * 0.5, 2.86), Vector3(0.64, TOTAL_H, 0.12))
 
 
-func _build_side_stairs() -> void:
-	# White external staircase attached to the east end wall (visible in the
-	# Street View reference as zig-zagging flights up the side of the block).
-	var x_center := L * 0.5 + 0.95
-	var width := 1.8
-	var z0 := -2.2
-	var flight_run := 4.6
+func _build_internal_stairs() -> void:
+	# White staircase inside the east-end bay, visible through the open veranda
+	# bays and top-floor arches (as in the Street View reference).
+	var cx := _bay_center(BAYS - 1)
+	var x_lo := cx - 1.35
+	var x_hi := cx + 1.35
+	var z_center := 3.62
+	var width := 1.25
 	var steps := 13
-	for f in FLOORS:
+	for f in range(1, FLOORS):
 		var y_floor := float(f) * FLOOR_H
 		var step_h := FLOOR_H / float(steps)
-		var step_d := flight_run / float(steps)
-		var dir := 1.0 if f % 2 == 0 else -1.0
+		var step_d := (x_hi - x_lo) / float(steps)
+		var dir := 1.0 if f % 2 == 1 else -1.0
 		for k in steps:
+			var x := x_lo + (float(k) + 0.5) * step_d if dir > 0.0 else x_hi - (float(k) + 0.5) * step_d
 			var y := y_floor + float(k + 1) * step_h * 0.5
-			var z := z0 + (float(k) + 0.5) * step_d if dir > 0.0 else z0 + flight_run - (float(k) + 0.5) * step_d
-			_box(trim, Vector3(x_center, y, z), Vector3(width, step_h, step_d + 0.015))
-			# Stepped outer parapet wall.
-			_box(trim, Vector3(x_center + width * 0.5, y_floor + float(k + 1) * step_h * 0.5 + 0.45, z),
-				Vector3(0.1, float(k + 1) * step_h + 0.9, step_d + 0.02))
-		# Landing at the top of each flight.
-		var z_land := z0 - 0.7 if dir > 0.0 else z0 + flight_run + 0.7
-		var y_land := y_floor + FLOOR_H
-		_box(trim, Vector3(x_center, y_land - 0.1, z_land), Vector3(width + 0.1, 0.2, 1.5))
-		_box(trim, Vector3(x_center, y_land + 0.5, z_land + (0.75 if dir > 0.0 else -0.75)), Vector3(width + 0.1, 1.0, 0.1))
-		# Support post under the landing.
-		_box(trim, Vector3(x_center + width * 0.5 - 0.1, y_land * 0.5, z_land), Vector3(0.22, y_land, 0.22))
-		# Sloped handrail along the flight.
-		var rail_len := sqrt(flight_run * flight_run + FLOOR_H * FLOOR_H)
-		_add_sloped_rail(x_center + width * 0.5, y_floor, z0, dir, rail_len, flight_run)
+			_box(trim, Vector3(x, y, z_center), Vector3(step_d + 0.01, step_h, width))
+		# Landing at the top of the flight.
+		var x_land := x_hi + 0.05 if dir > 0.0 else x_lo - 0.05
+		_box(trim, Vector3(x_land, y_floor + FLOOR_H - 0.1, z_center), Vector3(0.3, 0.2, width))
+		# Central newel post.
+		var x_mid := (x_lo + x_hi) * 0.5
+		_box(trim, Vector3(x_mid, y_floor + FLOOR_H * 0.5, z_center), Vector3(0.14, FLOOR_H, 0.14))
 
 
 func _add_sloped_rail(x: float, y_floor: float, z0: float, dir: float, rail_len: float, flight_run: float) -> void:

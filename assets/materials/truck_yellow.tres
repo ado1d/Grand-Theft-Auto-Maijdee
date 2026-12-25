@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3 id="uid://truck-yellow-material"]
+
+[resource]
+albedo_color = Color(0.82, 0.58, 0.1, 1)
+roughness = 0.55
+metallic = 0.1

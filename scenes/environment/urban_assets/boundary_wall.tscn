@@ -1,79 +1,199 @@
-[gd_scene load_steps=8 format=3 id="uid://boundary-wall-scene"]
+[gd_scene load_steps=11 format=3 id="uid://boundary-wall-scene"]
 
-[ext_resource type="StandardMaterial3D" id="brick_material" path="res://assets/materials/brick.tres"]
-[ext_resource type="StandardMaterial3D" id="cap_material" path="res://assets/materials/plaster_white.tres"]
+[ext_resource type="StandardMaterial3D" id="post_material" path="res://assets/materials/plaster_white.tres"]
 [ext_resource type="StandardMaterial3D" id="metal_material" path="res://assets/materials/metal.tres"]
+[ext_resource type="StandardMaterial3D" id="kerb_material" path="res://assets/materials/sidewalk.tres"]
 
-[sub_resource type="BoxMesh" id="base_mesh"]
-size = Vector3(4, 1.4, 0.3)
+[sub_resource type="BoxMesh" id="kerb_mesh"]
+size = Vector3(4, 0.18, 0.26)
 
-[sub_resource type="BoxMesh" id="cap_mesh"]
-size = Vector3(4, 0.12, 0.4)
+[sub_resource type="BoxMesh" id="post_mesh"]
+size = Vector3(0.36, 1.55, 0.36)
+
+[sub_resource type="BoxMesh" id="post_base_mesh"]
+size = Vector3(0.46, 0.14, 0.46)
+
+[sub_resource type="CylinderMesh" id="post_cap_mesh"]
+top_radius = 0.02
+bottom_radius = 0.3
+height = 0.26
+radial_segments = 4
+rings = 1
 
 [sub_resource type="BoxMesh" id="bar_mesh"]
-size = Vector3(0.04, 0.86, 0.04)
+size = Vector3(0.035, 1.12, 0.035)
 
 [sub_resource type="BoxMesh" id="rail_mesh"]
 size = Vector3(4, 0.05, 0.05)
 
+[sub_resource type="BoxMesh" id="rail_low_mesh"]
+size = Vector3(4, 0.04, 0.04)
+
 [node name="BoundaryWall" type="Node3D"]
 
-[node name="Base" type="MeshInstance3D" parent="."]
-mesh = SubResource("base_mesh")
-material_override = ExtResource("brick_material")
-position = Vector3(0, 0.7, 0)
+[node name="Kerb" type="MeshInstance3D" parent="."]
+mesh = SubResource("kerb_mesh")
+material_override = ExtResource("kerb_material")
+position = Vector3(0, 0.09, 0)
 
-[node name="Cap" type="MeshInstance3D" parent="."]
-mesh = SubResource("cap_mesh")
-material_override = ExtResource("cap_material")
-position = Vector3(0, 1.46, 0)
+[node name="PostL" type="MeshInstance3D" parent="."]
+mesh = SubResource("post_mesh")
+material_override = ExtResource("post_material")
+position = Vector3(-2.0, 0.92, 0)
+
+[node name="PostBaseL" type="MeshInstance3D" parent="."]
+mesh = SubResource("post_base_mesh")
+material_override = ExtResource("post_material")
+position = Vector3(-2.0, 0.14, 0)
+
+[node name="PostCapL" type="MeshInstance3D" parent="."]
+mesh = SubResource("post_cap_mesh")
+material_override = ExtResource("post_material")
+position = Vector3(-2.0, 1.82, 0)
+rotation = Vector3(0, 0.785398, 0)
+
+[node name="PostR" type="MeshInstance3D" parent="."]
+mesh = SubResource("post_mesh")
+material_override = ExtResource("post_material")
+position = Vector3(2.0, 0.92, 0)
+
+[node name="PostBaseR" type="MeshInstance3D" parent="."]
+mesh = SubResource("post_base_mesh")
+material_override = ExtResource("post_material")
+position = Vector3(2.0, 0.14, 0)
+
+[node name="PostCapR" type="MeshInstance3D" parent="."]
+mesh = SubResource("post_cap_mesh")
+material_override = ExtResource("post_material")
+position = Vector3(2.0, 1.82, 0)
+rotation = Vector3(0, 0.785398, 0)
 
 [node name="Bar1" type="MeshInstance3D" parent="."]
 mesh = SubResource("bar_mesh")
 material_override = ExtResource("metal_material")
-position = Vector3(-1.6, 1.95, 0)
+position = Vector3(-1.760, 0.78, 0)
 
 [node name="Bar2" type="MeshInstance3D" parent="."]
 mesh = SubResource("bar_mesh")
 material_override = ExtResource("metal_material")
-position = Vector3(-1.2, 1.95, 0)
+position = Vector3(-1.600, 0.78, 0)
 
 [node name="Bar3" type="MeshInstance3D" parent="."]
 mesh = SubResource("bar_mesh")
 material_override = ExtResource("metal_material")
-position = Vector3(-0.8, 1.95, 0)
+position = Vector3(-1.440, 0.78, 0)
 
 [node name="Bar4" type="MeshInstance3D" parent="."]
 mesh = SubResource("bar_mesh")
 material_override = ExtResource("metal_material")
-position = Vector3(-0.4, 1.95, 0)
+position = Vector3(-1.280, 0.78, 0)
 
 [node name="Bar5" type="MeshInstance3D" parent="."]
 mesh = SubResource("bar_mesh")
 material_override = ExtResource("metal_material")
-position = Vector3(0, 1.95, 0)
+position = Vector3(-1.120, 0.78, 0)
 
 [node name="Bar6" type="MeshInstance3D" parent="."]
 mesh = SubResource("bar_mesh")
 material_override = ExtResource("metal_material")
-position = Vector3(0.4, 1.95, 0)
+position = Vector3(-0.960, 0.78, 0)
 
 [node name="Bar7" type="MeshInstance3D" parent="."]
 mesh = SubResource("bar_mesh")
 material_override = ExtResource("metal_material")
-position = Vector3(0.8, 1.95, 0)
+position = Vector3(-0.800, 0.78, 0)
 
 [node name="Bar8" type="MeshInstance3D" parent="."]
 mesh = SubResource("bar_mesh")
 material_override = ExtResource("metal_material")
-position = Vector3(1.2, 1.95, 0)
+position = Vector3(-0.640, 0.78, 0)
 
 [node name="Bar9" type="MeshInstance3D" parent="."]
 mesh = SubResource("bar_mesh")
 material_override = ExtResource("metal_material")
-position = Vector3(1.6, 1.95, 0)
+position = Vector3(-0.480, 0.78, 0)
+
+[node name="Bar10" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(-0.320, 0.78, 0)
+
+[node name="Bar11" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(-0.160, 0.78, 0)
+
+[node name="Bar12" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(0.000, 0.78, 0)
+
+[node name="Bar13" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(0.160, 0.78, 0)
+
+[node name="Bar14" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(0.320, 0.78, 0)
+
+[node name="Bar15" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(0.480, 0.78, 0)
+
+[node name="Bar16" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(0.640, 0.78, 0)
+
+[node name="Bar17" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(0.800, 0.78, 0)
+
+[node name="Bar18" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(0.960, 0.78, 0)
+
+[node name="Bar19" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(1.120, 0.78, 0)
+
+[node name="Bar20" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(1.280, 0.78, 0)
+
+[node name="Bar21" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(1.440, 0.78, 0)
+
+[node name="Bar22" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(1.600, 0.78, 0)
+
+[node name="Bar23" type="MeshInstance3D" parent="."]
+mesh = SubResource("bar_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(1.760, 0.78, 0)
 
 [node name="Rail" type="MeshInstance3D" parent="."]
 mesh = SubResource("rail_mesh")
 material_override = ExtResource("metal_material")
-position = Vector3(0, 2.38, 0)
+position = Vector3(0, 1.35, 0)
+
+[node name="RailLow" type="MeshInstance3D" parent="."]
+mesh = SubResource("rail_low_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(0, 0.27, 0)
+
+[node name="RailMid" type="MeshInstance3D" parent="."]
+mesh = SubResource("rail_low_mesh")
+material_override = ExtResource("metal_material")
+position = Vector3(0, 1.05, 0)
