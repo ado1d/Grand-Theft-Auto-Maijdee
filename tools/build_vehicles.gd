@@ -1,26 +1,32 @@
 extends SceneTree
-## Bakes realistic static vehicle models into res://scenes/vehicle/:
-##   car_body.tscn  - white sedan (used by the drivable car and the parked car)
-##   truck.tscn     - covered cargo truck
-##   rickshaw.tscn  - CNG auto-rickshaw
-##
-## Geometry is merged per material; wheels are CylinderMesh nodes so they can be
-## swapped out or animated later.
+## Bakes vehicle scenes into res://scenes/vehicle/:
+##   car_body.tscn       - parked white car (static prop, baked wheels)
+##   car_shell.tscn      - car body without wheels (for the drivable car)
+##   truck_shell.tscn    - cargo truck body without wheels (front is -X)
+##   cng_shell.tscn      - CNG auto-rickshaw body without wheels (front +Z)
+##   motorcycle_shell.tscn
+##   car.tscn / truck.tscn / rickshaw.tscn / motorcycle.tscn
+##       - drivable VehicleBody3D roots with VehicleWheel3D + wheel visuals
 ##
 ## Run: godot --headless --path . --script tools/build_vehicles.gd
+
+const WHEEL_SCRIPT := "res://scripts/vehicle_physics.gd"
 
 var mats := {}
 var _st := {}
 var _root: Node3D
-var _prefix := ""
 
 
 func _initialize() -> void:
-	for key in ["paint_white", "paint_blue", "paint_green", "glass", "tire", "chrome", "dark", "head", "tail", "tarp", "truck_yellow", "cargo_white", "rim", "recess"]:
+	for key in ["paint_white", "paint_blue", "paint_green", "glass", "glass_clear", "tire", "chrome", "dark",
+			"head", "tail", "tarp", "truck_yellow", "cargo_white", "rim", "recess"]:
 		mats[key] = _mat_for(key)
-	_build_car("res://scenes/vehicle/car_body.tscn")
-	_build_truck("res://scenes/vehicle/truck.tscn")
-	_build_rickshaw("res://scenes/vehicle/rickshaw.tscn")
+	_build_car_body("res://scenes/vehicle/car_body.tscn")
+	_build_car_shell("res://scenes/vehicle/car_shell.tscn")
+	_build_truck_shell("res://scenes/vehicle/truck_shell.tscn")
+	_build_cng_shell("res://scenes/vehicle/cng_shell.tscn")
+	_build_motorcycle_shell("res://scenes/vehicle/motorcycle_shell.tscn")
+	_build_drivables()
 	quit(0)
 
 
@@ -30,6 +36,7 @@ func _mat_for(key: String) -> Material:
 		"paint_blue": return load("res://assets/materials/car_paint_blue.tres")
 		"paint_green": return load("res://assets/materials/car_paint_green.tres")
 		"glass": return load("res://assets/materials/window_dark.tres")
+		"glass_clear": return load("res://assets/materials/glass_clear.tres")
 		"tire": return load("res://assets/materials/tire.tres")
 		"chrome": return load("res://assets/materials/chrome.tres")
 		"dark": return load("res://assets/materials/chassis_dark.tres")
@@ -43,7 +50,7 @@ func _mat_for(key: String) -> Material:
 	return null
 
 
-# ------------------------------------------------------------ geometry
+# ------------------------------------------------------------ geometry helpers
 
 func _start(name: String) -> void:
 	_root = Node3D.new()
@@ -91,36 +98,42 @@ func _box(key: String, c: Vector3, s: Vector3) -> void:
 		Vector3(c.x + h.x, c.y - h.y, c.z + h.z), Vector3(c.x - h.x, c.y - h.y, c.z + h.z), Vector3(0, -1, 0))
 
 
-func _wheel(name: String, pos: Vector3, radius: float, width: float, hub_radius: float, rim_key: String = "chrome", axis: String = "x") -> void:
-	# axis = cylinder axle direction: "x" for vehicles driving along Z, "z" for those driving along X.
-	var rot := Vector3(0, 0, PI * 0.5) if axis == "x" else Vector3(PI * 0.5, 0, 0)
-	var tire := MeshInstance3D.new()
-	tire.name = name
-	var tm := CylinderMesh.new()
-	tm.top_radius = radius
-	tm.bottom_radius = radius
-	tm.height = width
-	tm.radial_segments = 18
-	tm.rings = 1
-	tire.mesh = tm
-	tire.material_override = mats["tire"]
-	tire.position = pos
-	tire.rotation = rot
-	_root.add_child(tire)
+func _mesh_node(parent: Node, node_name: String, size: Vector3, pos: Vector3, rot: Vector3, mat_key: String) -> MeshInstance3D:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	var mi := MeshInstance3D.new()
+	mi.name = node_name
+	mi.mesh = mesh
+	mi.material_override = mats[mat_key]
+	mi.position = pos
+	mi.rotation = rot
+	parent.add_child(mi)
+	return mi
 
-	var hub := MeshInstance3D.new()
+
+func _cyl_node(parent: Node, node_name: String, radius: float, height: float, pos: Vector3, rot: Vector3, mat_key: String) -> MeshInstance3D:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = height
+	mesh.radial_segments = 16
+	var mi := MeshInstance3D.new()
+	mi.name = node_name
+	mi.mesh = mesh
+	mi.material_override = mats[mat_key]
+	mi.position = pos
+	mi.rotation = rot
+	parent.add_child(mi)
+	return mi
+
+
+func _wheel_free(name: String, pos: Vector3, radius: float, width: float, hub_radius: float, rim_key: String = "chrome", axis: String = "x") -> void:
+	# Baked wheel (for the parked car only).
+	var rot := Vector3(0, 0, PI * 0.5) if axis == "x" else Vector3(PI * 0.5, 0, 0)
+	var tire := _cyl_node(_root, name, radius, width, pos, rot, "tire")
+	tire.name = name
+	var hub := _cyl_node(_root, name + "Hub", hub_radius, width + 0.03, pos, rot, rim_key)
 	hub.name = name + "Hub"
-	var hm := CylinderMesh.new()
-	hm.top_radius = hub_radius
-	hm.bottom_radius = hub_radius
-	hm.height = width + 0.03
-	hm.radial_segments = 14
-	hm.rings = 1
-	hub.mesh = hm
-	hub.material_override = mats[rim_key]
-	hub.position = pos
-	hub.rotation = rot
-	_root.add_child(hub)
 
 
 func _commit_meshes() -> void:
@@ -135,6 +148,12 @@ func _commit_meshes() -> void:
 		_root.add_child(mi)
 
 
+func _assign_owner(node: Node, owner: Node) -> void:
+	for c in node.get_children():
+		c.owner = owner
+		_assign_owner(c, owner)
+
+
 func _save(path: String) -> void:
 	_assign_owner(_root, _root)
 	var packed := PackedScene.new()
@@ -147,166 +166,336 @@ func _save(path: String) -> void:
 		print("saved ", path)
 
 
-func _assign_owner(node: Node, owner: Node) -> void:
-	for c in node.get_children():
-		c.owner = owner
-		_assign_owner(c, owner)
+# ------------------------------------------------------------ car (front +Z)
 
-
-# ------------------------------------------------------------ car (+Z is front)
-
-func _build_car(path: String) -> void:
-	_start("CarBody")
-	# Lower body, hood and trunk (white paint).
+func _car_boxes() -> void:
 	_box("paint_white", Vector3(0, 0.66, 0.0), Vector3(1.76, 0.52, 4.15))
 	_box("paint_white", Vector3(0, 0.96, 1.45), Vector3(1.66, 0.16, 1.2))
 	_box("paint_white", Vector3(0, 0.97, -1.7), Vector3(1.64, 0.14, 0.7))
-	# Cabin shell.
 	_box("paint_white", Vector3(0, 1.22, -0.18), Vector3(1.58, 0.54, 2.15))
 	_box("paint_white", Vector3(0, 1.5, -0.2), Vector3(1.5, 0.08, 1.9))
-	# Windows.
-	_box("glass", Vector3(0, 1.25, 0.9), Vector3(1.42, 0.4, 0.04))
-	_box("glass", Vector3(0, 1.25, -1.26), Vector3(1.42, 0.38, 0.04))
+	_box("glass_clear", Vector3(0, 1.25, 0.9), Vector3(1.42, 0.4, 0.04))
+	_box("glass_clear", Vector3(0, 1.25, -1.26), Vector3(1.42, 0.38, 0.04))
 	for side in [-1.0, 1.0]:
-		_box("glass", Vector3(side * 0.8, 1.25, -0.18), Vector3(0.04, 0.38, 1.86))
+		_box("glass_clear", Vector3(side * 0.8, 1.25, -0.18), Vector3(0.04, 0.38, 1.86))
 		_box("paint_white", Vector3(side * 0.8, 1.25, -0.18), Vector3(0.06, 0.42, 0.1))
-	# Pillars.
 	for z in [0.82, -1.18]:
 		for side in [-1.0, 1.0]:
 			_box("paint_white", Vector3(side * 0.77, 1.25, z), Vector3(0.11, 0.46, 0.12))
-	# Bumpers, grille, plates.
 	_box("dark", Vector3(0, 0.5, 2.08), Vector3(1.8, 0.2, 0.22))
 	_box("dark", Vector3(0, 0.5, -2.08), Vector3(1.8, 0.2, 0.22))
 	_box("dark", Vector3(0, 0.78, 2.085), Vector3(0.72, 0.16, 0.05))
 	_box("chrome", Vector3(0, 0.6, 2.1), Vector3(1.0, 0.04, 0.04))
 	_box("chrome", Vector3(0, 0.62, -2.1), Vector3(0.5, 0.14, 0.03))
-	# Lights.
 	for side in [-1.0, 1.0]:
 		_box("head", Vector3(side * 0.62, 0.8, 2.07), Vector3(0.34, 0.14, 0.06))
 		_box("tail", Vector3(side * 0.62, 0.82, -2.075), Vector3(0.36, 0.14, 0.06))
 		_box("paint_white", Vector3(side * 0.94, 1.16, 0.72), Vector3(0.14, 0.09, 0.2))
-		# Wheel arch shadows.
 		_box("dark", Vector3(side * 0.89, 0.6, 1.3), Vector3(0.06, 0.34, 0.92))
 		_box("dark", Vector3(side * 0.89, 0.6, -1.3), Vector3(0.06, 0.34, 0.92))
-	# Wheels (axis X).
+	# Cabin interior for the first-person view: dashboard, steering wheel, seats.
+	_box("dark", Vector3(0, 1.0, 0.72), Vector3(1.46, 0.2, 0.24))
+	_box("dark", Vector3(-0.36, 0.95, 0.42), Vector3(0.5, 0.14, 0.5))
+	_box("dark", Vector3(0.36, 0.95, 0.42), Vector3(0.5, 0.14, 0.5))
+	_box("dark", Vector3(-0.36, 1.14, 0.18), Vector3(0.5, 0.42, 0.12))
+	_box("dark", Vector3(0.36, 1.14, 0.18), Vector3(0.5, 0.42, 0.12))
+	_box("dark", Vector3(0, 0.98, -0.75), Vector3(1.36, 0.16, 0.6))
+	_box("dark", Vector3(0, 1.16, -1.02), Vector3(1.36, 0.42, 0.12))
+
+
+func _build_car_body(path: String) -> void:
+	_start("CarBody")
+	_car_boxes()
 	for side in [-1.0, 1.0]:
-		_wheel("TireF" + ("L" if side < 0 else "R"), Vector3(side * 0.86, 0.35, 1.3), 0.35, 0.22, 0.2)
-		_wheel("TireR" + ("L" if side < 0 else "R"), Vector3(side * 0.86, 0.35, -1.3), 0.35, 0.22, 0.2)
+		_wheel_free("TireF" + ("L" if side < 0 else "R"), Vector3(side * 0.86, 0.35, 1.3), 0.35, 0.22, 0.2)
+		_wheel_free("TireR" + ("L" if side < 0 else "R"), Vector3(side * 0.86, 0.35, -1.3), 0.35, 0.22, 0.2)
 	_commit_meshes()
 	_save(path)
 
 
-# ------------------------------------------------------- truck (front is -X)
+func _build_car_shell(path: String) -> void:
+	_start("CarShell")
+	_car_boxes()
+	_commit_meshes()
+	_save(path)
 
-func _build_truck(path: String) -> void:
-	_start("Truck")
-	# Chassis rails and under-body dark parts.
+
+# ------------------------------------------------------- truck shell (front -X)
+
+func _build_truck_shell(path: String) -> void:
+	_start("TruckShell")
 	_box("dark", Vector3(0, 0.66, 0), Vector3(7.0, 0.22, 1.9))
 	_box("dark", Vector3(-0.1, 0.78, 0), Vector3(5.4, 0.12, 2.05))
-	# Fuel tank and exhaust on the left side.
 	_box("chrome", Vector3(-0.6, 0.66, 1.02), Vector3(1.1, 0.46, 0.42))
 	_box("dark", Vector3(3.35, 1.55, 1.12), Vector3(0.12, 1.7, 0.12))
-	# ---------------- cargo box ----------------
 	var cx := 1.15
 	_box("cargo_white", Vector3(cx, 2.06, 0), Vector3(4.5, 2.16, 2.42))
 	_box("tarp", Vector3(cx, 3.16, 0), Vector3(4.6, 0.1, 2.5))
-	# Blue painted lower band of the tarp sides.
 	for side in [-1.0, 1.0]:
 		_box("paint_blue", Vector3(cx, 1.42, side * 1.215), Vector3(4.3, 0.86, 0.03))
-	# Steel frame ribs on the sides.
 	for side in [-1.0, 1.0]:
 		for rx in [cx - 2.15, cx - 1.1, cx - 0.05, cx + 1.0, cx + 2.15]:
 			_box("dark", Vector3(rx, 2.06, side * 1.235), Vector3(0.08, 2.16, 0.05))
-	# Rear frame and dark open interior hint.
 	_box("dark", Vector3(3.42, 2.06, 0), Vector3(0.06, 2.16, 0.08))
 	_box("dark", Vector3(3.42, 2.06, 1.16), Vector3(0.06, 2.16, 0.1))
 	_box("dark", Vector3(3.42, 2.06, -1.16), Vector3(0.06, 2.16, 0.1))
 	_box("recess", Vector3(3.42, 2.06, 0), Vector3(0.05, 2.0, 2.15))
-	# ---------------- cab (yellow) ----------------
 	var cabx := -2.35
 	_box("truck_yellow", Vector3(cabx, 1.78, 0), Vector3(2.2, 1.86, 2.26))
-	# Roof and sun visor.
 	_box("truck_yellow", Vector3(cabx, 2.74, 0), Vector3(2.2, 0.1, 2.3))
 	_box("truck_yellow", Vector3(cabx - 1.22, 2.62, 0), Vector3(0.36, 0.1, 2.24))
-	# White roof panel like the reference truck.
 	_box("cargo_white", Vector3(cabx - 0.1, 2.81, 0), Vector3(1.7, 0.06, 1.9))
-	# Windshield and side glass.
 	_box("dark", Vector3(cabx - 1.12, 2.05, 0), Vector3(0.03, 0.84, 2.06))
-	_box("glass", Vector3(cabx - 1.135, 2.05, 0), Vector3(0.02, 0.74, 1.96))
+	_box("glass_clear", Vector3(cabx - 1.135, 2.05, 0), Vector3(0.02, 0.74, 1.96))
 	for side in [-1.0, 1.0]:
 		_box("dark", Vector3(cabx - 0.15, 2.04, side * 1.145), Vector3(1.05, 0.7, 0.03))
-		_box("glass", Vector3(cabx - 0.15, 2.04, side * 1.16), Vector3(0.95, 0.6, 0.02))
-		# Mirror arm and mirror.
+		_box("glass_clear", Vector3(cabx - 0.15, 2.04, side * 1.16), Vector3(0.95, 0.6, 0.02))
 		_box("dark", Vector3(cabx - 1.0, 2.15, side * 1.3), Vector3(0.06, 0.06, 0.24))
 		_box("truck_yellow", Vector3(cabx - 1.02, 2.02, side * 1.42), Vector3(0.06, 0.32, 0.16))
-	# Front grille (black with slats), bumper, lights.
 	_box("dark", Vector3(cabx - 1.11, 1.22, 0), Vector3(0.06, 0.56, 1.7))
 	for gy in [1.08, 1.22, 1.36]:
 		_box("chrome", Vector3(cabx - 1.145, gy, 0), Vector3(0.02, 0.06, 1.3))
 	_box("dark", Vector3(cabx - 1.16, 0.68, 0), Vector3(0.22, 0.26, 2.32))
 	_box("chrome", Vector3(cabx - 1.17, 0.76, 0), Vector3(0.05, 0.06, 2.2))
 	for side in [-1.0, 1.0]:
-		# Headlights (warm white) and amber indicators.
 		_box("head", Vector3(cabx - 1.135, 0.92, side * 0.78), Vector3(0.06, 0.2, 0.34))
 		_box("tail", Vector3(cabx - 1.135, 0.92, side * 1.02), Vector3(0.06, 0.16, 0.16))
-		# Taillights at the cargo rear.
 		_box("tail", Vector3(3.44, 1.0, side * 0.9), Vector3(0.06, 0.18, 0.3))
-		# Mudguards over front and rear wheels.
 		_box("dark", Vector3(-2.55, 1.12, side * 1.16), Vector3(1.1, 0.08, 0.4))
 		_box("dark", Vector3(1.95, 1.06, side * 1.16), Vector3(1.9, 0.08, 0.46))
-		# Mud flaps.
 		_box("dark", Vector3(2.86, 0.62, side * 1.1), Vector3(0.06, 0.62, 0.44))
-	# Front plate.
 	_box("cargo_white", Vector3(cabx - 1.275, 0.62, 0), Vector3(0.03, 0.2, 0.56))
-	# Wheels: front single, rear dual pairs.
-	for side in [-1.0, 1.0]:
-		_wheel("TireF" + ("L" if side < 0 else "R"), Vector3(-2.55, 0.52, side * 1.02), 0.52, 0.3, 0.27, "rim", "z")
-		_wheel("TireRout" + ("L" if side < 0 else "R"), Vector3(1.95, 0.52, side * 1.24), 0.52, 0.28, 0.26, "rim", "z")
-		_wheel("TireRin" + ("L" if side < 0 else "R"), Vector3(1.95, 0.52, side * 0.94), 0.52, 0.28, 0.26, "rim", "z")
+	# Cab interior for the driver view: dashboard, steering wheel, seat.
+	_box("dark", Vector3(cabx - 0.95, 1.95, 0), Vector3(0.22, 0.2, 1.9))
+	_box("dark", Vector3(cabx - 0.35, 1.72, 0), Vector3(0.55, 1.15, 0.9))
+	_box("paint_white", Vector3(cabx - 0.95, 2.02, 0), Vector3(0.05, 0.16, 1.86))
 	_commit_meshes()
 	_save(path)
 
 
-# -------------------------------------------------- CNG rickshaw (front +X)
+# ------------------------------------------------------- CNG auto-rickshaw (front +Z)
 
-func _build_rickshaw(path: String) -> void:
-	_start("Rickshaw")
-	# Lower body (green with dark skirt).
-	_box("paint_green", Vector3(0.05, 0.68, 0), Vector3(1.95, 0.5, 1.3))
-	_box("dark", Vector3(0.05, 0.4, 0), Vector3(1.8, 0.16, 1.18))
-	# Hood / front fairing.
-	_box("paint_green", Vector3(0.7, 0.95, 0), Vector3(0.56, 0.2, 1.3))
-	_box("paint_green", Vector3(0.94, 0.8, 0), Vector3(0.12, 0.5, 1.24))
-	_box("dark", Vector3(0.98, 0.62, 0), Vector3(0.1, 0.24, 1.0))
-	# Side lower panels (green) leaving the upper half open like a CNG.
+func _build_cng_shell(path: String) -> void:
+	_start("CngShell")
+	# Floor and lower green body.
+	_box("dark", Vector3(0, 0.36, 0), Vector3(1.3, 0.12, 2.45))
+	_box("paint_green", Vector3(0, 0.8, 0), Vector3(1.32, 0.76, 2.5))
+	_box("paint_green", Vector3(0, 1.16, -0.05), Vector3(1.36, 0.1, 2.36))
+	# Nose / hood and front fender.
+	_box("paint_green", Vector3(0, 0.86, 1.22), Vector3(1.12, 0.52, 0.34))
+	_box("paint_green", Vector3(0, 0.9, 0.94), Vector3(0.44, 0.34, 0.62))
+	# Black front fascia.
+	_box("dark", Vector3(0, 1.0, 1.3), Vector3(0.98, 0.4, 0.1))
+	_box("chrome", Vector3(0, 0.98, 1.36), Vector3(0.22, 0.14, 0.04))
 	for side in [-1.0, 1.0]:
-		_box("paint_green", Vector3(-0.25, 1.08, side * 0.62), Vector3(1.35, 0.3, 0.06))
-		# Roof pillars.
-		for px in [0.52, -0.8]:
-			_box("paint_green", Vector3(px, 1.35, side * 0.6), Vector3(0.1, 0.88, 0.1))
-	# Roof with rounded front brow.
-	_box("paint_green", Vector3(-0.08, 1.8, 0), Vector3(1.86, 0.1, 1.32))
-	_box("paint_green", Vector3(0.6, 1.67, 0), Vector3(0.52, 0.26, 1.3))
-	_box("paint_green", Vector3(0.82, 1.52, 0), Vector3(0.14, 0.3, 1.26))
-	# Rear panel and windshield.
-	_box("paint_green", Vector3(-0.92, 1.0, 0), Vector3(0.14, 1.0, 1.28))
-	_box("dark", Vector3(0.73, 1.36, 0), Vector3(0.04, 0.74, 1.1))
-	_box("glass", Vector3(0.76, 1.36, 0), Vector3(0.05, 0.66, 1.02))
-	# Interior: floor, seats, handlebar.
-	_box("dark", Vector3(-0.05, 0.5, 0), Vector3(1.7, 0.06, 1.1))
-	_box("dark", Vector3(-0.45, 0.9, 0), Vector3(0.5, 0.16, 1.06))
-	_box("dark", Vector3(-0.77, 1.2, 0), Vector3(0.12, 0.5, 1.06))
-	_box("dark", Vector3(0.1, 0.9, 0), Vector3(0.4, 0.16, 1.04))
-	_box("chrome", Vector3(0.55, 1.06, 0), Vector3(0.06, 0.38, 0.6))
-	# Front plate, headlight, indicators, taillights.
-	_box("cargo_white", Vector3(1.0, 0.68, 0), Vector3(0.04, 0.16, 0.42))
-	_box("head", Vector3(0.995, 0.92, 0), Vector3(0.05, 0.16, 0.24))
+		_box("dark", Vector3(side * 0.76, 1.0, 1.28), Vector3(0.04, 0.36, 0.1))
+		_box("tail", Vector3(side * 0.46, 0.88, 1.345), Vector3(0.12, 0.06, 0.02))
+		_box("tail", Vector3(side * 0.5, 1.05, -1.27), Vector3(0.16, 0.16, 0.04))
+	# Rear wall.
+	_box("paint_green", Vector3(0, 1.28, -1.22), Vector3(1.3, 1.0, 0.12))
+	# Roof: stacked boxes for a rounded canopy.
+	_box("paint_green", Vector3(0, 1.74, -0.05), Vector3(1.36, 0.1, 2.4))
+	_box("paint_green", Vector3(0, 1.84, -0.05), Vector3(1.14, 0.12, 2.3))
+	_box("paint_green", Vector3(0, 1.93, -0.05), Vector3(0.82, 0.08, 2.12))
+	# Front and rear pillars (dark).
 	for side in [-1.0, 1.0]:
-		_box("tail", Vector3(0.99, 0.86, side * 0.48), Vector3(0.05, 0.1, 0.14))
-		_box("tail", Vector3(-0.99, 0.86, side * 0.42), Vector3(0.05, 0.14, 0.26))
-	# Wheels: 1 front, 2 rear (dark steel rims).
-	_wheel("TireF", Vector3(0.8, 0.28, 0), 0.28, 0.15, 0.15, "rim", "z")
+		_box("dark", Vector3(side * 0.62, 1.44, 0.92), Vector3(0.08, 0.62, 0.08))
+		_box("dark", Vector3(side * 0.64, 1.44, -1.08), Vector3(0.09, 0.62, 0.09))
+		_box("dark", Vector3(side * 0.66, 1.24, -0.08), Vector3(0.05, 0.06, 1.9))
+		# Mirrors.
+		_box("dark", Vector3(side * 0.76, 1.36, 0.9), Vector3(0.05, 0.05, 0.18))
+		_box("dark", Vector3(side * 0.84, 1.32, 0.96), Vector3(0.04, 0.22, 0.14))
+		# Side grab handle.
+		_box("chrome", Vector3(side * 0.68, 1.34, -0.1), Vector3(0.03, 0.03, 0.5))
+	# Windshield frame (top + bottom bars) and wiper.
+	_box("dark", Vector3(0, 1.74, 0.9), Vector3(1.3, 0.07, 0.1))
+	_box("dark", Vector3(0, 1.17, 1.02), Vector3(1.3, 0.08, 0.12))
+	_box("dark", Vector3(0.12, 1.4, 1.02), Vector3(0.03, 0.06, 0.5)) # wiper (approx, rotated below)
+	# Interior: seats, dashboard, handlebar.
+	_box("dark", Vector3(0, 1.22, -0.62), Vector3(1.06, 0.16, 0.54))
+	_box("dark", Vector3(0, 1.42, -0.92), Vector3(1.06, 0.58, 0.12))
+	_box("dark", Vector3(0, 1.22, 0.32), Vector3(0.5, 0.16, 0.52))
+	_box("dark", Vector3(0, 1.2, 0.78), Vector3(1.06, 0.16, 0.26))
+	_box("chrome", Vector3(0, 1.42, 0.62), Vector3(0.74, 0.05, 0.05))
+	_box("dark", Vector3(0, 1.34, 0.62), Vector3(0.06, 0.16, 0.06))
+	_box("dark", Vector3(0, 1.22, 0.6), Vector3(0.22, 0.2, 0.12))
+	_box("head", Vector3(0, 1.36, 0.72), Vector3(0.16, 0.1, 0.06))
+	_commit_meshes()
+	# Rounded windshield glass (tilted) and round headlights as explicit nodes.
 	for side in [-1.0, 1.0]:
-		_wheel("TireR" + ("L" if side < 0 else "R"), Vector3(-0.55, 0.3, side * 0.64), 0.3, 0.16, 0.16, "rim", "z")
+		_cyl_node(_root, "Headlight" + ("L" if side < 0 else "R"), 0.115, 0.05,
+			Vector3(side * 0.33, 1.02, 1.32), Vector3(PI * 0.5, 0, 0), "head")
+	_cyl_node(_root, "HeadlightRingL", 0.14, 0.03, Vector3(-0.33, 1.02, 1.31), Vector3(PI * 0.5, 0, 0), "dark")
+	_cyl_node(_root, "HeadlightRingR", 0.14, 0.03, Vector3(0.33, 1.02, 1.31), Vector3(PI * 0.5, 0, 0), "dark")
+	var glass := _mesh_node(_root, "Windshield", Vector3(1.12, 0.66, 0.03), Vector3(0, 1.46, 0.97), Vector3(-0.36, 0, 0), "glass_clear")
+	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var wiper := _mesh_node(_root, "Wiper", Vector3(0.03, 0.5, 0.03), Vector3(0.1, 1.42, 1.03), Vector3(-0.36, 0, 0.45), "dark")
+	wiper.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_save(path)
+
+
+# ------------------------------------------------------- motorcycle shell (front +Z)
+
+func _build_motorcycle_shell(path: String) -> void:
+	_start("MotorcycleShell")
+	_box("paint_blue", Vector3(0, 0.72, 0.05), Vector3(0.3, 0.24, 1.15))    # frame/tank
+	_box("paint_blue", Vector3(0, 0.95, 0.25), Vector3(0.36, 0.22, 0.6))    # tank
+	_box("dark", Vector3(0, 0.86, -0.35), Vector3(0.3, 0.12, 0.72))        # seat
+	_box("dark", Vector3(0, 0.5, -0.15), Vector3(0.26, 0.36, 0.62))        # engine
+	_box("chrome", Vector3(0.17, 0.42, -0.5), Vector3(0.08, 0.08, 0.8))    # exhaust
+	_box("dark", Vector3(0, 0.5, 0.62), Vector3(0.12, 0.72, 0.12))         # fork
+	_box("dark", Vector3(0, 1.12, 0.52), Vector3(0.62, 0.05, 0.05))        # handlebar
+	_box("chrome", Vector3(0, 1.14, 0.62), Vector3(0.14, 0.14, 0.14))      # headlight housing
+	_box("head", Vector3(0, 1.14, 0.7), Vector3(0.1, 0.1, 0.04))
+	_box("paint_blue", Vector3(0, 0.62, 0.78), Vector3(0.2, 0.06, 0.5))    # front fender
+	_box("paint_blue", Vector3(0, 0.66, -0.8), Vector3(0.22, 0.06, 0.42))  # rear fender
+	_box("tail", Vector3(0, 0.74, -1.0), Vector3(0.12, 0.08, 0.05))
 	_commit_meshes()
 	_save(path)
+
+
+# ------------------------------------------------------------ drivable roots
+
+func _build_drivables() -> void:
+	# car
+	_build_root("Car", "res://scenes/vehicle/car.tscn",
+		"res://scenes/vehicle/car_shell.tscn", 0.0,
+		Vector3(1.86, 1.3, 4.2), Vector3(0, 0.9, 0),
+		Vector3(0, 1.26, 0.5), 7.0,
+		[
+			{"name": "WheelFL", "pos": Vector3(-0.86, 0.35, 1.3), "r": 0.35, "w": 0.22, "steer": true, "drive": false},
+			{"name": "WheelFR", "pos": Vector3(0.86, 0.35, 1.3), "r": 0.35, "w": 0.22, "steer": true, "drive": false},
+			{"name": "WheelRL", "pos": Vector3(-0.86, 0.35, -1.3), "r": 0.35, "w": 0.22, "steer": false, "drive": true},
+			{"name": "WheelRR", "pos": Vector3(0.86, 0.35, -1.3), "r": 0.35, "w": 0.22, "steer": false, "drive": true},
+		], 1100.0)
+
+	# truck: shell is modelled facing -X, rotate it to face +Z
+	_build_root("Truck", "res://scenes/vehicle/truck.tscn",
+		"res://scenes/vehicle/truck_shell.tscn", PI * 0.5,
+		Vector3(2.5, 3.2, 7.4), Vector3(0, 1.65, 0),
+		Vector3(0, 2.15, 2.0), 10.5,
+		[
+			{"name": "WheelFL", "pos": Vector3(-1.02, 0.52, 2.55), "r": 0.52, "w": 0.3, "steer": true, "drive": false},
+			{"name": "WheelFR", "pos": Vector3(1.02, 0.52, 2.55), "r": 0.52, "w": 0.3, "steer": true, "drive": false},
+			{"name": "WheelML", "pos": Vector3(-0.94, 0.52, -1.95), "r": 0.52, "w": 0.28, "steer": false, "drive": true},
+			{"name": "WheelMR", "pos": Vector3(0.94, 0.52, -1.95), "r": 0.52, "w": 0.28, "steer": false, "drive": true},
+			{"name": "WheelOL", "pos": Vector3(-1.24, 0.52, -1.95), "r": 0.52, "w": 0.28, "steer": false, "drive": true},
+			{"name": "WheelOR", "pos": Vector3(1.24, 0.52, -1.95), "r": 0.52, "w": 0.28, "steer": false, "drive": true},
+		], 4200.0)
+
+	# CNG auto-rickshaw (rickshaw.tscn keeps its uid for the landmark references)
+	_build_root("Rickshaw", "res://scenes/vehicle/rickshaw.tscn",
+		"res://scenes/vehicle/cng_shell.tscn", 0.0,
+		Vector3(1.42, 1.7, 2.7), Vector3(0, 0.85, 0),
+		Vector3(0, 1.46, 0.68), 5.5,
+		[
+			{"name": "WheelF", "pos": Vector3(0, 0.29, 1.02), "r": 0.29, "w": 0.16, "steer": true, "drive": false},
+			{"name": "WheelRL", "pos": Vector3(-0.64, 0.3, -0.72), "r": 0.3, "w": 0.16, "steer": false, "drive": true},
+			{"name": "WheelRR", "pos": Vector3(0.64, 0.3, -0.72), "r": 0.3, "w": 0.16, "steer": false, "drive": true},
+		], 380.0)
+
+	# motorcycle
+	_build_root("Motorcycle", "res://scenes/vehicle/motorcycle.tscn",
+		"res://scenes/vehicle/motorcycle_shell.tscn", 0.0,
+		Vector3(0.5, 1.2, 2.2), Vector3(0, 0.72, 0),
+		Vector3(0, 1.32, 0.05), 4.5,
+		[
+			{"name": "WheelF", "pos": Vector3(0, 0.32, 0.78), "r": 0.32, "w": 0.14, "steer": true, "drive": false},
+			{"name": "WheelR", "pos": Vector3(0, 0.32, -0.72), "r": 0.32, "w": 0.16, "steer": false, "drive": true},
+		], 180.0)
+
+
+func _build_root(node_name: String, path: String, shell_path: String, shell_rot_y: float,
+		col_size: Vector3, col_pos: Vector3, cam_anchor: Vector3, cam_distance: float, wheels: Array, mass: float) -> void:
+	_root = VehicleBody3D.new()
+	_root.name = node_name
+	_root.mass = mass
+	_root.collision_layer = 4
+	_root.collision_mask = 1
+	_root.add_to_group("vehicles", true)
+
+	var script = load(WHEEL_SCRIPT)
+	_root.set_script(script)
+	_root.set("vehicle_type", _type_for(node_name))
+
+	# Collision.
+	var shape := BoxShape3D.new()
+	shape.size = col_size
+	var col := CollisionShape3D.new()
+	col.name = "CollisionShape3D"
+	col.shape = shape
+	col.position = col_pos
+	_root.add_child(col)
+
+	# Shell (visual body without wheels).
+	var shell: Node3D = load(shell_path).instantiate()
+	shell.name = "Shell"
+	shell.rotation.y = shell_rot_y
+	_root.add_child(shell)
+
+	# Wheels with visible tire + hub meshes.
+	for w in wheels:
+		var wheel := VehicleWheel3D.new()
+		wheel.name = w["name"]
+		wheel.position = w["pos"]
+		wheel.wheel_radius = w["r"]
+		wheel.use_as_steering = w["steer"]
+		wheel.use_as_traction = w["drive"]
+		wheel.suspension_stiffness = 34.0
+		wheel.suspension_travel = 0.3
+		wheel.damping_compression = 0.35
+		wheel.damping_relaxation = 0.55
+		_root.add_child(wheel)
+		var pivot := Node3D.new()
+		pivot.name = "Mesh"
+		wheel.add_child(pivot)
+		_cyl_node(pivot, "Tire", w["r"], w["w"], Vector3.ZERO, Vector3(0, 0, PI * 0.5), "tire")
+		_cyl_node(pivot, "Hub", w["r"] * 0.58, w["w"] + 0.03, Vector3.ZERO, Vector3(0, 0, PI * 0.5), "rim")
+
+	# Driver eye point for the first-person camera.
+	var anchor := Marker3D.new()
+	anchor.name = "CameraAnchor"
+	anchor.position = cam_anchor
+	_root.add_child(anchor)
+	var dist := Marker3D.new()
+	dist.name = "CameraDistance"
+	dist.position = Vector3(cam_distance, 0, 0)
+	_root.add_child(dist)
+
+	_save(path)
+	_write_vehicle_type(path, _type_for(node_name))
+
+
+func _write_vehicle_type(path: String, vtype: String) -> void:
+	# PackedScene does not persist the script property set before entry into
+	# the tree, so stamp vehicle_type into the root block directly.
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return
+	var text := f.get_as_text()
+	f.close()
+	var root_pos := text.find("type=\"VehicleBody3D\"")
+	if root_pos == -1:
+		return
+	var insert_pos := text.find("\n", text.find("\n", root_pos) + 1)
+	# Insert after the collision_layer line inside the root block (before the [node] separator).
+	var block_end := text.find("\n[", root_pos)
+	if block_end == -1:
+		return
+	var head := text.substr(0, block_end)
+	if head.contains("vehicle_type ="):
+		return
+	text = head + "\nvehicle_type = \"" + vtype + "\"" + text.substr(block_end)
+	var out := FileAccess.open(path, FileAccess.WRITE)
+	if out:
+		out.store_string(text)
+		out.close()
+	assert(insert_pos != -1)
+
+
+func _type_for(node_name: String) -> String:
+	match node_name:
+		"Truck": return "truck"
+		"Rickshaw": return "rickshaw"
+		"Motorcycle": return "motorcycle"
+	return "car"

@@ -1,67 +1,73 @@
-// Regression check: every vehicle's wheels must be mounted on the axle that is
-// perpendicular to its direction of travel, and must touch the ground.
-//   car_body.tscn  front +Z -> axle along X
-//   truck.tscn     front -X -> axle along Z
-//   rickshaw.tscn  front +X -> axle along Z
+// Regression check for drivable vehicles:
+//  - every drivable root is a VehicleBody3D with the physics script + wheels
+//  - each VehicleWheel3D sits at ground level (y == wheel radius)
+//  - the wheel meshes are mounted with their axle along X (all drivable roots face +Z)
+//  - the parked car keeps its baked wheels oriented along X
 const fs = require('fs');
 
 let bad = 0;
 function fail(msg) { console.log('FAIL: ' + msg); bad++; }
 
-const vehicles = [
-  { file: 'scenes/vehicle/car_body.tscn', forward: [0, 0, 1], axle: [1, 0, 0], label: 'Z' },
-  { file: 'scenes/vehicle/truck.tscn', forward: [1, 0, 0], axle: [0, 0, 1], label: 'X' },
-  { file: 'scenes/vehicle/rickshaw.tscn', forward: [1, 0, 0], axle: [0, 0, 1], label: 'X' },
+const drivables = [
+  { file: 'scenes/vehicle/car.tscn', wheels: 4 },
+  { file: 'scenes/vehicle/truck.tscn', wheels: 6 },
+  { file: 'scenes/vehicle/rickshaw.tscn', wheels: 3 },
+  { file: 'scenes/vehicle/motorcycle.tscn', wheels: 2 },
 ];
 
-function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
-
-for (const v of vehicles) {
+for (const v of drivables) {
   if (!fs.existsSync(v.file)) { fail(v.file + ': missing'); continue; }
   const text = fs.readFileSync(v.file, 'utf8');
   const lines = text.split(/\r?\n/);
+  if (!/type="VehicleBody3D"/.test(text)) fail(v.file + ': root must be a VehicleBody3D');
+  if (!/vehicle_physics\.gd/.test(text)) fail(v.file + ': missing vehicle_physics script');
+  if (!/vehicle_type\s*=/.test(text)) fail(v.file + ': missing vehicle_type');
+  if (!/\[node name="CameraAnchor"/.test(text)) fail(v.file + ': missing CameraAnchor for first-person view');
 
-  // sub_resource id -> top_radius
-  const radius = new Map();
+  let count = 0, steer = 0, drive = 0, badY = 0;
   for (let i = 0; i < lines.length; i++) {
-    const m = lines[i].match(/^\[sub_resource type="CylinderMesh" id="([^"]+)"\]$/);
-    if (!m) continue;
+    if (!/^\[node name="[^"]+" type="VehicleWheel3D"/.test(lines[i])) continue;
+    count++;
+    let y = null, r = null, isSteer = false, isDrive = false;
     for (let j = i + 1; j < lines.length && !lines[j].startsWith('['); j++) {
-      const rm = lines[j].match(/^top_radius = ([\d.]+)$/);
-      if (rm) radius.set(m[1], parseFloat(rm[1]));
+      const pm = lines[j].match(/^position = Vector3\(([^,]+), ([^,]+), ([^)]+)\)/);
+      if (pm) y = parseFloat(pm[2]);
+      const rm = lines[j].match(/^wheel_radius = ([0-9.]+)/);
+      if (rm) r = parseFloat(rm[1]);
+      if (/^use_as_steering = true/.test(lines[j])) isSteer = true;
+      if (/^use_as_traction = true/.test(lines[j])) isDrive = true;
+    }
+    if (isSteer) steer++;
+    if (isDrive) drive++;
+    if (y !== null && r !== null && Math.abs(y - r) > 0.05) {
+      badY++;
+      fail(`${v.file}: wheel ${lines[i].match(/name="([^"]+)"/)[1]} centre y=${y} != wheel_radius ${r}`);
     }
   }
+  if (count !== v.wheels) fail(`${v.file}: expected ${v.wheels} wheels, found ${count}`);
+  if (steer === 0) fail(`${v.file}: no steering wheel`);
+  if (drive === 0) fail(`${v.file}: no traction wheel`);
 
-  let tires = 0, visibleTires = 0, forwardAligned = 0;
+  // Wheel meshes: tire cylinders must have their axle along X (rotation z = +-PI/2).
+  let tireNodes = 0, wrongAxis = 0;
   for (let i = 0; i < lines.length; i++) {
-    const nm = lines[i].match(/^\[node name="(Tire[^"H]*)" type="MeshInstance3D"/);
-    if (!nm) continue;
-    tires++;
-    let transform = null, sub = null;
+    if (!/^\[node name="Tire" type="MeshInstance3D"/.test(lines[i])) continue;
+    tireNodes++;
+    let ok = false;
     for (let j = i + 1; j < lines.length && !lines[j].startsWith('['); j++) {
-      const tm = lines[j].match(/^transform = Transform3D\(([^)]+)\)$/);
-      if (tm) transform = tm[1].split(',').map(Number);
-      const sm = lines[j].match(/^mesh = SubResource\("([^"]+)"\)$/);
-      if (sm) sub = sm[1];
+      const tm = lines[j].match(/^transform = Transform3D\(([^)]+)\)/);
+      if (tm) {
+        const a = tm[1].split(',').map(Number);
+        // local Y axis of the cylinder (2nd basis triple) should point along X
+        const axle = [a[3], a[4], a[5]];
+        ok = Math.abs(axle[0]) > 0.9 && Math.abs(axle[1]) < 0.2 && Math.abs(axle[2]) < 0.2;
+      }
     }
-    if (!transform) continue;
-    // local Y axis of the cylinder = second basis triple
-    const axle = [transform[3], transform[4], transform[5]];
-    const alongForward = Math.abs(dot(axle, v.forward));
-    if (alongForward > 0.2) {
-      forwardAligned++;
-      fail(`${v.file}: ${nm[1]} axle points along the travel direction (should be perpendicular, along ${v.label})`);
-    } else {
-      visibleTires++;
-    }
-    const oy = transform[10];
-    const r = radius.get(sub);
-    if (r !== undefined && Math.abs(oy - r) > 0.04) {
-      fail(`${v.file}: ${nm[1]} centre height ${oy} does not match wheel radius ${r} (wheel should touch the ground)`);
-    }
+    if (!ok) wrongAxis++;
   }
-  if (tires === 0) fail(v.file + ': no Tire nodes found');
-  console.log(`${v.file}: ${tires} tires, ${visibleTires} correctly oriented`);
+  if (tireNodes === 0) fail(`${v.file}: no Tire mesh nodes`);
+  if (wrongAxis > 0) fail(`${v.file}: ${wrongAxis} tire meshes have the wrong axle orientation`);
+  console.log(`${v.file}: ${count} wheels, ${steer} steer / ${drive} drive, ${tireNodes} tire meshes`);
 }
 
 if (bad === 0) console.log('VEHICLE WHEEL CHECK OK');

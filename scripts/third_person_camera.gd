@@ -1,9 +1,9 @@
 extends Camera3D
 class_name ThirdPersonCamera
 
-# Third-person camera following the player
-# Phase 1: Windows KB/Mouse + gamepad support
-# Phase 2: Sprint FOV, camera shake, improved collision
+# Camera with third-person orbit/chase and first-person modes.
+# V toggles view. Mouse orbits the camera (in FPP it looks around).
+# While driving, TPP auto-centers behind the vehicle like GTA.
 
 @export var distance: float = 5.0
 @export var min_distance: float = 2.0
@@ -31,6 +31,10 @@ var current_pitch: float = 30.0
 var current_distance: float = 5.0
 var desired_distance: float = 5.0
 var current_fov: float = 75.0
+
+## First-person mode (on foot and inside vehicles).
+var first_person: bool = false
+var _tpp_distance: float = 5.0
 
 var input_handler: InputHandler = null
 
@@ -61,7 +65,10 @@ func _input(event: InputEvent) -> void:
 		# directly by degrees-per-pixel sensitivity.
 		current_yaw -= event.relative.x * mouse_sensitivity
 		current_pitch += event.relative.y * mouse_sensitivity
-		current_pitch = clamp(current_pitch, 10.0, 80.0)
+		if first_person:
+			current_pitch = clamp(current_pitch, -70.0, 70.0)
+		else:
+			current_pitch = clamp(current_pitch, 10.0, 80.0)
 	
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
@@ -71,6 +78,9 @@ func _input(event: InputEvent) -> void:
 		desired_distance = clamp(desired_distance, min_distance, max_distance)
 
 func _process(delta: float) -> void:
+	if input_handler and input_handler.is_action_just_pressed("camera_toggle"):
+		toggle_view()
+	
 	# Update shake
 	_update_shake(delta)
 	
@@ -87,7 +97,7 @@ func _process(delta: float) -> void:
 	if abs(right_stick_x) > 0.15 or abs(right_stick_y) > 0.15:
 		current_yaw += right_stick_x * rotation_speed * delta
 		current_pitch += right_stick_y * rotation_speed * delta
-		current_pitch = clamp(current_pitch, 10.0, 80.0)
+		current_pitch = clamp(current_pitch, 10.0, 80.0) if not first_person else clamp(current_pitch, -70.0, 70.0)
 	
 	# Zoom with gamepad triggers
 	var left_trigger = Input.get_joy_axis(0, 4)
@@ -101,36 +111,91 @@ func _process(delta: float) -> void:
 	# Smooth distance interpolation
 	current_distance = lerp(current_distance, desired_distance, smooth_speed * delta)
 	
-	# Calculate camera position
-	if target:
-		var direction = Vector3(
-			sin(deg_to_rad(current_yaw)) * cos(deg_to_rad(current_pitch)),
-			-sin(deg_to_rad(current_pitch)),
-			-cos(deg_to_rad(current_yaw)) * cos(deg_to_rad(current_pitch))
-		)
-		
-		var desired_position = target.global_position + Vector3(0, height_offset, 0) - direction * current_distance
-		
-		# Improved collision check - sphere cast for better margin
-		var space_state = get_world_3d().direct_space_state
-		var query = PhysicsRayQueryParameters3D.create(
-			target.global_position + Vector3(0, height_offset, 0),
-			desired_position
-		)
-		query.collision_mask = 1  # Environment layer
-		var result = space_state.intersect_ray(query)
-		
-		if result.has("collider"):
-			var hit_distance = target.global_position.distance_to(result.position)
-			desired_position = result.position + direction * collision_margin
-		
-		# Smooth position interpolation with shake offset
-		var target_pos = desired_position + shake_offset
-		global_position = global_position.lerp(target_pos, smooth_speed * delta)
-		
-		# Smooth look_at interpolation
-		var look_target = target.global_position + Vector3(0, height_offset * 0.5, 0)
-		look_at(look_target)
+	if first_person:
+		_update_first_person()
+	else:
+		_update_third_person(delta)
+
+func _update_third_person(delta: float) -> void:
+	if target == null:
+		return
+	# In a vehicle: chase camera auto-centers behind the car (like GTA),
+	# and pulls back to the vehicle's preferred distance.
+	if target.is_in_group("vehicles"):
+		var fwd: Vector3 = target.global_transform.basis.z
+		var behind_yaw := rad_to_deg(atan2(-fwd.x, fwd.z))
+		current_yaw = rad_to_deg(lerp_angle(deg_to_rad(current_yaw), deg_to_rad(behind_yaw), clampf(2.4 * delta, 0.0, 1.0)))
+		current_pitch = lerp(current_pitch, 18.0, clampf(0.8 * delta, 0.0, 1.0))
+		if target.has_method("get_camera_distance"):
+			desired_distance = target.get_camera_distance()
+	else:
+		desired_distance = clampf(desired_distance, min_distance, max_distance)
+
+	var pitch_deg: float = clamp(current_pitch, 10.0, 80.0)
+	var direction = Vector3(
+		sin(deg_to_rad(current_yaw)) * cos(deg_to_rad(pitch_deg)),
+		-sin(deg_to_rad(pitch_deg)),
+		-cos(deg_to_rad(current_yaw)) * cos(deg_to_rad(pitch_deg))
+	)
+
+	var pivot := target.global_position + Vector3(0, height_offset, 0)
+	var desired_position = pivot - direction * current_distance
+
+	# Collision check so the camera does not clip into walls.
+	var space_state = get_world_3d().direct_space_state
+	var query = PhysicsRayQueryParameters3D.create(pivot, desired_position)
+	query.collision_mask = 1  # Environment layer
+	var result = space_state.intersect_ray(query)
+	if result.has("collider"):
+		desired_position = result.position + direction * collision_margin
+
+	var target_pos = desired_position + shake_offset
+	global_position = global_position.lerp(target_pos, smooth_speed * delta)
+	look_at(pivot)
+
+func _update_first_person() -> void:
+	# Eye position: the vehicle's CameraAnchor, or the player's head.
+	var eye := Vector3.ZERO
+	var base_yaw_deg: float = current_yaw
+	if target == null:
+		eye = global_position
+	elif target.has_method("get_camera_anchor"):
+		eye = target.get_camera_anchor().origin
+		# Look forward along the vehicle heading; recentres after mouse look.
+		var fwd: Vector3 = target.global_transform.basis.z
+		base_yaw_deg = -rad_to_deg(atan2(fwd.x, fwd.z))
+		var diff := wrapf(current_yaw - base_yaw_deg, -180.0, 180.0)
+		current_yaw = base_yaw_deg + lerp(diff, 0.0, 0.06)
+	else:
+		eye = target.global_position + Vector3(0, 1.62, 0)
+
+	var pitch_deg: float = clamp(current_pitch, -70.0, 70.0)
+	# Positive pitch looks down (same convention as the third-person orbit).
+	var look_dir = Vector3(
+		-sin(deg_to_rad(current_yaw)) * cos(deg_to_rad(pitch_deg)),
+		-sin(deg_to_rad(pitch_deg)),
+		cos(deg_to_rad(current_yaw)) * cos(deg_to_rad(pitch_deg))
+	)
+	global_position = eye
+	look_at(eye + look_dir, Vector3.UP)
+
+func toggle_view() -> void:
+	first_person = not first_person
+	if first_person:
+		current_pitch = 0.0  # start level, looking straight ahead
+	else:
+		current_pitch = clamp(current_pitch, 10.0, 80.0)
+		if current_pitch < 12.0:
+			current_pitch = 22.0
+	_apply_player_visibility()
+
+func _apply_player_visibility() -> void:
+	if target == null or not (target is PlayerController):
+		return
+	for child_name in ["Model", "Visuals"]:
+		var n := target.get_node_or_null(child_name) as Node3D
+		if n:
+			n.visible = not first_person
 
 func _update_shake(delta: float) -> void:
 	if shake_timer > 0.0:
@@ -154,3 +219,12 @@ func add_shake(intensity: float, duration: float) -> void:
 
 func set_target(new_target: Node3D) -> void:
 	target = new_target
+	_apply_player_visibility()
+	if new_target and new_target.is_in_group("vehicles"):
+		# Snap the camera behind the vehicle when getting in.
+		var fwd: Vector3 = new_target.global_transform.basis.z
+		current_yaw = rad_to_deg(atan2(-fwd.x, fwd.z))
+		current_pitch = 18.0
+		if not first_person:
+			desired_distance = max_distance
+			current_distance = max_distance

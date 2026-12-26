@@ -1,15 +1,16 @@
 extends VehicleBody3D
 class_name VehiclePhysics
 
-# Enhanced vehicle physics with suspension, gears, drift, handbrake
-# Phase 2: Realistic vehicle behavior with visual feedback
+# GTA-style drivable vehicle physics
+# Controls: W accelerate, S brake/reverse, A/D steer, Space handbrake,
+#           mouse look, V first/third person, F exit.
 #
 # Godot 4.8 VehicleWheel3D API notes:
 #   damping is split into damping_compression / damping_relaxation
 #   the radius property is named wheel_radius, there is no width property,
 #   and wheel speed is read through get_rpm()
 
-@export var max_speed: float = 30.0  # m/s
+@export var max_speed: float = 25.0  # m/s
 @export var acceleration: float = 25.0
 @export var brake_force: float = 15.0
 @export var steering_lock: float = 45.0  # degrees
@@ -37,7 +38,7 @@ class_name VehiclePhysics
 var is_braking: bool = false
 var input_handler: InputHandler = null
 var player: Node3D = null
-var vehicle_type: String = "car"  # "car" or "motorcycle"
+var vehicle_type: String = "car"  # "car", "motorcycle", "truck", "rickshaw"
 
 var health: float = 100.0
 var max_health: float = 100.0
@@ -49,39 +50,99 @@ var current_gear: int = 1
 var engine_rpm: float = 800.0
 var target_engine_force: float = 0.0
 
-# Wheel references (for visual updates)
+# Per-type handling
+var max_engine_force: float = 6000.0
+var brake_strength: float = 22.0
+var steer_rate: float = 110.0   # deg/s when steering
+var steer_return_rate: float = 240.0  # deg/s when centering
+var reverse_max: float = 12.0
+var exit_offset: float = 1.9
+
 var wheel_nodes: Array = []
+var wheel_spin: float = 0.0
+
 
 func _ready() -> void:
 	input_handler = get_node_or_null("/root/Main/InputHandler") as InputHandler
-	
-	# Cache wheel nodes for visual updates
+	_resolve_vehicle_type()
 	_get_wheel_nodes()
-	
-	# Configure suspension and wheels based on vehicle type
 	_configure_vehicle()
-	
-	# Set initial engine force
 	engine_force = 0.0
 	steering = 0.0
+	brake = 8.0
+
+
+func _resolve_vehicle_type() -> void:
+	# The scene root name tells us the model, so instanced scenes always get
+	# the right handling even if the exported vehicle_type was not overridden.
+	var n := name.to_lower()
+	if n.contains("truck"):
+		vehicle_type = "truck"
+	elif n.contains("rickshaw") or n.contains("cng"):
+		vehicle_type = "rickshaw"
+	elif n.contains("motorcycle") or n.contains("bike"):
+		vehicle_type = "motorcycle"
+	elif n.contains("car"):
+		vehicle_type = "car"
+
 
 func _configure_vehicle() -> void:
-	if vehicle_type == "motorcycle":
-		max_speed = 40.0
-		steering_lock = 50.0
-		gear_ratios = [2.5, 1.8, 1.3, 1.0, 0.85]
-	else:
-		max_speed = 25.0
-		steering_lock = 40.0
-		gear_ratios = [3.5, 2.0, 1.3, 1.0, 0.8]
-	
+	var target_mass := 1100.0
+	match vehicle_type:
+		"motorcycle":
+			max_speed = 42.0
+			max_engine_force = 3200.0
+			steering_lock = 36.0
+			brake_strength = 32.0
+			reverse_max = 6.0
+			gear_ratios = [2.5, 1.8, 1.3, 1.0, 0.85]
+			steer_rate = 160.0
+			exit_offset = 1.0
+			target_mass = 180.0
+		"truck":
+			max_speed = 20.0
+			max_engine_force = 22000.0
+			steering_lock = 26.0
+			brake_strength = 58.0
+			reverse_max = 6.0
+			gear_ratios = [4.0, 2.6, 1.7, 1.2, 0.9]
+			steer_rate = 60.0
+			steer_return_rate = 150.0
+			exit_offset = 2.4
+			target_mass = 4200.0
+		"rickshaw":
+			max_speed = 13.0
+			max_engine_force = 2600.0
+			steering_lock = 34.0
+			brake_strength = 34.0
+			reverse_max = 5.0
+			gear_ratios = [2.2, 1.5, 1.0]
+			steer_rate = 120.0
+			exit_offset = 1.4
+			target_mass = 380.0
+		_:
+			max_speed = 40.0
+			max_engine_force = 7200.0
+			steering_lock = 32.0
+			brake_strength = 46.0
+			reverse_max = 10.0
+			steer_rate = 110.0
+			exit_offset = 1.9
+			target_mass = 1100.0
+	if mass <= 0.0:
+		mass = target_mass
+
 	# Configure wheels from VehicleBody3D children (documented property names)
 	for wheel in _get_wheels():
 		wheel.suspension_stiffness = suspension_stiffness
 		wheel.damping_compression = damping_compression
 		wheel.damping_relaxation = damping_relaxation
 		wheel.suspension_travel = suspension_travel
-		wheel.wheel_radius = wheel_radius
+		# Keep the radius authored in each vehicle scene; only fall back to the
+		# exported default when a wheel has none.
+		if wheel.wheel_radius <= 0.0:
+			wheel.wheel_radius = wheel_radius
+
 
 func _get_wheels() -> Array:
 	var wheels = []
@@ -90,82 +151,113 @@ func _get_wheels() -> Array:
 			wheels.append(child)
 	return wheels
 
+
 func _get_wheel_nodes() -> void:
 	wheel_nodes.clear()
 	for wheel in _get_wheels():
 		wheel_nodes.append(wheel)
 
+
 func _physics_process(delta: float) -> void:
+	# Always keep the visible wheels in sync (steer + spin).
+	_update_wheel_visuals(delta)
+
+	_keep_motorcycle_upright()
+
 	if input_handler == null:
 		return
 	if driver == null:
-		engine_force = lerp(engine_force, 0.0, acceleration * delta * 0.5)
-		steering = lerp(steering, 0.0, acceleration * delta)
-		_update_engine_rpm(delta)
-		_update_wheel_visuals(delta)
+		# Parked: settle to a stop.
+		engine_force = lerp(engine_force, 0.0, 8.0 * delta)
+		steering = lerp(steering, 0.0, 6.0 * delta)
+		brake = 10.0
 		return
-	
-	# Get input
-	var move_vector = input_handler.get_movement_vector()
-	
-	# Update transmission
-	_update_transmission(delta)
-	
-	# Throttle/brake
-	if move_vector.y > 0:
-		target_engine_force = max_speed * gear_ratios[current_gear] * 100
-		engine_force = lerp(engine_force, target_engine_force, acceleration * delta)
-		is_braking = false
-	elif move_vector.y < 0:
-		engine_force = lerp(engine_force, -reverse_speed * 100, acceleration * delta)
-		is_braking = false
-	else:
-		engine_force = lerp(engine_force, 0.0, acceleration * delta)
-	
-	# Handbrake (sprint key)
-	if input_handler.is_action_pressed("sprint"):
-		engine_force = lerp(engine_force, 0.0, brake_force * delta)
-		brake = brake_force * 2.0  # Stronger brake for handbrake
+
+	var throttle: float = input_handler.get_movement_vector().y
+	var steer_input: float = input_handler.get_movement_vector().x
+	var handbrake: bool = input_handler.is_action_pressed("handbrake") \
+		or input_handler.is_action_pressed("sprint")
+
+	# Signed speed along the vehicle's forward (+Z) axis.
+	var fwd_speed := linear_velocity.dot(global_transform.basis.z)
+	var abs_speed := absf(fwd_speed)
+	var speed_ratio := clampf(abs_speed / max_speed, 0.0, 1.0)
+
+	# --- Throttle / brake / reverse (GTA style) ---
+	is_braking = false
+	if handbrake:
+		engine_force = lerp(engine_force, 0.0, 10.0 * delta)
+		brake = brake_strength * 1.8
 		is_braking = true
+	elif throttle > 0.05:
+		if fwd_speed < -0.6:
+			# Rolling backwards: brake first, then accelerate forward.
+			engine_force = lerp(engine_force, 0.0, 10.0 * delta)
+			brake = brake_strength
+			is_braking = true
+		elif speed_ratio >= 0.995:
+			engine_force = 0.0
+			brake = 0.0
+		else:
+			engine_force = lerp(engine_force, max_engine_force * throttle, 3.2 * delta)
+			brake = 0.0
+	elif throttle < -0.05:
+		if fwd_speed > 0.6:
+			# Braking while moving forward.
+			engine_force = lerp(engine_force, 0.0, 12.0 * delta)
+			brake = brake_strength
+			is_braking = true
+		elif fwd_speed > -reverse_max:
+			engine_force = lerp(engine_force, -max_engine_force * 0.55, 2.6 * delta)
+			brake = 0.0
+		else:
+			engine_force = 0.0
+			brake = 0.0
 	else:
-		brake = 0.0
-		is_braking = false
-	
-	# Steering with speed-sensitive response
-	var steer_input = move_vector.x
-	var speed = linear_velocity.length()
-	var speed_factor = clamp(1.0 - speed / max_speed, 0.3, 1.0)
-	steering = lerp(steering, steer_input * steering_lock * speed_factor, acceleration * delta * 0.5)
-	
-	# Drift effect at high speed with handbrake
-	if speed > max_speed * 0.4 and abs(steering) > 15.0 and input_handler.is_action_pressed("sprint"):
-		# Initiate drift - reduce rear traction
-		apply_central_force(-get_global_transform().basis.z * speed * drift_factor * 0.15)
-		# Amplify steering during drift
-		steering *= 1.3
-	
-	# Auto gear shifting
+		# Engine braking / coasting.
+		engine_force = lerp(engine_force, 0.0, 3.0 * delta)
+		brake = lerp(brake, 2.0, 4.0 * delta)
+
+	# --- Steering: speed-sensitive, auto-centering ---
+	var speed_factor := clampf(1.0 - speed_ratio * 0.72, 0.28, 1.0)
+	var target_steer := steer_input * steering_lock * speed_factor
+	var rate := steer_rate if absf(steer_input) > 0.05 else steer_return_rate
+	steering = move_toward(steering, target_steer, rate * delta)
+
+	# --- Downforce keeps fast cars planted ---
+	if abs_speed > 1.0:
+		apply_central_force(-global_transform.basis.y * abs_speed * 12.0)
+
+	# --- Handbrake drift: loosen the rear a little ---
+	if handbrake and abs_speed > max_speed * 0.35 and absf(steering) > 6.0:
+		apply_central_force(-global_transform.basis.z * signf(fwd_speed) * abs_speed * drift_factor)
+
 	_auto_shift()
-	
-	# Update engine RPM based on wheel speed
 	_update_engine_rpm(delta)
-	
-	# Update wheel visuals (rotation, suspension)
-	_update_wheel_visuals(delta)
+
+
+func _keep_motorcycle_upright() -> void:
+	if vehicle_type != "motorcycle":
+		return
+	# GTA-style bikes do not fall over: damp roll and gently level the frame.
+	var up := global_transform.basis.y
+	var tilt := up.cross(Vector3.UP)
+	apply_torque(tilt * 9000.0)
+	angular_velocity.x *= 0.90
+	angular_velocity.z *= 0.92
+
 
 func _update_transmission(_delta: float) -> void:
-	# Engine RPM based on average wheel RPM and gear ratio
-	var avg_wheel_speed = 0.0
-	var wheel_count = 0
+	var avg_wheel_speed := 0.0
+	var wheel_count := 0
 	for wheel in _get_wheels():
 		avg_wheel_speed += wheel.get_rpm()
 		wheel_count += 1
 	if wheel_count > 0:
 		avg_wheel_speed /= wheel_count
-	
-	# Convert wheel RPM to engine RPM
-	engine_rpm = idle_rpm + abs(avg_wheel_speed) * gear_ratios[current_gear] * 0.1
-	engine_rpm = clamp(engine_rpm, idle_rpm, max_rpm)
+	engine_rpm = idle_rpm + absf(avg_wheel_speed) * gear_ratios[current_gear] * 0.1
+	engine_rpm = clampf(engine_rpm, idle_rpm, max_rpm)
+
 
 func _auto_shift() -> void:
 	if current_gear < gear_ratios.size() - 1 and engine_rpm > shift_up_rpm:
@@ -173,42 +265,88 @@ func _auto_shift() -> void:
 	elif current_gear > 1 and engine_rpm < shift_down_rpm:
 		current_gear -= 1
 
+
 func _update_engine_rpm(delta: float) -> void:
-	# Smooth RPM changes
-	var target_rpm = idle_rpm
+	var target_rpm := idle_rpm
 	if driver != null:
-		var speed = linear_velocity.length()
+		var speed := linear_velocity.length()
 		target_rpm = idle_rpm + (speed / max_speed) * (max_rpm - idle_rpm) * 0.8
 	engine_rpm = lerp(engine_rpm, target_rpm, 5.0 * delta)
 
-func _update_wheel_visuals(_delta: float) -> void:
+
+func _update_wheel_visuals(delta: float) -> void:
 	if not suspension_visual:
 		return
-	# Hook point for skid marks, dust, and suspension mesh offset later.
+	for i in wheel_nodes.size():
+		var wheel: VehicleWheel3D = wheel_nodes[i]
+		# Visual steering: rotate the wheel anchor on steering axles.
+		if wheel.use_as_steering:
+			wheel.rotation.y = deg_to_rad(steering) * (wheel_turn_factor / 40.0)
+		# Spin the wheel mesh from the wheel's angular speed.
+		var mesh := wheel.get_node_or_null("Mesh") as Node3D
+		if mesh:
+			wheel_spin += wheel.get_rpm() * TAU / 60.0 * delta
+			mesh.rotation.x = wheel_spin
+
 
 func enter_vehicle(driver_player: Node3D) -> void:
 	driver = driver_player
+	brake = 0.0
 	print("Player entered vehicle: %s" % vehicle_type)
+
 
 func exit_vehicle(exiting_player: Node3D) -> void:
 	if driver == exiting_player:
 		driver = null
+	engine_force = 0.0
+	brake = 14.0
 	print("Player exited vehicle: %s" % vehicle_type)
+
 
 func take_damage(amount: float) -> void:
 	health -= amount
 	if health <= 0:
 		queue_free()
 
-# Getters for external systems (HUD, audio)
+
+# ---------------------------------------------------------- helpers (camera, exit)
+
+func get_camera_anchor() -> Transform3D:
+	var anchor := get_node_or_null("CameraAnchor") as Node3D
+	if anchor:
+		return anchor.global_transform
+	return global_transform
+
+
+func get_camera_distance() -> float:
+	var d := get_node_or_null("CameraDistance") as Node3D
+	if d:
+		return d.position.x
+	return 7.0
+
+
+func get_enter_radius() -> float:
+	return exit_offset + 1.8
+
+
+func get_exit_position() -> Vector3:
+	var p := global_transform * Vector3(-exit_offset, 0.0, 0.0)
+	p.y = global_position.y + 0.4
+	return p
+
+
 func get_gear() -> int:
 	return current_gear
+
 
 func get_rpm() -> float:
 	return engine_rpm
 
+
 func get_speed_kmh() -> float:
 	return linear_velocity.length() * 3.6
 
+
 func is_drifting() -> bool:
-	return input_handler.is_action_pressed("sprint") and linear_velocity.length() > max_speed * 0.4
+	return input_handler != null and input_handler.is_action_pressed("handbrake") \
+		and linear_velocity.length() > max_speed * 0.4

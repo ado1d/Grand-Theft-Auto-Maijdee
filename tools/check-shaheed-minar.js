@@ -63,7 +63,7 @@ for (const f of ['scenes/vehicle/car_body.tscn', 'scenes/vehicle/truck.tscn', 's
 }
 if (fs.existsSync('scenes/vehicle/car.tscn')) {
   const car = fs.readFileSync('scenes/vehicle/car.tscn', 'utf8');
-  if (!/car_body\.tscn/.test(car)) fail('car.tscn: drivable car must use the detailed car_body model');
+  if (!/car_shell\.tscn|car_body\.tscn/.test(car)) fail('car.tscn: drivable car must use the detailed car shell/body model');
   if (!/VehicleBody3D/.test(car)) fail('car.tscn: drivable car physics body missing');
 }
 if (fs.existsSync('scenes/vehicle/truck.tscn')) {

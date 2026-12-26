@@ -224,26 +224,41 @@ func _on_enter_exit_vehicle() -> void:
 	else:
 		_enter_vehicle()
 
+func _find_nearest_vehicle() -> Node3D:
+	# Pick the closest drivable vehicle (group "vehicles") the player can reach.
+	var best: Node3D = null
+	var best_dist := 999.0
+	for node in get_tree().get_nodes_in_group("vehicles"):
+		if not (node is Node3D):
+			continue
+		var reach := 3.5
+		if node.has_method("get_enter_radius"):
+			reach = node.get_enter_radius()
+		var d := global_position.distance_to(node.global_position)
+		if d < reach and d < best_dist:
+			best_dist = d
+			best = node
+	return best
+
+
 func _enter_vehicle() -> void:
-	var space_state = get_world_3d().direct_space_state
-	var from = global_position
-	var to = from + Vector3(0, -2, 0)
-	var query = PhysicsRayQueryParameters3D.create(from, to)
-	query.collision_mask = 4  # Vehicle layer
-	var result = space_state.intersect_ray(query)
-	
-	if result.has("collider"):
-		current_vehicle = result.collider
-		if current_vehicle.has_method("enter_vehicle"):
-			current_vehicle.enter_vehicle(self)
-		if anim_sync:
-			anim_sync.travel("VehicleEnter")
-		# Follow the vehicle with the camera while driving.
-		if camera and camera.has_method("set_target"):
-			camera.set_target(current_vehicle)
-		if camera and camera.has_method("add_shake"):
-			camera.add_shake(0.3, 0.4)
-		visible = false
+	var nearest := _find_nearest_vehicle()
+	if nearest == null:
+		return
+	current_vehicle = nearest
+	if current_vehicle.has_method("enter_vehicle"):
+		current_vehicle.enter_vehicle(self)
+	if anim_sync:
+		anim_sync.travel("VehicleEnter")
+	# Follow the vehicle with the camera while driving.
+	if camera and camera.has_method("set_target"):
+		camera.set_target(current_vehicle)
+	if camera and camera.has_method("add_shake"):
+		camera.add_shake(0.3, 0.4)
+	visible = false
+	# Hide the player's collider too, or it pushes the vehicle around.
+	collision_layer = 0
+	collision_mask = 0
 
 func _exit_vehicle() -> void:
 	var veh := current_vehicle
@@ -251,8 +266,12 @@ func _exit_vehicle() -> void:
 		veh.exit_vehicle(self)
 	current_vehicle = null
 	visible = true
+	collision_layer = 1
+	collision_mask = 1
 	# Step out beside the vehicle instead of leaving the player where he got in.
-	if veh:
+	if veh and veh.has_method("get_exit_position"):
+		global_position = veh.get_exit_position()
+	elif veh:
 		global_position = veh.global_position + Vector3(1.6, 1.0, 0.0)
 	else:
 		global_position = global_position + Vector3(0, 1, 0)

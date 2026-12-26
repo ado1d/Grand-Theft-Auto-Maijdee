@@ -22,6 +22,12 @@ const INPUT_MAP = {
 	
 	# Vehicle entry/exit
 	"enter_exit_vehicle": ["f", "joy_triangle"],
+
+	# Vehicle handbrake (Space in vehicles; jump on foot)
+	"handbrake": ["space", "joy_circle"],
+
+	# Toggle first-person / third-person camera
+	"camera_toggle": ["v", "joy_r3"],
 	
 	# Weapon (Phase 5)
 	"fire": ["mouse_left", "joy_r1"],
@@ -41,6 +47,7 @@ const KEY_NAME_TO_CODE = {
 	"escape": KEY_ESCAPE,
 	"e": KEY_E,
 	"f": KEY_F,
+	"v": KEY_V,
 }
 
 const MOUSE_NAME_TO_BUTTON = {
@@ -96,6 +103,7 @@ func _joy_button_from_name(name: String) -> int:
 		"joy_down": 13,
 		"joy_left": 14,
 		"joy_right": 15,
+		"joy_r3": 9,
 	}
 	return mapping.get(name, -1)
 

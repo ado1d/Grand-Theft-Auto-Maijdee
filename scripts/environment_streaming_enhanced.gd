@@ -9,6 +9,10 @@ class_name EnvironmentStreaming
 @export var unload_distance: float = 300.0
 @export var max_chunks: int = 9  # 3x3 grid around player
 
+## Area reserved for the hand-built Shaheed Minar Road landmark (x, z, w, h).
+## Streamed city chunks must not spawn here or they overlap its buildings/road.
+const LANDMARK_BOX := Rect2(84, -36, 74, 56)
+
 var chunks: Dictionary = {}
 var player_position: Vector3 = Vector3.ZERO
 var _chunk_scenes: Dictionary = {}  # chunk_key -> PackedScene instance
@@ -55,6 +59,16 @@ func _update_chunks() -> void:
 func _load_chunk(chunk_x: int, chunk_z: int) -> void:
 	var key = "%d_%d" % [chunk_x, chunk_z]
 	var origin = Vector3(chunk_x * chunk_size, 0, chunk_z * chunk_size)
+
+	# Leave the Shaheed Minar Road landmark area to its own scene.
+	if Rect2(origin.x, origin.z, chunk_size, chunk_size).intersects(LANDMARK_BOX):
+		chunks[key] = {
+			"origin": origin,
+			"zone": "landmark_reserved",
+			"instance": null,
+			"loaded_at": Time.get_ticks_msec(),
+		}
+		return
 	
 	# Determine zone type based on position (simple heuristic)
 	var zone = _get_zone_type(chunk_x, chunk_z)

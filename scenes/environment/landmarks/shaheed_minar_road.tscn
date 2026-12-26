@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 id="uid://shaheed-minar-road-scene"]
+[gd_scene load_steps=15 format=3 id="uid://shaheed-minar-road-scene"]
 
 [ext_resource type="PackedScene" id="uid://road-wide-scene" path="res://scenes/environment/road_network/road_wide.tscn"]
 [ext_resource type="PackedScene" id="uid://academic-building-scene" path="res://scenes/environment/landmarks/academic_building.tscn"]
@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" id="uid://rickshaw-scene" path="res://scenes/vehicle/rickshaw.tscn"]
 [ext_resource type="PackedScene" id="uid://npc-scene" path="res://scenes/npc/npc.tscn"]
 [ext_resource type="PackedScene" id="uid://car-body-scene" path="res://scenes/vehicle/car_body.tscn"]
+[ext_resource type="PackedScene" id="uid://car-drive-scene" path="res://scenes/vehicle/car.tscn"]
+[ext_resource type="PackedScene" id="uid://motorcycle-drive-scene" path="res://scenes/vehicle/motorcycle.tscn"]
 [ext_resource type="StandardMaterial3D" id="grass_material" path="res://assets/materials/grass.tres"]
 
 [sub_resource type="BoxMesh" id="compound_ground_mesh"]
@@ -128,25 +130,36 @@ position = Vector3(-4, 5.2, 11.3)
 position = Vector3(12, 5.2, 11.3)
 
 [node name="Truck1" parent="." instance=ExtResource("uid://truck-scene")]
-position = Vector3(-10, 0, 1.6)
+position = Vector3(-10, 0.05, 1.6)
+rotation = Vector3(0, -1.5708, 0)
 
 [node name="Truck2" parent="." instance=ExtResource("uid://truck-scene")]
-position = Vector3(12, 0, -1.6)
-rotation = Vector3(0, 3.14159, 0)
+position = Vector3(12, 0.05, -1.6)
+rotation = Vector3(0, 1.5708, 0)
 
 [node name="Truck3" parent="." instance=ExtResource("uid://truck-scene")]
-position = Vector3(-24, 0, 4.2)
+position = Vector3(-24, 0.05, 4.2)
+rotation = Vector3(0, -1.5708, 0)
 
 [node name="Rickshaw1" parent="." instance=ExtResource("uid://rickshaw-scene")]
-position = Vector3(2, 0, 3.4)
+position = Vector3(2, 0.05, 3.4)
+rotation = Vector3(0, 1.5708, 0)
 
 [node name="Rickshaw2" parent="." instance=ExtResource("uid://rickshaw-scene")]
-position = Vector3(6, 0, 3.2)
-rotation = Vector3(0, 0.35, 0)
+position = Vector3(6, 0.05, 3.2)
+rotation = Vector3(0, 1.9208, 0)
 
 [node name="Rickshaw3" parent="." instance=ExtResource("uid://rickshaw-scene")]
-position = Vector3(-3, 0, 2.8)
-rotation = Vector3(0, -0.3, 0)
+position = Vector3(-3, 0.05, 2.8)
+rotation = Vector3(0, 1.2708, 0)
+
+[node name="DriveCar" parent="." instance=ExtResource("uid://car-drive-scene")]
+position = Vector3(4.2, 0.1, 5.6)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="DriveMotorcycle" parent="." instance=ExtResource("uid://motorcycle-drive-scene")]
+position = Vector3(-1.5, 0.1, 5.6)
+rotation = Vector3(0, 1.5708, 0)
 
 [node name="Pedestrian1" parent="." instance=ExtResource("uid://npc-scene")]
 position = Vector3(-8, 0, 9.0)
