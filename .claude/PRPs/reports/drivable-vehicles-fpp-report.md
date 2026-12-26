@@ -44,3 +44,18 @@
 - `assets/materials/glass_clear.tres`
 - `tools/test_driving.gd`, `tools/check-driving-feature.js`, `tools/check-vehicle-wheels.js`
 - `tools/capture_game.gd`, landmark README
+
+## Follow-up fixes (chase camera direction, human model, FPP clarity, smoothness)
+
+- **Chase camera** was placed in FRONT of the vehicle (yaw sign error) so driving
+  looked backward. Fixed `behind_yaw = atan2(fwd.x, -fwd.z)` in TPP; FPP now snaps
+  its yaw to the vehicle's forward heading on toggle.
+- **Human model** changed because `_apply_player_visibility()` re-enabled the
+  procedural `Visuals` fallback; now only the GLB `Model` is toggled.
+- **FPP clarity**: car camera anchor raised to the windshield line; `glass_clear`
+  is unshaded and near-clear; enclosed vehicles hide their outer `Shell` in FPP
+  (the CNG keeps its shell for the interior).
+- **Smoothness**: stiffer suspension with more damping (44 / 0.55 / 0.9, travel 0.2)
+  and a smoothed follow point for the chase camera.
+- Regression test: `tools/test_chase_camera.gd` (TPP behind/looking forward, FPP
+  anchor + forward, Visuals stays hidden).

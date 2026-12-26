@@ -25,10 +25,10 @@ class_name VehiclePhysics
 @export var idle_rpm: float = 800.0
 
 # Suspension (per wheel; values follow Godot's documented ranges)
-@export var suspension_stiffness: float = 35.0
-@export var damping_compression: float = 0.3
-@export var damping_relaxation: float = 0.5
-@export var suspension_travel: float = 0.3
+@export var suspension_stiffness: float = 44.0
+@export var damping_compression: float = 0.55
+@export var damping_relaxation: float = 0.9
+@export var suspension_travel: float = 0.2
 @export var wheel_radius: float = 0.35
 
 # Visual

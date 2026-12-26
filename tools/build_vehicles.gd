@@ -361,7 +361,7 @@ func _build_drivables() -> void:
 	_build_root("Car", "res://scenes/vehicle/car.tscn",
 		"res://scenes/vehicle/car_shell.tscn", 0.0,
 		Vector3(1.86, 1.3, 4.2), Vector3(0, 0.9, 0),
-		Vector3(0, 1.26, 0.5), 7.0,
+		Vector3(0, 1.44, 0.42), 7.0,
 		[
 			{"name": "WheelFL", "pos": Vector3(-0.86, 0.35, 1.3), "r": 0.35, "w": 0.22, "steer": true, "drive": false},
 			{"name": "WheelFR", "pos": Vector3(0.86, 0.35, 1.3), "r": 0.35, "w": 0.22, "steer": true, "drive": false},

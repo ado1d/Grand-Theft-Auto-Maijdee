@@ -35,6 +35,8 @@ var current_fov: float = 75.0
 ## First-person mode (on foot and inside vehicles).
 var first_person: bool = false
 var _tpp_distance: float = 5.0
+var _follow_pos: Vector3 = Vector3.ZERO
+var _has_follow_pos: bool = false
 
 var input_handler: InputHandler = null
 
@@ -123,9 +125,9 @@ func _update_third_person(delta: float) -> void:
 	# and pulls back to the vehicle's preferred distance.
 	if target.is_in_group("vehicles"):
 		var fwd: Vector3 = target.global_transform.basis.z
-		var behind_yaw := rad_to_deg(atan2(-fwd.x, fwd.z))
-		current_yaw = rad_to_deg(lerp_angle(deg_to_rad(current_yaw), deg_to_rad(behind_yaw), clampf(2.4 * delta, 0.0, 1.0)))
-		current_pitch = lerp(current_pitch, 18.0, clampf(0.8 * delta, 0.0, 1.0))
+		var behind_yaw := rad_to_deg(atan2(fwd.x, -fwd.z))
+		current_yaw = rad_to_deg(lerp_angle(deg_to_rad(current_yaw), deg_to_rad(behind_yaw), clampf(3.2 * delta, 0.0, 1.0)))
+		current_pitch = lerp(current_pitch, 18.0, clampf(0.9 * delta, 0.0, 1.0))
 		if target.has_method("get_camera_distance"):
 			desired_distance = target.get_camera_distance()
 	else:
@@ -138,7 +140,12 @@ func _update_third_person(delta: float) -> void:
 		-cos(deg_to_rad(current_yaw)) * cos(deg_to_rad(pitch_deg))
 	)
 
-	var pivot := target.global_position + Vector3(0, height_offset, 0)
+	# Smooth the follow point so suspension bob does not shake the camera.
+	if not _has_follow_pos:
+		_follow_pos = target.global_position
+		_has_follow_pos = true
+	_follow_pos = _follow_pos.lerp(target.global_position, clampf(9.0 * delta, 0.0, 1.0))
+	var pivot := _follow_pos + Vector3(0, height_offset, 0)
 	var desired_position = pivot - direction * current_distance
 
 	# Collision check so the camera does not clip into walls.
@@ -183,19 +190,40 @@ func toggle_view() -> void:
 	first_person = not first_person
 	if first_person:
 		current_pitch = 0.0  # start level, looking straight ahead
+		# FPP yaw convention is the opposite of the third-person orbit yaw;
+		# snap to the vehicle's forward direction so the view is never backwards.
+		if target and target.has_method("get_camera_anchor"):
+			var fwd0: Vector3 = target.global_transform.basis.z
+			current_yaw = -rad_to_deg(atan2(fwd0.x, fwd0.z))
 	else:
 		current_pitch = clamp(current_pitch, 10.0, 80.0)
 		if current_pitch < 12.0:
 			current_pitch = 22.0
 	_apply_player_visibility()
+	_set_vehicle_shell_for_view()
+
+func _set_vehicle_shell_for_view() -> void:
+	# Clear FPP: hide the outer shell of enclosed vehicles so nothing blocks the
+	# view; the CNG keeps its shell because it has a real interior.
+	for child in get_tree().get_nodes_in_group("vehicles"):
+		var shell := child.get_node_or_null("Shell") as Node3D
+		if shell == null:
+			continue
+		var is_target := (child == target)
+		var keep_shell := true
+		if first_person and is_target:
+			keep_shell = (child.get("vehicle_type") == "rickshaw")
+		shell.visible = keep_shell
+
 
 func _apply_player_visibility() -> void:
 	if target == null or not (target is PlayerController):
 		return
-	for child_name in ["Model", "Visuals"]:
-		var n := target.get_node_or_null(child_name) as Node3D
-		if n:
-			n.visible = not first_person
+	# Only the real GLB model is toggled; the procedural "Visuals" fallback is
+	# permanently hidden by GltfCharacter and must never be re-enabled.
+	var model := target.get_node_or_null("Model") as Node3D
+	if model:
+		model.visible = not first_person
 
 func _update_shake(delta: float) -> void:
 	if shake_timer > 0.0:
@@ -219,11 +247,16 @@ func add_shake(intensity: float, duration: float) -> void:
 
 func set_target(new_target: Node3D) -> void:
 	target = new_target
+	_has_follow_pos = false
 	_apply_player_visibility()
+	_set_vehicle_shell_for_view()
 	if new_target and new_target.is_in_group("vehicles"):
-		# Snap the camera behind the vehicle when getting in.
+		# Snap the camera behind the vehicle (TPP) or facing forward (FPP).
 		var fwd: Vector3 = new_target.global_transform.basis.z
-		current_yaw = rad_to_deg(atan2(-fwd.x, fwd.z))
+		if first_person:
+			current_yaw = -rad_to_deg(atan2(fwd.x, fwd.z))
+		else:
+			current_yaw = rad_to_deg(atan2(fwd.x, -fwd.z))
 		current_pitch = 18.0
 		if not first_person:
 			desired_distance = max_distance

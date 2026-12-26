@@ -26,6 +26,15 @@ func _snap(name: String) -> void:
 	print("saved ", name)
 
 
+func _key(code: int, pressed: bool) -> void:
+	var ev := InputEventKey.new()
+	ev.physical_keycode = code
+	ev.keycode = code
+	ev.pressed = pressed
+	Input.parse_input_event(ev)
+	Input.flush_buffered_events()
+
+
 func _teleport(pos: Vector3) -> void:
 	if _player:
 		_player.global_position = pos
@@ -49,7 +58,11 @@ func _process(_delta: float) -> bool:
 			_teleport(Vector3(124.2, 1.2, 7.0))
 		if _stage_frames == 8:
 			_player.call("_enter_vehicle")
-		if _stage_frames >= 70:
+		if _stage_frames == 16:
+			_key(KEY_W, true)
+		if _stage_frames == 50:
+			_key(KEY_W, false)
+		if _stage_frames >= 75:
 			_snap("game_drive_car_tpp")
 			_stage = 2
 			_stage_frames = 0
@@ -59,12 +72,6 @@ func _process(_delta: float) -> bool:
 		if _stage_frames == 2:
 			_camera.call("toggle_view")
 		if _stage_frames >= 40:
-			if _camera.has_method("get_camera_anchor"):
-				pass
-			var veh = _player.current_vehicle if _player and "current_vehicle" in _player else null
-			print("DBG fpp cam pos=", _camera.global_position, " rot=", _camera.global_rotation_degrees, " veh=", veh)
-			if veh:
-				print("DBG anchor=", veh.get_camera_anchor().origin, " veh_pos=", veh.global_position, " veh_rot=", veh.global_rotation_degrees, " yaw=", _camera.get("current_yaw"), " pitch=", _camera.get("current_pitch"))
 			_snap("game_drive_car_fpp")
 			_stage = 3
 			_stage_frames = 0
