@@ -203,17 +203,17 @@ func toggle_view() -> void:
 	_set_vehicle_shell_for_view()
 
 func _set_vehicle_shell_for_view() -> void:
-	# Clear FPP: hide the outer shell of enclosed vehicles so nothing blocks the
-	# view; the CNG keeps its shell because it has a real interior.
+	# In FPP hide the outer shell of enclosed vehicles so the cockpit view is
+	# clear (the steering wheel lives on the vehicle root and stays visible).
+	# The CNG keeps its shell because it has a real interior.
 	for child in get_tree().get_nodes_in_group("vehicles"):
 		var shell := child.get_node_or_null("Shell") as Node3D
 		if shell == null:
 			continue
-		var is_target := (child == target)
-		var keep_shell := true
-		if first_person and is_target:
-			keep_shell = (child.get("vehicle_type") == "rickshaw")
-		shell.visible = keep_shell
+		var keep := true
+		if first_person and child == target:
+			keep = (child.get("vehicle_type") == "rickshaw")
+		shell.visible = keep
 
 
 func _apply_player_visibility() -> void:

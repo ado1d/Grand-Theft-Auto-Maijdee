@@ -9,9 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="uid://player-scene"]
 [ext_resource type="PackedScene" path="res://scenes/environment/street.tscn" id="uid://street-scene"]
 [ext_resource type="PackedScene" path="res://scenes/environment/world_environment.tscn" id="uid://world-environment-scene"]
+[ext_resource type="Material" path="res://assets/materials/mud.tres" id="uid://world-floor-material"]
 [ext_resource type="Script" uid="uid://4cqulc4xnxk3" path="res://scripts/world_time.gd" id="uid://world-time-script"]
-
-[ext_resource type="StandardMaterial3D" path="res://assets/materials/mud.tres" id="uid://world-floor-material"]
 
 [sub_resource type="BoxMesh" id="world_floor_mesh"]
 size = Vector3(400, 1, 400)
@@ -45,21 +44,19 @@ script = ExtResource("uid://lod-manager-script")
 [node name="EnvironmentStreaming" type="Node" parent="." unique_id=277219645]
 script = ExtResource("uid://environment-streaming-script")
 
-[node name="WorldFloor" type="StaticBody3D" parent="."]
-collision_layer = 1
-collision_mask = 1
+[node name="WorldFloor" type="StaticBody3D" parent="." unique_id=98718661]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldFloor"]
-mesh = SubResource("world_floor_mesh")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldFloor" unique_id=2035048843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, 0)
 material_override = ExtResource("uid://world-floor-material")
-position = Vector3(0, -0.55, 0)
+mesh = SubResource("world_floor_mesh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldFloor"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldFloor" unique_id=1733068684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, 0)
 shape = SubResource("world_floor_shape")
-position = Vector3(0, -0.55, 0)
 
 [node name="Player" parent="." unique_id=1993982439 instance=ExtResource("uid://player-scene")]
-position = Vector3(0, 1.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 
 [node name="Camera3D" parent="." unique_id=584167616 instance=ExtResource("uid://camera-scene")]
 

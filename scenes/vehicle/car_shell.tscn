@@ -73,28 +73,28 @@ _surfaces = [{
 "vertex_data": PackedByteArray("zcxMvwAAQD9I4QLArkfhvgAAQD9I4QLArkfhvgrXYz9I4QLAzcxMvwAAQD9I4QLArkfhvgrXYz9I4QLAzcxMvwrXYz9I4QLArkfhvgAAQD9SuAbAzcxMvwAAQD9SuAbAzcxMvwrXYz9SuAbArkfhvgAAQD9SuAbAzcxMvwrXYz9SuAbArkfhvgrXYz9SuAbArkfhvgAAQD9I4QLArkfhvgAAQD9SuAbArkfhvgrXYz9SuAbArkfhvgAAQD9I4QLArkfhvgrXYz9SuAbArkfhvgrXYz9I4QLAzcxMvwAAQD9SuAbAzcxMvwAAQD9I4QLAzcxMvwrXYz9I4QLAzcxMvwAAQD9SuAbAzcxMvwrXYz9I4QLAzcxMvwrXYz9SuAbAzcxMvwrXYz9I4QLArkfhvgrXYz9I4QLArkfhvgrXYz9SuAbAzcxMvwrXYz9I4QLArkfhvgrXYz9SuAbAzcxMvwrXYz9SuAbAzcxMvwAAQD9SuAbArkfhvgAAQD9SuAbArkfhvgAAQD9I4QLAzcxMvwAAQD9SuAbArkfhvgAAQD9I4QLAzcxMvwAAQD9I4QLArkfhPgAAQD9I4QLAzcxMPwAAQD9I4QLAzcxMPwrXYz9I4QLArkfhPgAAQD9I4QLAzcxMPwrXYz9I4QLArkfhPgrXYz9I4QLAzcxMPwAAQD9SuAbArkfhPgAAQD9SuAbArkfhPgrXYz9SuAbAzcxMPwAAQD9SuAbArkfhPgrXYz9SuAbAzcxMPwrXYz9SuAbAzcxMPwAAQD9I4QLAzcxMPwAAQD9SuAbAzcxMPwrXYz9SuAbAzcxMPwAAQD9I4QLAzcxMPwrXYz9SuAbAzcxMPwrXYz9I4QLArkfhPgAAQD9SuAbArkfhPgAAQD9I4QLArkfhPgrXYz9I4QLArkfhPgAAQD9SuAbArkfhPgrXYz9I4QLArkfhPgrXYz9SuAbArkfhPgrXYz9I4QLAzcxMPwrXYz9I4QLAzcxMPwrXYz9SuAbArkfhPgrXYz9I4QLAzcxMPwrXYz9SuAbArkfhPgrXYz9SuAbArkfhPgAAQD9SuAbAzcxMPwAAQD9SuAbAzcxMPwAAQD9I4QLArkfhPgAAQD9SuAbAzcxMPwAAQD9I4QLArkfhPgAAQD9I4QLA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
 }]
 
-[node name="CarShell" type="Node3D" unique_id=435949230]
+[node name="CarShell" type="Node3D" unique_id=2068904341]
 
-[node name="Paint White" type="MeshInstance3D" parent="." unique_id=1287991446]
+[node name="Paint White" type="MeshInstance3D" parent="." unique_id=837243066]
 material_override = ExtResource("1_kmk8o")
 mesh = SubResource("ArrayMesh_025kc")
 
-[node name="Glass Clear" type="MeshInstance3D" parent="." unique_id=117572188]
+[node name="Glass Clear" type="MeshInstance3D" parent="." unique_id=1919349276]
 material_override = ExtResource("2_qnv0w")
 mesh = SubResource("ArrayMesh_0yt2c")
 
-[node name="Dark" type="MeshInstance3D" parent="." unique_id=1474802164]
+[node name="Dark" type="MeshInstance3D" parent="." unique_id=1844095176]
 material_override = ExtResource("3_xahhl")
 mesh = SubResource("ArrayMesh_pm2ml")
 
-[node name="Chrome" type="MeshInstance3D" parent="." unique_id=946285930]
+[node name="Chrome" type="MeshInstance3D" parent="." unique_id=1974941053]
 material_override = ExtResource("4_v5cg6")
 mesh = SubResource("ArrayMesh_mi1d1")
 
-[node name="Head" type="MeshInstance3D" parent="." unique_id=2053712478]
+[node name="Head" type="MeshInstance3D" parent="." unique_id=622800986]
 material_override = ExtResource("5_lwfac")
 mesh = SubResource("ArrayMesh_0v5tk")
 
-[node name="Tail" type="MeshInstance3D" parent="." unique_id=2070023346]
+[node name="Tail" type="MeshInstance3D" parent="." unique_id=555300541]
 material_override = ExtResource("6_bpv6f")
 mesh = SubResource("ArrayMesh_3q41a")

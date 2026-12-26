@@ -42,6 +42,15 @@ if (!/collision_layer = 0/.test(p)) fail('player: collider must be disabled whil
 if (!/get_exit_position/.test(p)) fail('player: must use the vehicle exit position');
 if (!/collision_layer = 1/.test(p)) fail('player: collider must be restored after exiting');
 
+// Steering wheel / handlebar for FPP instruments
+const carTscn = read('scenes/vehicle/car.tscn');
+if (!/\[node name="SteeringWheel"/.test(carTscn)) fail('car.tscn: missing SteeringWheel for FPP');
+if (!/SteeringWheelSpin/.test(carTscn)) fail('car.tscn: missing steering wheel spin node');
+const rickTscn = read('scenes/vehicle/rickshaw.tscn');
+if (!/\[node name="Handlebar"/.test(rickTscn)) fail('rickshaw.tscn: missing Handlebar for FPP');
+const truckTscn = read('scenes/vehicle/truck.tscn');
+if (!/\[node name="SteeringWheel"/.test(truckTscn)) fail('truck.tscn: missing SteeringWheel for FPP');
+
 // Landmark has drivable car + motorcycle
 const lm = read('scenes/environment/landmarks/shaheed_minar_road.tscn');
 if (!/scenes\/vehicle\/car\.tscn/.test(lm)) fail('landmark: missing drivable car instance');

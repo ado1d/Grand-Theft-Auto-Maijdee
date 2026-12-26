@@ -92,39 +92,39 @@ bottom_radius = 0.1856
 height = 0.19
 radial_segments = 16
 
-[node name="Motorcycle" type="VehicleBody3D" unique_id=888657818 groups=["vehicles"]]
+[node name="Motorcycle" type="VehicleBody3D" unique_id=981195416 groups=["vehicles"]]
 collision_layer = 4
 mass = 180.0
 script = ExtResource("1_8iw1m")
 
 vehicle_type = "motorcycle"
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1908809206]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=781232023]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 shape = SubResource("BoxShape3D_7kgv0")
 
-[node name="Shell" type="Node3D" parent="." unique_id=2074824517 instance=ExtResource("2_wdgxe")]
+[node name="Shell" type="Node3D" parent="." unique_id=1598285139 instance=ExtResource("2_wdgxe")]
 
-[node name="Paint Blue" type="MeshInstance3D" parent="Shell" unique_id=1350620835]
+[node name="Paint Blue" type="MeshInstance3D" parent="Shell" unique_id=175552780]
 material_override = ExtResource("3_ntj5a")
 mesh = SubResource("ArrayMesh_56dpy")
 
-[node name="Dark" type="MeshInstance3D" parent="Shell" unique_id=1889507740]
+[node name="Dark" type="MeshInstance3D" parent="Shell" unique_id=5295299]
 material_override = ExtResource("4_aaeri")
 mesh = SubResource("ArrayMesh_e4qnh")
 
-[node name="Chrome" type="MeshInstance3D" parent="Shell" unique_id=669065401]
+[node name="Chrome" type="MeshInstance3D" parent="Shell" unique_id=836056146]
 material_override = ExtResource("5_j1jxw")
 mesh = SubResource("ArrayMesh_lvkc6")
 
-[node name="Head" type="MeshInstance3D" parent="Shell" unique_id=1424184814]
+[node name="Head" type="MeshInstance3D" parent="Shell" unique_id=888793680]
 material_override = ExtResource("6_txt21")
 mesh = SubResource("ArrayMesh_2c6et")
 
-[node name="Tail" type="MeshInstance3D" parent="Shell" unique_id=1151735869]
+[node name="Tail" type="MeshInstance3D" parent="Shell" unique_id=182974]
 material_override = ExtResource("7_b1u02")
 mesh = SubResource("ArrayMesh_qohxh")
 
-[node name="WheelF" type="VehicleWheel3D" parent="." unique_id=423571147]
+[node name="WheelF" type="VehicleWheel3D" parent="." unique_id=994959966]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0.78)
 use_as_steering = true
 wheel_radius = 0.32
@@ -133,19 +133,19 @@ suspension_stiffness = 34.0
 damping_compression = 0.35
 damping_relaxation = 0.55
 
-[node name="Mesh" type="Node3D" parent="WheelF" unique_id=1303036624]
+[node name="Mesh" type="Node3D" parent="WheelF" unique_id=155893684]
 
-[node name="Tire" type="MeshInstance3D" parent="WheelF/Mesh" unique_id=495846129]
+[node name="Tire" type="MeshInstance3D" parent="WheelF/Mesh" unique_id=1457932053]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 material_override = ExtResource("8_8onbb")
 mesh = SubResource("CylinderMesh_cod5f")
 
-[node name="Hub" type="MeshInstance3D" parent="WheelF/Mesh" unique_id=80439087]
+[node name="Hub" type="MeshInstance3D" parent="WheelF/Mesh" unique_id=1185077349]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 material_override = ExtResource("9_esnqf")
 mesh = SubResource("CylinderMesh_1by2o")
 
-[node name="WheelR" type="VehicleWheel3D" parent="." unique_id=1310944036]
+[node name="WheelR" type="VehicleWheel3D" parent="." unique_id=567554408]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, -0.72)
 use_as_traction = true
 wheel_radius = 0.32
@@ -154,20 +154,20 @@ suspension_stiffness = 34.0
 damping_compression = 0.35
 damping_relaxation = 0.55
 
-[node name="Mesh" type="Node3D" parent="WheelR" unique_id=1463229934]
+[node name="Mesh" type="Node3D" parent="WheelR" unique_id=690480755]
 
-[node name="Tire" type="MeshInstance3D" parent="WheelR/Mesh" unique_id=17837172]
+[node name="Tire" type="MeshInstance3D" parent="WheelR/Mesh" unique_id=287848768]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 material_override = ExtResource("8_8onbb")
 mesh = SubResource("CylinderMesh_8ch5y")
 
-[node name="Hub" type="MeshInstance3D" parent="WheelR/Mesh" unique_id=2136054573]
+[node name="Hub" type="MeshInstance3D" parent="WheelR/Mesh" unique_id=1566458068]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 material_override = ExtResource("9_esnqf")
 mesh = SubResource("CylinderMesh_m0uhe")
 
-[node name="CameraAnchor" type="Marker3D" parent="." unique_id=202247818]
+[node name="CameraAnchor" type="Marker3D" parent="." unique_id=968394844]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.05)
 
-[node name="CameraDistance" type="Marker3D" parent="." unique_id=325869102]
+[node name="CameraDistance" type="Marker3D" parent="." unique_id=1662713302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 0)

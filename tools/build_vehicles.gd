@@ -361,7 +361,7 @@ func _build_drivables() -> void:
 	_build_root("Car", "res://scenes/vehicle/car.tscn",
 		"res://scenes/vehicle/car_shell.tscn", 0.0,
 		Vector3(1.86, 1.3, 4.2), Vector3(0, 0.9, 0),
-		Vector3(0, 1.44, 0.42), 7.0,
+		Vector3(-0.36, 1.42, 0.02), 7.0,
 		[
 			{"name": "WheelFL", "pos": Vector3(-0.86, 0.35, 1.3), "r": 0.35, "w": 0.22, "steer": true, "drive": false},
 			{"name": "WheelFR", "pos": Vector3(0.86, 0.35, 1.3), "r": 0.35, "w": 0.22, "steer": true, "drive": false},
@@ -373,7 +373,7 @@ func _build_drivables() -> void:
 	_build_root("Truck", "res://scenes/vehicle/truck.tscn",
 		"res://scenes/vehicle/truck_shell.tscn", PI * 0.5,
 		Vector3(2.5, 3.2, 7.4), Vector3(0, 1.65, 0),
-		Vector3(0, 2.15, 2.0), 10.5,
+		Vector3(-0.4, 2.2, 2.15), 10.5,
 		[
 			{"name": "WheelFL", "pos": Vector3(-1.02, 0.52, 2.55), "r": 0.52, "w": 0.3, "steer": true, "drive": false},
 			{"name": "WheelFR", "pos": Vector3(1.02, 0.52, 2.55), "r": 0.52, "w": 0.3, "steer": true, "drive": false},
@@ -403,6 +403,65 @@ func _build_drivables() -> void:
 			{"name": "WheelF", "pos": Vector3(0, 0.32, 0.78), "r": 0.32, "w": 0.14, "steer": true, "drive": false},
 			{"name": "WheelR", "pos": Vector3(0, 0.32, -0.72), "r": 0.32, "w": 0.16, "steer": false, "drive": true},
 		], 180.0)
+
+
+func _add_steering_wheel(parent: Node3D, pos: Vector3, radius: float) -> void:
+	var tilt := Node3D.new()
+	tilt.name = "SteeringWheel"
+	tilt.position = pos
+	tilt.rotation.x = -1.15
+	parent.add_child(tilt)
+	var spin := Node3D.new()
+	spin.name = "SteeringWheelSpin"
+	tilt.add_child(spin)
+
+	var torus := TorusMesh.new()
+	torus.inner_radius = radius * 0.84
+	torus.outer_radius = radius
+	torus.rings = 20
+	torus.ring_segments = 8
+	var rim := MeshInstance3D.new()
+	rim.name = "Rim"
+	rim.mesh = torus
+	rim.material_override = mats["dark"]
+	spin.add_child(rim)
+
+	# Three spokes + hub.
+	for i in 3:
+		var spoke := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(radius * 0.9, radius * 0.12, radius * 0.1)
+		spoke.mesh = bm
+		spoke.material_override = mats["dark"]
+		var ang := TAU * float(i) / 3.0
+		spoke.position = Vector3(cos(ang) * radius * 0.5, 0, -sin(ang) * radius * 0.5)
+		spoke.rotation.y = ang
+		spoke.name = "Spoke%d" % i
+		spin.add_child(spoke)
+	var hub := _cyl_node(spin, "Hub", radius * 0.28, 0.05, Vector3.ZERO, Vector3.ZERO, "chrome")
+
+
+func _add_handlebar(parent: Node3D, pos: Vector3) -> void:
+	var pivot := Node3D.new()
+	pivot.name = "Handlebar"
+	pivot.position = pos
+	parent.add_child(pivot)
+	var bar := BoxMesh.new()
+	bar.size = Vector3(0.72, 0.05, 0.05)
+	var mi := MeshInstance3D.new()
+	mi.name = "Bar"
+	mi.mesh = bar
+	mi.material_override = mats["chrome"]
+	pivot.add_child(mi)
+	for side in [-1.0, 1.0]:
+		var grip := MeshInstance3D.new()
+		var gm := BoxMesh.new()
+		gm.size = Vector3(0.14, 0.06, 0.07)
+		grip.mesh = gm
+		grip.material_override = mats["dark"]
+		grip.position = Vector3(side * 0.3, 0, 0)
+		grip.name = "Grip" + ("L" if side < 0 else "R")
+		pivot.add_child(grip)
 
 
 func _build_root(node_name: String, path: String, shell_path: String, shell_rot_y: float,
@@ -461,6 +520,13 @@ func _build_root(node_name: String, path: String, shell_path: String, shell_rot_
 	dist.name = "CameraDistance"
 	dist.position = Vector3(cam_distance, 0, 0)
 	_root.add_child(dist)
+
+	if node_name == "Car":
+		_add_steering_wheel(_root, Vector3(-0.36, 1.08, 0.58), 0.18)
+	elif node_name == "Truck":
+		_add_steering_wheel(_root, Vector3(-0.4, 2.02, 2.62), 0.26)
+	elif node_name == "Rickshaw":
+		_add_handlebar(_root, Vector3(0, 1.42, 0.62))
 
 	_save(path)
 	_write_vehicle_type(path, _type_for(node_name))

@@ -59,3 +59,19 @@
   and a smoothed follow point for the chase camera.
 - Regression test: `tools/test_chase_camera.gd` (TPP behind/looking forward, FPP
   anchor + forward, Visuals stays hidden).
+
+## Follow-up 2: steering feel, cockpit FPP, realistic handling
+
+- Handling: smoother pedal pressure (brake lerps to target instead of snapping),
+  faster steering rates (car 170°/s, return 330°/s), stronger speed-sensitive
+  steering reduction, extra reverse steering angle, per-wheel tyre grip
+  (`wheel_friction_slip` 8, handbrake drops rear grip to 2.2 for drift),
+  low rolling friction.
+- FPP cockpit: added `SteeringWheel` (torus rim + 3 spokes + hub, driver side)
+  to the car and truck roots and a rotating `Handlebar` to the CNG; the wheel
+  turns with steering input (`SteeringWheelSpin.rotation.y`). Car/truck anchors
+  moved to the driver's seat; enclosed vehicle shells are hidden in FPP (visible
+  wheel stays), CNG keeps its interior shell.
+- Verified with `tools/test_driving.gd`, `tools/test_chase_camera.gd`,
+  `tools/check-driving-feature.js` (now checks steering wheel/handlebar) and
+  in-game TPP/FPP captures.

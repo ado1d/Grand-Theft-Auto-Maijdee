@@ -60,6 +60,10 @@ var exit_offset: float = 1.9
 
 var wheel_nodes: Array = []
 var wheel_spin: float = 0.0
+var steering_wheel: Node3D = null
+var handlebar: Node3D = null
+var _brake_target: float = 0.0
+var _grip_base: float = 8.0
 
 
 func _ready() -> void:
@@ -67,9 +71,12 @@ func _ready() -> void:
 	_resolve_vehicle_type()
 	_get_wheel_nodes()
 	_configure_vehicle()
+	steering_wheel = get_node_or_null("SteeringWheel/SteeringWheelSpin") as Node3D
+	handlebar = get_node_or_null("Handlebar") as Node3D
 	engine_force = 0.0
 	steering = 0.0
 	brake = 8.0
+	_brake_target = 8.0
 
 
 func _resolve_vehicle_type() -> void:
@@ -96,7 +103,8 @@ func _configure_vehicle() -> void:
 			brake_strength = 32.0
 			reverse_max = 6.0
 			gear_ratios = [2.5, 1.8, 1.3, 1.0, 0.85]
-			steer_rate = 160.0
+			steer_rate = 200.0
+			steer_return_rate = 340.0
 			exit_offset = 1.0
 			target_mass = 180.0
 		"truck":
@@ -106,8 +114,8 @@ func _configure_vehicle() -> void:
 			brake_strength = 58.0
 			reverse_max = 6.0
 			gear_ratios = [4.0, 2.6, 1.7, 1.2, 0.9]
-			steer_rate = 60.0
-			steer_return_rate = 150.0
+			steer_rate = 110.0
+			steer_return_rate = 220.0
 			exit_offset = 2.4
 			target_mass = 4200.0
 		"rickshaw":
@@ -117,7 +125,8 @@ func _configure_vehicle() -> void:
 			brake_strength = 34.0
 			reverse_max = 5.0
 			gear_ratios = [2.2, 1.5, 1.0]
-			steer_rate = 120.0
+			steer_rate = 170.0
+			steer_return_rate = 300.0
 			exit_offset = 1.4
 			target_mass = 380.0
 		_:
@@ -126,7 +135,8 @@ func _configure_vehicle() -> void:
 			steering_lock = 32.0
 			brake_strength = 46.0
 			reverse_max = 10.0
-			steer_rate = 110.0
+			steer_rate = 170.0
+			steer_return_rate = 330.0
 			exit_offset = 1.9
 			target_mass = 1100.0
 	if mass <= 0.0:
@@ -185,42 +195,53 @@ func _physics_process(delta: float) -> void:
 
 	# --- Throttle / brake / reverse (GTA style) ---
 	is_braking = false
+	var desired_brake := 0.0
 	if handbrake:
 		engine_force = lerp(engine_force, 0.0, 10.0 * delta)
-		brake = brake_strength * 1.8
+		desired_brake = brake_strength * 1.8
 		is_braking = true
 	elif throttle > 0.05:
 		if fwd_speed < -0.6:
 			# Rolling backwards: brake first, then accelerate forward.
 			engine_force = lerp(engine_force, 0.0, 10.0 * delta)
-			brake = brake_strength
+			desired_brake = brake_strength
 			is_braking = true
 		elif speed_ratio >= 0.995:
 			engine_force = 0.0
-			brake = 0.0
 		else:
-			engine_force = lerp(engine_force, max_engine_force * throttle, 3.2 * delta)
-			brake = 0.0
+			engine_force = lerp(engine_force, max_engine_force * throttle, 4.5 * delta)
 	elif throttle < -0.05:
 		if fwd_speed > 0.6:
 			# Braking while moving forward.
 			engine_force = lerp(engine_force, 0.0, 12.0 * delta)
-			brake = brake_strength
+			desired_brake = brake_strength
 			is_braking = true
 		elif fwd_speed > -reverse_max:
-			engine_force = lerp(engine_force, -max_engine_force * 0.55, 2.6 * delta)
-			brake = 0.0
+			engine_force = lerp(engine_force, -max_engine_force * 0.55, 2.8 * delta)
 		else:
 			engine_force = 0.0
-			brake = 0.0
 	else:
 		# Engine braking / coasting.
 		engine_force = lerp(engine_force, 0.0, 3.0 * delta)
-		brake = lerp(brake, 2.0, 4.0 * delta)
+		desired_brake = 2.0
+
+	# Smooth pedal pressure (prevents on/off brake jolt).
+	_brake_target = desired_brake
+	brake = lerp(brake, _brake_target, clampf(12.0 * delta, 0.0, 1.0))
+
+	# Handbrake loosens the rear tyres so the tail can step out.
+	for w in wheel_nodes:
+		if w.use_as_steering:
+			w.wheel_friction_slip = _grip_base
+		else:
+			w.wheel_friction_slip = 2.2 if handbrake else _grip_base
 
 	# --- Steering: speed-sensitive, auto-centering ---
-	var speed_factor := clampf(1.0 - speed_ratio * 0.72, 0.28, 1.0)
+	var speed_factor := clampf(1.0 - speed_ratio * 0.78, 0.24, 1.0)
 	var target_steer := steer_input * steering_lock * speed_factor
+	# Reversing: slightly more steering for manoeuvring.
+	if fwd_speed < -0.5:
+		target_steer *= 1.25
 	var rate := steer_rate if absf(steer_input) > 0.05 else steer_return_rate
 	steering = move_toward(steering, target_steer, rate * delta)
 
@@ -287,6 +308,11 @@ func _update_wheel_visuals(delta: float) -> void:
 		if mesh:
 			wheel_spin += wheel.get_rpm() * TAU / 60.0 * delta
 			mesh.rotation.x = wheel_spin
+	# Steering wheel rotates with steering input (visual ratio ~4x).
+	if steering_wheel:
+		steering_wheel.rotation.y = deg_to_rad(steering) * 4.0
+	if handlebar:
+		handlebar.rotation.y = deg_to_rad(steering) * 0.8
 
 
 func enter_vehicle(driver_player: Node3D) -> void:

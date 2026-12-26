@@ -60,7 +60,7 @@ func _process(_delta: float) -> bool:
 			_player.call("_enter_vehicle")
 		if _stage_frames == 16:
 			_key(KEY_W, true)
-		if _stage_frames == 50:
+		if _stage_frames == 34:
 			_key(KEY_W, false)
 		if _stage_frames >= 75:
 			_snap("game_drive_car_tpp")

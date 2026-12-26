@@ -61,24 +61,24 @@ _surfaces = [{
 "vertex_data": PackedByteArray("j8J1vTMzMz+amXm/j8J1PTMzMz+amXm/j8J1PRWuRz+amXm/j8J1vTMzMz+amXm/j8J1PRWuRz+amXm/j8J1vRWuRz+amXm/j8J1PTMzMz8zM4O/j8J1vTMzMz8zM4O/j8J1vRWuRz8zM4O/j8J1PTMzMz8zM4O/j8J1vRWuRz8zM4O/j8J1PRWuRz8zM4O/j8J1PTMzMz+amXm/j8J1PTMzMz8zM4O/j8J1PRWuRz8zM4O/j8J1PTMzMz+amXm/j8J1PRWuRz8zM4O/j8J1PRWuRz+amXm/j8J1vTMzMz8zM4O/j8J1vTMzMz+amXm/j8J1vRWuRz+amXm/j8J1vTMzMz8zM4O/j8J1vRWuRz+amXm/j8J1vRWuRz8zM4O/j8J1vRWuRz+amXm/j8J1PRWuRz+amXm/j8J1PRWuRz8zM4O/j8J1vRWuRz+amXm/j8J1PRWuRz8zM4O/j8J1vRWuRz8zM4O/j8J1vTMzMz8zM4O/j8J1PTMzMz8zM4O/j8J1PTMzMz+amXm/j8J1vTMzMz8zM4O/j8J1PTMzMz+amXm/j8J1vTMzMz+amXm//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
 }]
 
-[node name="MotorcycleShell" type="Node3D" unique_id=2074824517]
+[node name="MotorcycleShell" type="Node3D" unique_id=1598285139]
 
-[node name="Paint Blue" type="MeshInstance3D" parent="." unique_id=1350620835]
+[node name="Paint Blue" type="MeshInstance3D" parent="." unique_id=175552780]
 material_override = ExtResource("1_6p1lm")
 mesh = SubResource("ArrayMesh_56dpy")
 
-[node name="Dark" type="MeshInstance3D" parent="." unique_id=1889507740]
+[node name="Dark" type="MeshInstance3D" parent="." unique_id=5295299]
 material_override = ExtResource("2_6njtj")
 mesh = SubResource("ArrayMesh_e4qnh")
 
-[node name="Chrome" type="MeshInstance3D" parent="." unique_id=669065401]
+[node name="Chrome" type="MeshInstance3D" parent="." unique_id=836056146]
 material_override = ExtResource("3_gd4yd")
 mesh = SubResource("ArrayMesh_lvkc6")
 
-[node name="Head" type="MeshInstance3D" parent="." unique_id=1424184814]
+[node name="Head" type="MeshInstance3D" parent="." unique_id=888793680]
 material_override = ExtResource("4_uqdvg")
 mesh = SubResource("ArrayMesh_2c6et")
 
-[node name="Tail" type="MeshInstance3D" parent="." unique_id=1151735869]
+[node name="Tail" type="MeshInstance3D" parent="." unique_id=182974]
 material_override = ExtResource("5_8nisa")
 mesh = SubResource("ArrayMesh_qohxh")
