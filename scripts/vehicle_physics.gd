@@ -25,9 +25,9 @@ class_name VehiclePhysics
 @export var idle_rpm: float = 800.0
 
 # Suspension (per wheel; values follow Godot's documented ranges)
-@export var suspension_stiffness: float = 44.0
-@export var damping_compression: float = 0.55
-@export var damping_relaxation: float = 0.9
+@export var suspension_stiffness: float = 22.0
+@export var damping_compression: float = 0.5
+@export var damping_relaxation: float = 0.6
 @export var suspension_travel: float = 0.2
 @export var wheel_radius: float = 0.35
 
@@ -143,7 +143,7 @@ func _configure_vehicle() -> void:
 			target_mass = 380.0
 		_:
 			max_speed = 40.0
-			max_engine_force = 7200.0
+			max_engine_force = 2600.0
 			steering_lock = 32.0
 			brake_strength = 46.0
 			reverse_max = 10.0
@@ -156,12 +156,13 @@ func _configure_vehicle() -> void:
 			target_mass = 1100.0
 	if mass <= 0.0:
 		mass = target_mass
-	# Low centre of mass keeps the vehicle planted through corners.
-	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
-	center_of_mass = Vector3(0.0, com_height, 0.0)
+	# TEMP disable custom CoM
 
 	# Configure wheels from VehicleBody3D children (documented property names)
+	var all_wheel_drive := false
 	for wheel in _get_wheels():
+		if all_wheel_drive:
+			wheel.use_as_traction = true
 		wheel.suspension_stiffness = suspension_stiffness
 		wheel.damping_compression = damping_compression
 		wheel.damping_relaxation = damping_relaxation
@@ -260,7 +261,9 @@ func _physics_process(delta: float) -> void:
 	var v2 := maxf(abs_speed * abs_speed, 0.5)
 	var grip_limited_lock := rad_to_deg(atan(wheel_base * max_lat_accel / v2))
 	var effective_lock := minf(steering_lock, maxf(grip_limited_lock, 2.0))
-	var target_steer := steer_input * effective_lock
+	# Godot's VehicleBody3D turns LEFT for positive steering, while our input
+	# vector uses +X = right (D) and -X = left (A), so negate it.
+	var target_steer := -steer_input * effective_lock
 	# Reversing: slightly more steering for manoeuvring.
 	if fwd_speed < -0.5:
 		target_steer = target_steer * 1.15
@@ -293,7 +296,7 @@ func _keep_upright() -> void:
 	if vehicle_type == "motorcycle":
 		apply_torque(tilt * 9000.0 - roll_pitch * mass * 3.0)
 	else:
-		apply_torque(tilt * mass * 30.0 - roll_pitch * mass * 6.0)
+		apply_torque(tilt * mass * 12.0 - roll_pitch * mass * 3.0)
 
 
 func _update_transmission(_delta: float) -> void:
