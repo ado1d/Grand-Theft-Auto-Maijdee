@@ -80,7 +80,8 @@ func _physics_process(_delta: float) -> bool:
 		2:
 			if _frames == 45:
 				print("A 0.75s: steering = %.1f deg" % _car.steering)
-				if absf(_car.steering) < 3.0:
+				# Steering is grip-limited at speed, so require a small positive angle.
+				if absf(_car.steering) < 1.5:
 					_fail("A did not turn the wheels (steering %.1f)" % _car.steering)
 				_key(KEY_A, false)
 				_key(KEY_W, false)

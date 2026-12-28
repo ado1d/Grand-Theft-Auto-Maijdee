@@ -57,13 +57,16 @@ var steer_rate: float = 110.0   # deg/s when steering
 var steer_return_rate: float = 240.0  # deg/s when centering
 var reverse_max: float = 12.0
 var exit_offset: float = 1.9
+var wheel_base: float = 2.6
+var max_lat_accel: float = 8.0
+var com_height: float = 0.3
 
 var wheel_nodes: Array = []
 var wheel_spin: float = 0.0
 var steering_wheel: Node3D = null
 var handlebar: Node3D = null
 var _brake_target: float = 0.0
-var _grip_base: float = 8.0
+var _grip_base: float = 10.5
 
 
 func _ready() -> void:
@@ -106,6 +109,9 @@ func _configure_vehicle() -> void:
 			steer_rate = 200.0
 			steer_return_rate = 340.0
 			exit_offset = 1.0
+			wheel_base = 1.5
+			max_lat_accel = 5.0
+			com_height = 0.16
 			target_mass = 180.0
 		"truck":
 			max_speed = 20.0
@@ -117,6 +123,9 @@ func _configure_vehicle() -> void:
 			steer_rate = 110.0
 			steer_return_rate = 220.0
 			exit_offset = 2.4
+			wheel_base = 4.5
+			max_lat_accel = 5.0
+			com_height = 0.55
 			target_mass = 4200.0
 		"rickshaw":
 			max_speed = 13.0
@@ -128,6 +137,9 @@ func _configure_vehicle() -> void:
 			steer_rate = 170.0
 			steer_return_rate = 300.0
 			exit_offset = 1.4
+			wheel_base = 1.8
+			max_lat_accel = 6.0
+			com_height = 0.18
 			target_mass = 380.0
 		_:
 			max_speed = 40.0
@@ -138,9 +150,15 @@ func _configure_vehicle() -> void:
 			steer_rate = 170.0
 			steer_return_rate = 330.0
 			exit_offset = 1.9
+			wheel_base = 2.6
+			max_lat_accel = 6.0
+			com_height = 0.12
 			target_mass = 1100.0
 	if mass <= 0.0:
 		mass = target_mass
+	# Low centre of mass keeps the vehicle planted through corners.
+	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
+	center_of_mass = Vector3(0.0, com_height, 0.0)
 
 	# Configure wheels from VehicleBody3D children (documented property names)
 	for wheel in _get_wheels():
@@ -172,7 +190,7 @@ func _physics_process(delta: float) -> void:
 	# Always keep the visible wheels in sync (steer + spin).
 	_update_wheel_visuals(delta)
 
-	_keep_motorcycle_upright()
+	_keep_upright()
 
 	if input_handler == null:
 		return
@@ -236,12 +254,16 @@ func _physics_process(delta: float) -> void:
 		else:
 			w.wheel_friction_slip = 2.2 if handbrake else _grip_base
 
-	# --- Steering: speed-sensitive, auto-centering ---
-	var speed_factor := clampf(1.0 - speed_ratio * 0.78, 0.24, 1.0)
-	var target_steer := steer_input * steering_lock * speed_factor
+	# --- Steering: limited so the requested turn stays within tyre grip ---
+	# Required steer angle for a given lateral acceleration a: atan(wheelbase * a / v^2).
+	# This keeps high-speed steering crisp without ploughing or rolling over.
+	var v2 := maxf(abs_speed * abs_speed, 0.5)
+	var grip_limited_lock := rad_to_deg(atan(wheel_base * max_lat_accel / v2))
+	var effective_lock := minf(steering_lock, maxf(grip_limited_lock, 2.0))
+	var target_steer := steer_input * effective_lock
 	# Reversing: slightly more steering for manoeuvring.
 	if fwd_speed < -0.5:
-		target_steer *= 1.25
+		target_steer = target_steer * 1.15
 	var rate := steer_rate if absf(steer_input) > 0.05 else steer_return_rate
 	steering = move_toward(steering, target_steer, rate * delta)
 
@@ -258,14 +280,20 @@ func _physics_process(delta: float) -> void:
 
 
 func _keep_motorcycle_upright() -> void:
-	if vehicle_type != "motorcycle":
-		return
-	# GTA-style bikes do not fall over: damp roll and gently level the frame.
+	_keep_upright()
+
+
+func _keep_upright() -> void:
+	# Arcade stability: level the body and damp roll/pitch with torques only.
+	# (Writing angular_velocity directly breaks Godot's vehicle steering solver.)
 	var up := global_transform.basis.y
 	var tilt := up.cross(Vector3.UP)
-	apply_torque(tilt * 9000.0)
-	angular_velocity.x *= 0.90
-	angular_velocity.z *= 0.92
+	var av := angular_velocity
+	var roll_pitch := Vector3(av.x, 0.0, av.z)
+	if vehicle_type == "motorcycle":
+		apply_torque(tilt * 9000.0 - roll_pitch * mass * 3.0)
+	else:
+		apply_torque(tilt * mass * 30.0 - roll_pitch * mass * 6.0)
 
 
 func _update_transmission(_delta: float) -> void:
