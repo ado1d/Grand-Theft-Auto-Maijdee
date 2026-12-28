@@ -85,7 +85,7 @@ func _physics_process(_delta: float) -> bool:
 		if _frames == 50:
 			var delta_deg: float = rad_to_deg(angle_difference(_start_yaw, _car.global_rotation.y))
 			var pressed := "A (left)" if _case == 0 else "D (right)"
-			print("%s -> yaw delta %.1f deg, steering %.1f deg, z=%.2f" % [pressed, delta_deg, _car.steering, _car.global_position.z])
+			print("%s -> yaw delta %.1f deg, steering %.1f deg, z=%.2f" % [pressed, delta_deg, rad_to_deg(_car.steering), _car.global_position.z])
 			if _case == 0 and delta_deg < 3.0:
 				_fail("pressing A should turn LEFT (yaw increases), got %.1f" % delta_deg)
 			if _case == 1 and delta_deg > -3.0:

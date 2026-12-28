@@ -67,6 +67,7 @@ var steering_wheel: Node3D = null
 var handlebar: Node3D = null
 var _brake_target: float = 0.0
 var _grip_base: float = 10.5
+var steer_angle_deg: float = 0.0
 
 
 func _ready() -> void:
@@ -78,6 +79,7 @@ func _ready() -> void:
 	handlebar = get_node_or_null("Handlebar") as Node3D
 	engine_force = 0.0
 	steering = 0.0
+	steer_angle_deg = 0.0
 	brake = 8.0
 	_brake_target = 8.0
 
@@ -102,7 +104,7 @@ func _configure_vehicle() -> void:
 		"motorcycle":
 			max_speed = 42.0
 			max_engine_force = 3200.0
-			steering_lock = 36.0
+			steering_lock = 32.0
 			brake_strength = 32.0
 			reverse_max = 6.0
 			gear_ratios = [2.5, 1.8, 1.3, 1.0, 0.85]
@@ -130,7 +132,7 @@ func _configure_vehicle() -> void:
 		"rickshaw":
 			max_speed = 13.0
 			max_engine_force = 2600.0
-			steering_lock = 34.0
+			steering_lock = 30.0
 			brake_strength = 34.0
 			reverse_max = 5.0
 			gear_ratios = [2.2, 1.5, 1.0]
@@ -144,7 +146,7 @@ func _configure_vehicle() -> void:
 		_:
 			max_speed = 40.0
 			max_engine_force = 2600.0
-			steering_lock = 32.0
+			steering_lock = 26.0
 			brake_strength = 46.0
 			reverse_max = 10.0
 			steer_rate = 170.0
@@ -198,7 +200,8 @@ func _physics_process(delta: float) -> void:
 	if driver == null:
 		# Parked: settle to a stop.
 		engine_force = lerp(engine_force, 0.0, 8.0 * delta)
-		steering = lerp(steering, 0.0, 6.0 * delta)
+		steer_angle_deg = lerp(steer_angle_deg, 0.0, 6.0 * delta)
+		steering = deg_to_rad(steer_angle_deg)
 		brake = 10.0
 		return
 
@@ -268,7 +271,9 @@ func _physics_process(delta: float) -> void:
 	if fwd_speed < -0.5:
 		target_steer = target_steer * 1.15
 	var rate := steer_rate if absf(steer_input) > 0.05 else steer_return_rate
-	steering = move_toward(steering, target_steer, rate * delta)
+	# Keep the angle in degrees internally, feed Godot's steering in RADIANS.
+	steer_angle_deg = move_toward(steer_angle_deg, target_steer, rate * delta)
+	steering = deg_to_rad(steer_angle_deg)
 
 	# --- Downforce keeps fast cars planted ---
 	if abs_speed > 1.0:
@@ -333,7 +338,7 @@ func _update_wheel_visuals(delta: float) -> void:
 		var wheel: VehicleWheel3D = wheel_nodes[i]
 		# Visual steering: rotate the wheel anchor on steering axles.
 		if wheel.use_as_steering:
-			wheel.rotation.y = deg_to_rad(steering) * (wheel_turn_factor / 40.0)
+			wheel.rotation.y = deg_to_rad(steer_angle_deg) * (wheel_turn_factor / 40.0)
 		# Spin the wheel mesh from the wheel's angular speed.
 		var mesh := wheel.get_node_or_null("Mesh") as Node3D
 		if mesh:
@@ -341,9 +346,9 @@ func _update_wheel_visuals(delta: float) -> void:
 			mesh.rotation.x = wheel_spin
 	# Steering wheel rotates with steering input (visual ratio ~4x).
 	if steering_wheel:
-		steering_wheel.rotation.y = deg_to_rad(steering) * 4.0
+		steering_wheel.rotation.y = deg_to_rad(steer_angle_deg) * 4.0
 	if handlebar:
-		handlebar.rotation.y = deg_to_rad(steering) * 0.8
+		handlebar.rotation.y = deg_to_rad(steer_angle_deg) * 0.8
 
 
 func enter_vehicle(driver_player: Node3D) -> void:
