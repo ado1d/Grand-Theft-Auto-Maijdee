@@ -151,6 +151,11 @@ func _commit_meshes() -> void:
 func _assign_owner(node: Node, owner: Node) -> void:
 	for c in node.get_children():
 		c.owner = owner
+		# Instanced sub-scenes carry their own children; recursing into them
+		# would serialize duplicates of the shell meshes into the parent scene
+		# and trigger Godot "incoming node's name clashes" load errors.
+		if c.scene_file_path != "":
+			continue
 		_assign_owner(c, owner)
 
 

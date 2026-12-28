@@ -133,48 +133,48 @@ _surfaces = [{
 "vertex_data": PackedByteArray("zcxUwOtR+D97FG4/mZlRwOtR+D97FG4/mZlRwGZmBkB7FG4/zcxUwOtR+D97FG4/mZlRwGZmBkB7FG4/zcxUwGZmBkB7FG4/mZlRwOtR+D97FG6/zcxUwOtR+D97FG6/zcxUwGZmBkB7FG6/mZlRwOtR+D97FG6/zcxUwGZmBkB7FG6/mZlRwGZmBkB7FG6/mZlRwOtR+D97FG4/mZlRwOtR+D97FG6/mZlRwGZmBkB7FG6/mZlRwOtR+D97FG4/mZlRwGZmBkB7FG6/mZlRwGZmBkB7FG4/zcxUwOtR+D97FG6/zcxUwOtR+D97FG4/zcxUwGZmBkB7FG4/zcxUwOtR+D97FG6/zcxUwGZmBkB7FG4/zcxUwGZmBkB7FG6/zcxUwGZmBkB7FG4/mZlRwGZmBkB7FG4/mZlRwGZmBkB7FG6/zcxUwGZmBkB7FG4/mZlRwGZmBkB7FG6/zcxUwGZmBkB7FG6/zcxUwOtR+D97FG6/mZlRwOtR+D97FG6/mZlRwOtR+D97FG4/zcxUwOtR+D97FG6/mZlRwOtR+D97FG4/zcxUwOtR+D97FG4//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
 }]
 
-[node name="TruckShell" type="Node3D" unique_id=462879893]
+[node name="TruckShell" type="Node3D" unique_id=1067703868]
 
-[node name="Dark" type="MeshInstance3D" parent="." unique_id=1492463912]
+[node name="Dark" type="MeshInstance3D" parent="." unique_id=1888421548]
 material_override = ExtResource("1_kke5d")
 mesh = SubResource("ArrayMesh_s24ab")
 
-[node name="Chrome" type="MeshInstance3D" parent="." unique_id=985190738]
+[node name="Chrome" type="MeshInstance3D" parent="." unique_id=1944121070]
 material_override = ExtResource("2_jlnug")
 mesh = SubResource("ArrayMesh_4vkbl")
 
-[node name="Cargo White" type="MeshInstance3D" parent="." unique_id=376720487]
+[node name="Cargo White" type="MeshInstance3D" parent="." unique_id=1991785063]
 material_override = ExtResource("3_2kpjq")
 mesh = SubResource("ArrayMesh_oi0yh")
 
-[node name="Tarp" type="MeshInstance3D" parent="." unique_id=46291758]
+[node name="Tarp" type="MeshInstance3D" parent="." unique_id=128594940]
 material_override = ExtResource("4_qxt2m")
 mesh = SubResource("ArrayMesh_yr5cx")
 
-[node name="Paint Blue" type="MeshInstance3D" parent="." unique_id=777783002]
+[node name="Paint Blue" type="MeshInstance3D" parent="." unique_id=1604919044]
 material_override = ExtResource("5_b7cu8")
 mesh = SubResource("ArrayMesh_vfokq")
 
-[node name="Recess" type="MeshInstance3D" parent="." unique_id=1248463727]
+[node name="Recess" type="MeshInstance3D" parent="." unique_id=223130042]
 material_override = ExtResource("6_0j3pa")
 mesh = SubResource("ArrayMesh_0h0m8")
 
-[node name="Truck Yellow" type="MeshInstance3D" parent="." unique_id=1644559324]
+[node name="Truck Yellow" type="MeshInstance3D" parent="." unique_id=1420472634]
 material_override = ExtResource("7_oi7l5")
 mesh = SubResource("ArrayMesh_fbuoh")
 
-[node name="Glass Clear" type="MeshInstance3D" parent="." unique_id=1076479863]
+[node name="Glass Clear" type="MeshInstance3D" parent="." unique_id=349724629]
 material_override = ExtResource("8_22fju")
 mesh = SubResource("ArrayMesh_ycl6v")
 
-[node name="Head" type="MeshInstance3D" parent="." unique_id=1523483316]
+[node name="Head" type="MeshInstance3D" parent="." unique_id=1357139382]
 material_override = ExtResource("9_xvmix")
 mesh = SubResource("ArrayMesh_fa1ms")
 
-[node name="Tail" type="MeshInstance3D" parent="." unique_id=331387499]
+[node name="Tail" type="MeshInstance3D" parent="." unique_id=2048215526]
 material_override = ExtResource("10_16kxl")
 mesh = SubResource("ArrayMesh_jvva2")
 
-[node name="Paint White" type="MeshInstance3D" parent="." unique_id=586650893]
+[node name="Paint White" type="MeshInstance3D" parent="." unique_id=2135069941]
 material_override = ExtResource("11_tmp4i")
 mesh = SubResource("ArrayMesh_tnuny")

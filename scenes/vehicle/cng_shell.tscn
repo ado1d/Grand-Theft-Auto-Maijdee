@@ -92,55 +92,55 @@ size = Vector3(1.12, 0.66, 0.03)
 [sub_resource type="BoxMesh" id="BoxMesh_oa8q5"]
 size = Vector3(0.03, 0.5, 0.03)
 
-[node name="CngShell" type="Node3D" unique_id=1369347911]
+[node name="CngShell" type="Node3D" unique_id=1133760174]
 
-[node name="Dark" type="MeshInstance3D" parent="." unique_id=1982628502]
+[node name="Dark" type="MeshInstance3D" parent="." unique_id=234064961]
 material_override = ExtResource("1_urqke")
 mesh = SubResource("ArrayMesh_23yfq")
 
-[node name="Paint Green" type="MeshInstance3D" parent="." unique_id=825490906]
+[node name="Paint Green" type="MeshInstance3D" parent="." unique_id=1847402290]
 material_override = ExtResource("2_4uvj7")
 mesh = SubResource("ArrayMesh_pn7aw")
 
-[node name="Chrome" type="MeshInstance3D" parent="." unique_id=179792150]
+[node name="Chrome" type="MeshInstance3D" parent="." unique_id=1162476695]
 material_override = ExtResource("3_ut7k4")
 mesh = SubResource("ArrayMesh_yakxs")
 
-[node name="Tail" type="MeshInstance3D" parent="." unique_id=1806602696]
+[node name="Tail" type="MeshInstance3D" parent="." unique_id=2080983616]
 material_override = ExtResource("4_ag5pt")
 mesh = SubResource("ArrayMesh_1kquu")
 
-[node name="Head" type="MeshInstance3D" parent="." unique_id=1542654102]
+[node name="Head" type="MeshInstance3D" parent="." unique_id=2014884001]
 material_override = ExtResource("5_ix44s")
 mesh = SubResource("ArrayMesh_u7ye3")
 
-[node name="HeadlightL" type="MeshInstance3D" parent="." unique_id=1489205300]
+[node name="HeadlightL" type="MeshInstance3D" parent="." unique_id=2019488065]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.33, 1.02, 1.32)
 material_override = ExtResource("5_ix44s")
 mesh = SubResource("CylinderMesh_kg6wk")
 
-[node name="HeadlightR" type="MeshInstance3D" parent="." unique_id=750788312]
+[node name="HeadlightR" type="MeshInstance3D" parent="." unique_id=1781142381]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.33, 1.02, 1.32)
 material_override = ExtResource("5_ix44s")
 mesh = SubResource("CylinderMesh_tlqd5")
 
-[node name="HeadlightRingL" type="MeshInstance3D" parent="." unique_id=341725082]
+[node name="HeadlightRingL" type="MeshInstance3D" parent="." unique_id=900133555]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.33, 1.02, 1.31)
 material_override = ExtResource("1_urqke")
 mesh = SubResource("CylinderMesh_t11wc")
 
-[node name="HeadlightRingR" type="MeshInstance3D" parent="." unique_id=241927723]
+[node name="HeadlightRingR" type="MeshInstance3D" parent="." unique_id=1797325279]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.33, 1.02, 1.31)
 material_override = ExtResource("1_urqke")
 mesh = SubResource("CylinderMesh_veq0g")
 
-[node name="Windshield" type="MeshInstance3D" parent="." unique_id=1913528387]
+[node name="Windshield" type="MeshInstance3D" parent="." unique_id=219879138]
 transform = Transform3D(1, 0, 0, 0, 0.9358968, 0.35227424, 0, -0.35227424, 0.9358968, 0, 1.46, 0.97)
 material_override = ExtResource("6_k14da")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_kgd4o")
 
-[node name="Wiper" type="MeshInstance3D" parent="." unique_id=1948873383]
+[node name="Wiper" type="MeshInstance3D" parent="." unique_id=333963124]
 transform = Transform3D(0.90044713, -0.43496552, 0, 0.40708286, 0.8427256, 0.35227424, -0.15322715, -0.31720433, 0.9358968, 0.1, 1.42, 1.03)
 material_override = ExtResource("1_urqke")
 cast_shadow = 0

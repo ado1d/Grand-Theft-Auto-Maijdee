@@ -68,12 +68,14 @@ if (fs.existsSync('scenes/vehicle/car.tscn')) {
 }
 if (fs.existsSync('scenes/vehicle/truck.tscn')) {
   const t = fs.readFileSync('scenes/vehicle/truck.tscn', 'utf8');
+  const ts = fs.existsSync('scenes/vehicle/truck_shell.tscn') ? fs.readFileSync('scenes/vehicle/truck_shell.tscn', 'utf8') : '';
   if (!/tire\.tres/.test(t)) fail('truck.tscn: missing realistic tire material');
-  if (!/cargo_tarp\.tres/.test(t)) fail('truck.tscn: missing cargo tarp');
+  if (!/cargo_tarp\.tres/.test(t) && !/cargo_tarp\.tres/.test(ts)) fail('truck.tscn: missing cargo tarp');
 }
 if (fs.existsSync('scenes/vehicle/rickshaw.tscn')) {
   const r = fs.readFileSync('scenes/vehicle/rickshaw.tscn', 'utf8');
-  if (!/car_paint_green\.tres/.test(r)) fail('rickshaw.tscn: missing CNG green paint');
+  const rs = fs.existsSync('scenes/vehicle/cng_shell.tscn') ? fs.readFileSync('scenes/vehicle/cng_shell.tscn', 'utf8') : '';
+  if (!/car_paint_green\.tres/.test(r) && !/car_paint_green\.tres/.test(rs)) fail('rickshaw.tscn: missing CNG green paint');
   if (!/tire\.tres/.test(r)) fail('rickshaw.tscn: missing tire material');
 }
 
