@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" id="uid://main-court-interior" path="res://scenes/interiors/main_court_interior.tscn"]
 
 [sub_resource type="BoxMesh" id="compound_ground_mesh"]
-size = Vector3(64, 0.1, 18)
+size = Vector3(64, 0.1, 6.8)
 
 [sub_resource type="BoxMesh" id="gate_pillar_mesh"]
 size = Vector3(0.55, 2.1, 0.55)
@@ -43,7 +43,7 @@ size = Vector3(0.06, 0.06, 1.75)
 [node name="CompoundGround" type="MeshInstance3D" parent="."]
 mesh = SubResource("compound_ground_mesh")
 material_override = ExtResource("grass_material")
-position = Vector3(0, -0.05, -20)
+position = Vector3(0, -0.05, -14.4)
 
 [node name="Road" parent="." instance=ExtResource("uid://road-wide-scene")]
 position = Vector3(0, 0, 0)

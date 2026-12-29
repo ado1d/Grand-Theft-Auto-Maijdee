@@ -189,18 +189,18 @@ func _assign_owner(node: Node, owner: Node) -> void:
 
 # ------------------------------------------------------------ furniture helpers
 
-func _table(cx: float, cz: float, w: float, d: float, h: float = 0.78) -> void:
-	_box("wood", Vector3(cx, h, cz), Vector3(w, 0.08, d))
+func _table(cx: float, cz: float, w: float, d: float, h: float = 0.78, y0: float = 0.0) -> void:
+	_box("wood", Vector3(cx, y0 + h, cz), Vector3(w, 0.08, d))
 	for sx in [-1.0, 1.0]:
 		for sz in [-1.0, 1.0]:
-			_box("wood", Vector3(cx + sx * (w * 0.5 - 0.08), h * 0.5, cz + sz * (d * 0.5 - 0.08)), Vector3(0.08, h, 0.08))
-	_collider(Vector3(cx, h * 0.5, cz), Vector3(w, h, d))
+			_box("wood", Vector3(cx + sx * (w * 0.5 - 0.08), y0 + h * 0.5, cz + sz * (d * 0.5 - 0.08)), Vector3(0.08, h, 0.08))
+	_collider(Vector3(cx, y0 + h * 0.5, cz), Vector3(w, h, d))
 
 
-func _chair(cx: float, cz: float, facing: String = "+z", color: String = "fabric_dark") -> void:
-	_box(color, Vector3(cx, 0.45, cz), Vector3(0.46, 0.08, 0.46))
-	_box("wood", Vector3(cx, 0.22, cz), Vector3(0.08, 0.44, 0.08))
-	var back := Vector3(cx, 0.72, cz)
+func _chair(cx: float, cz: float, facing: String = "+z", color: String = "fabric_dark", y0: float = 0.0) -> void:
+	_box(color, Vector3(cx, y0 + 0.45, cz), Vector3(0.46, 0.08, 0.46))
+	_box("wood", Vector3(cx, y0 + 0.22, cz), Vector3(0.08, 0.44, 0.08))
+	var back := Vector3(cx, y0 + 0.72, cz)
 	match facing:
 		"+z": back.z -= 0.2
 		"-z": back.z += 0.2
@@ -328,12 +328,13 @@ func _desk(cx: float, cz: float, w: float = 1.6, d: float = 0.8) -> void:
 	_collider(Vector3(cx, 0.4, cz), Vector3(w, 0.8, d))
 
 
-func _bench(cx: float, cz: float, w: float) -> void:
-	_box("wood", Vector3(cx, 0.42, cz), Vector3(w, 0.08, 0.42))
-	_box("wood", Vector3(cx, 0.7, cz - 0.18), Vector3(w, 0.5, 0.07))
+func _bench(cx: float, cz: float, w: float, y0: float = 0.0) -> void:
+	_box("wood", Vector3(cx, y0 + 0.42, cz), Vector3(w, 0.08, 0.42))
+	_box("fabric_maroon", Vector3(cx, y0 + 0.48, cz + 0.02), Vector3(w - 0.08, 0.04, 0.38))
+	_box("wood", Vector3(cx, y0 + 0.7, cz - 0.18), Vector3(w, 0.5, 0.07))
 	for sx in [-1.0, 1.0]:
-		_box("wood", Vector3(cx + sx * (w * 0.5 - 0.1), 0.24, cz), Vector3(0.08, 0.42, 0.38))
-	_collider(Vector3(cx, 0.35, cz), Vector3(w, 0.7, 0.45))
+		_box("wood", Vector3(cx + sx * (w * 0.5 - 0.1), y0 + 0.24, cz), Vector3(0.08, 0.42, 0.38))
+	_collider(Vector3(cx, y0 + 0.35, cz), Vector3(w, 0.7, 0.45))
 
 
 # ------------------------------------------------------------ Judge Court
@@ -797,32 +798,116 @@ func _wall_z(x: float, z0: float, z1: float, y0: float, h: float, gaps: Array, m
 		_solid(mat, Vector3(x, y0 + h * 0.5, (cur + z1) * 0.5), Vector3(0.25, h, z1 - cur))
 
 
-func _courtroom(cx: float, cz: float, w: float, d: float, y0: float = 0.0, carpet: bool = true) -> void:
-	# A courtroom suite laid out inside a w x d rectangle centred at (cx, cz).
+func _courtroom(cx: float, cz: float, w: float, d: float, y0: float = 0.0, carpet: bool = true, door_x: float = 0.0) -> void:
+	# A courtroom laid out inside a w x d rectangle centred at (cx, cz).
+	# `door_x` is the x of the corridor doorway: the gallery leaves an aisle there.
 	var z_north := cz - d * 0.5
 	var z_south := cz + d * 0.5
+	if door_x == 0.0:
+		door_x = cx
 	if carpet:
-		_box("carpet", Vector3(cx, y0 + 0.02, cz + 0.2), Vector3(w - 1.6, 0.04, d - 2.4))
-	_box("wood", Vector3(cx, y0 + 0.2, z_north + 1.0), Vector3(minf(w * 0.55, 7.0), 0.4, 1.8))
-	_collider(Vector3(cx, y0 + 0.2, z_north + 1.0), Vector3(minf(w * 0.55, 7.0), 0.4, 1.8))
-	_box("wood", Vector3(cx, y0 + 0.82, z_north + 0.65), Vector3(minf(w * 0.55, 7.0) - 0.4, 0.84, 0.7))
-	_box("fabric_maroon", Vector3(cx, y0 + 1.32, z_north + 0.55), Vector3(1.0, 0.2, 0.7))
-	_box("fabric_maroon", Vector3(cx, y0 + 1.95, z_north + 0.3), Vector3(1.0, 1.3, 0.14))
-	_box("green", Vector3(cx, y0 + 3.0, z_north + 0.05), Vector3(0.9, 0.9, 0.05))
+		_box("carpet", Vector3(cx, y0 + 0.02, cz + 0.25), Vector3(w - 2.0, 0.04, d - 2.6))
+	# Wood-panelled wall behind the bench + national emblem.
+	var panel_w := minf(w * 0.6, 8.5)
+	_box("wood", Vector3(cx, y0 + 1.45, z_north + 0.16), Vector3(panel_w, 2.9, 0.08))
+	_box("green", Vector3(cx, y0 + 2.78, z_north + 0.22), Vector3(0.92, 0.92, 0.05))
+	_box("fabric_mustard", Vector3(cx, y0 + 2.78, z_north + 0.21), Vector3(0.62, 0.62, 0.05))
+	# Raised dais + bench.
+	var dais_w := minf(w * 0.55, 7.2)
+	_box("wood", Vector3(cx, y0 + 0.11, z_north + 1.15), Vector3(dais_w, 0.22, 2.0))
+	_collider(Vector3(cx, y0 + 0.11, z_north + 1.15), Vector3(dais_w, 0.22, 2.0))
+	_box("wood", Vector3(cx, y0 + 0.78, z_north + 0.80), Vector3(dais_w - 0.4, 0.9, 0.7))
+	_box("wood", Vector3(cx, y0 + 1.26, z_north + 0.80), Vector3(dais_w - 0.1, 0.1, 0.9))
+	_collider(Vector3(cx, y0 + 0.75, z_north + 0.80), Vector3(dais_w - 0.4, 1.5, 0.7))
+	# Judge's high chair.
+	_box("fabric_maroon", Vector3(cx, y0 + 1.32, z_north + 0.66), Vector3(0.92, 0.14, 0.55))
+	_box("fabric_maroon", Vector3(cx, y0 + 1.72, z_north + 0.40), Vector3(0.92, 0.86, 0.14))
+	_box("wood", Vector3(cx, y0 + 1.6, z_north + 0.28), Vector3(1.04, 1.55, 0.08))
 	# Witness box (west side).
-	_box("wood", Vector3(cx - w * 0.5 + 1.1, y0 + 0.55, z_north + 3.4), Vector3(1.0, 1.1, 1.0))
-	_collider(Vector3(cx - w * 0.5 + 1.1, y0 + 0.55, z_north + 3.4), Vector3(1.0, 1.1, 1.0))
-	# Lawyer tables.
+	_box("wood", Vector3(cx - w * 0.5 + 1.3, y0 + 0.55, z_north + 3.5), Vector3(1.1, 1.1, 1.1))
+	_collider(Vector3(cx - w * 0.5 + 1.3, y0 + 0.55, z_north + 3.5), Vector3(1.1, 1.1, 1.1))
+	# Clerk desk beside the bench.
+	_table(cx + 1.9, z_north + 2.6, 2.0, 0.8, 0.78, y0)
+	_chair(cx + 1.9, z_north + 2.15, "-z", "fabric_dark", y0)
+	# Lawyer tables + chairs.
 	var tz := z_north + d * 0.5
-	_table(cx - minf(w * 0.22, 2.4), tz, 2.2, 0.9)
-	_table(cx + minf(w * 0.22, 2.4), tz, 2.2, 0.9)
-	_chair(cx - minf(w * 0.22, 2.4), tz - 0.6, "-z")
-	_chair(cx + minf(w * 0.22, 2.4), tz - 0.6, "-z")
-	_box("wood", Vector3(cx, y0 + 0.45, tz + 0.9), Vector3(w - 2.4, 0.9, 0.12))
-	# Public gallery benches.
+	var tx := maxf(w * 0.24, 2.9)
+	_table(cx - tx, tz, 2.2, 0.9, 0.78, y0)
+	_table(cx + tx, tz, 2.2, 0.9, 0.78, y0)
+	_chair(cx - tx, tz - 0.62, "-z", "fabric_dark", y0)
+	_chair(cx + tx, tz - 0.62, "-z", "fabric_dark", y0)
+	# Bar rail with a gap at the aisle.
+	_box("wood", Vector3(cx - w * 0.25, y0 + 0.45, tz + 0.95), Vector3(w * 0.42, 0.9, 0.12))
+	_box("wood", Vector3(cx + w * 0.25, y0 + 0.45, tz + 0.95), Vector3(w * 0.42, 0.9, 0.12))
+	# Public gallery benches: two blocks with a clear centre aisle at the door.
+	var gx0 := cx - w * 0.5 + 1.3
+	var gx1 := cx + w * 0.5 - 1.3
+	var aisle_half := 1.15
 	var rows := clampi(int((z_south - tz - 1.3) / 0.62), 2, 5)
 	for i in rows:
-		_bench(cx, tz + 1.35 + i * 0.62, w - 2.6)
+		var bz := tz + 1.45 + i * 0.62
+		var lw := (door_x - aisle_half) - gx0
+		if lw > 0.8:
+			_bench(gx0 + lw * 0.5, bz, lw, y0)
+		var rw := gx1 - (door_x + aisle_half)
+		if rw > 0.8:
+			_bench(door_x + aisle_half + rw * 0.5, bz, rw, y0)
+	# Ceiling beams.
+	for bi in 4:
+		var bx := cx - w * 0.5 + (float(bi) + 0.5) * w / 4.0
+		_box("wood", Vector3(bx, y0 + 3.62, cz), Vector3(0.22, 0.28, d - 0.4))
+
+
+func _door_frame(cx: float, width: float, z: float, y0: float, door_h: float = 2.7, floor_h: float = 3.8) -> void:
+	# White-wood door frame with an open leaf, lintel and wall infill above.
+	var jamb := 0.14
+	for sx in [-1.0, 1.0]:
+		_box("wood", Vector3(cx + sx * (width * 0.5 - jamb * 0.5), y0 + door_h * 0.5, z), Vector3(jamb, door_h, 0.34))
+	_box("wood", Vector3(cx, y0 + door_h + 0.08, z), Vector3(width + 0.2, 0.16, 0.34))
+	var fill_bottom := door_h + 0.16
+	var fill_h := floor_h - fill_bottom
+	if fill_h > 0.05:
+		_box("wall_cream", Vector3(cx, y0 + fill_bottom + fill_h * 0.5, z), Vector3(width, fill_h, 0.25))
+	# Open door leaves folded back into the room (visual only).
+	for sx in [-1.0, 1.0]:
+		_box("wood", Vector3(cx + sx * (width * 0.5 - 0.05), y0 + (door_h - 0.06) * 0.5, z - 0.42), Vector3(0.06, door_h - 0.06, 0.72))
+
+
+func _label(parent: Node, text: String, pos: Vector3, rot_y: float = 0.0, size: int = 40, pixel: float = 0.0045, color: Color = Color(0.1, 0.08, 0.06)) -> void:
+	var l := Label3D.new()
+	var clean := text.replace(" ", "_").replace("<", "").replace(">", "").replace("-", "").replace("'", "")
+	l.name = "Sign_%s_%d" % [clean, parent.get_child_count()]
+	l.text = text
+	l.font_size = size
+	l.pixel_size = pixel
+	l.modulate = color
+	l.outline_size = maxi(4, int(size / 5.0))
+	l.outline_modulate = Color(1.0, 0.96, 0.88)
+	l.shaded = false
+	l.double_sided = false
+	l.position = pos
+	l.rotation.y = rot_y
+	parent.add_child(l)
+
+
+func _window_frame(cx: float, y0: float, z: float, w: float = 1.6, h: float = 2.0) -> void:
+	# Decorative interior window: dark glass + white frame and mullions.
+	_box("glass", Vector3(cx, y0 + 1.6, z), Vector3(w, h, 0.06))
+	var f := 0.12
+	_box("plaster_trim", Vector3(cx, y0 + 1.6 + h * 0.5, z + 0.02), Vector3(w + 0.3, f, 0.14))
+	_box("plaster_trim", Vector3(cx, y0 + 1.6 - h * 0.5, z + 0.02), Vector3(w + 0.3, f, 0.14))
+	for sx in [-1.0, 1.0]:
+		_box("plaster_trim", Vector3(cx + sx * w * 0.5, y0 + 1.6, z + 0.02), Vector3(f, h, 0.14))
+	_box("plaster_trim", Vector3(cx, y0 + 1.6, z + 0.03), Vector3(0.08, h, 0.1))
+	_box("plaster_trim", Vector3(cx, y0 + 2.05, z + 0.03), Vector3(w, 0.08, 0.1))
+
+
+func _notice_board(cx: float, y0: float, z: float) -> void:
+	_box("wood", Vector3(cx, y0 + 1.75, z), Vector3(1.9, 1.1, 0.06))
+	_box("fabric_dark", Vector3(cx, y0 + 1.75, z + 0.035), Vector3(1.7, 0.9, 0.02))
+	for i in 4:
+		var px := cx - 0.6 + float(i) * 0.4
+		_box("fabric_white", Vector3(px, y0 + 1.82 + (0.08 if i % 2 == 0 else -0.06), z + 0.05), Vector3(0.28, 0.34, 0.01))
 
 
 func _build_main_court_interior() -> void:
@@ -846,6 +931,13 @@ func _build_main_court_interior() -> void:
 	const HOL0 := -3.4     # stairwell open hole z range
 	const HOL1 := 1.8
 	const ROOM_X := [-8.0, 0.0, 8.0, 16.0]
+	const D_C1 := -15.5    # doorway x positions
+	const D_JUDGE := -4.0
+	const D_CLERK := 4.0
+	const D_RECORDS := 12.0
+	const D_C2 := 23.75
+	const OFFICE_HALF := 1.0
+	const DOOR_H := 2.7
 
 	var zc := (ZN + ZS) * 0.5
 	var depth := ZS - ZN
@@ -859,42 +951,45 @@ func _build_main_court_interior() -> void:
 	_solid("wall_cream", Vector3(0, TOP * 0.5, ZN), Vector3(HX * 2, TOP, 0.3))
 	_solid("wall_cream", Vector3(HX, TOP * 0.5, zc), Vector3(0.3, TOP, depth))
 	_solid("wall_cream", Vector3(-HX, TOP * 0.5, zc), Vector3(0.3, TOP, depth))
-	# South wall only on the ground floor (door opening x -1.3..1.3), upper floors
-	# are open verandas (piers + parapet).
+	# South wall only on the ground floor (entrance x -1.3..1.3), upper floors
+	# are open verandas backed by the building facade.
 	_solid("wall_cream", Vector3((-HX - 1.3) * 0.5, FH * 0.5, ZS), Vector3(HX - 1.3, FH, 0.3))
 	_solid("wall_cream", Vector3((1.3 + HX) * 0.5, FH * 0.5, ZS), Vector3(HX - 1.3, FH, 0.3))
 	_box("wall_cream", Vector3(0, FH - 0.4, ZS), Vector3(2.6, 0.8, 0.3))
+	# Entrance door frame + open leaves (ground floor).
+	_door_frame(0.0, 2.6, ZS, 0.0, DOOR_H, FH)
 
 	# ---- Upper floor slabs (with the stairwell hole) ----
 	for f in range(1, NF):
 		var sy := float(f) * FH - 0.08
-		# A: east of the stairwell (full depth)
 		_box("floor_tile", Vector3((-24.4 + HX) * 0.5, sy, zc), Vector3(HX + 24.4, 0.16, depth))
 		_collider(Vector3((-24.4 + HX) * 0.5, sy, zc), Vector3(HX + 24.4, 0.16, depth))
-		# C: north landing strip of the stairwell
 		_box("floor_tile", Vector3((SW0 + SW1) * 0.5, sy, (ZN + HOL0) * 0.5), Vector3(SW1 - SW0, 0.16, HOL0 - ZN))
 		_collider(Vector3((SW0 + SW1) * 0.5, sy, (ZN + HOL0) * 0.5), Vector3(SW1 - SW0, 0.16, HOL0 - ZN))
-		# D: corridor in front of the stairs
 		_box("floor_tile", Vector3((SW0 + SW1) * 0.5, sy, (HOL1 + ZS) * 0.5), Vector3(SW1 - SW0, 0.16, ZS - HOL1))
 		_collider(Vector3((SW0 + SW1) * 0.5, sy, (HOL1 + ZS) * 0.5), Vector3(SW1 - SW0, 0.16, ZS - HOL1))
-		# thin west strip
 		_box("floor_tile", Vector3(-31.0, sy, zc), Vector3(0.4, 0.16, depth))
 		_collider(Vector3(-31.0, sy, zc), Vector3(0.4, 0.16, depth))
+
+	# Wide doorways: the player capsule is 1.0 m across, so every opening is at
+	# least 2.0 m (offices) / 2.7-3.0 m (courtrooms) for comfortable clearance.
+	var door_gaps := [
+		[D_C1 - 1.5, D_C1 + 1.5],
+		[D_JUDGE - OFFICE_HALF, D_JUDGE + OFFICE_HALF],
+		[D_CLERK - OFFICE_HALF, D_CLERK + OFFICE_HALF],
+		[D_RECORDS - OFFICE_HALF, D_RECORDS + OFFICE_HALF],
+		[D_C2 - 1.35, D_C2 + 1.35],
+	]
 
 	# ---- Per-floor walls, verandas, stairs, furniture ----
 	for f in NF:
 		var y0 := float(f) * FH
-		# Corridor north wall (z = COR_Z) with doorways into the rooms + stair opening.
-		_wall_x(COR_Z, SW1, HX, y0, FH, [[-16.5, -14.5], [-4.5, -3.5], [3.5, 4.5], [11.5, 12.5], [23.0, 24.5]])
-		# Room dividers along x.
+		_wall_x(COR_Z, SW1, HX, y0, FH, door_gaps)
 		for rx in ROOM_X:
 			_wall_z(rx, ZN, COR_Z, y0, FH, [])
-		# Stairwell east wall (x = SW1) from north to corridor.
 		_wall_z(SW1, ZN, COR_Z, y0, FH, [])
-		# South veranda (upper floors): the building facade (brick piers + white
-		# balustrades) is the visible front; add an invisible edge barrier so the
-		# player cannot fall off the open veranda.
 		if f >= 1:
+			# Invisible veranda edge barrier (building facade is the visible front).
 			for i in 12:
 				var ax := -HX + (float(i) + 0.5) * (2.0 * HX / 12.0)
 				_collider(Vector3(ax, y0 + 0.47, ZS), Vector3(5.0, 0.95, 0.3))
@@ -911,32 +1006,72 @@ func _build_main_court_interior() -> void:
 			var ang := atan2(FH, run) * (1.0 if f % 2 == 0 else -1.0)
 			_ramp_collider(Vector3(lane_x, y0 + FH * 0.5, (HOL0 + HOL1) * 0.5), Vector3(2.9, 0.2, rlen), ang, 0.0)
 
-		# --- Room furniture (absolute Y via y0) ---
-		_courtroom(-16.2, (ZN + COR_Z) * 0.5, 16.4, COR_Z - ZN, y0, true)
-		_courtroom(23.5, (ZN + COR_Z) * 0.5, 15.0, COR_Z - ZN, y0, true)
+		# Door frames + room name signs.
+		_door_frame(D_C1, 3.0, COR_Z, y0, DOOR_H, FH)
+		_door_frame(D_JUDGE, 2.0, COR_Z, y0, DOOR_H, FH)
+		_door_frame(D_CLERK, 2.0, COR_Z, y0, DOOR_H, FH)
+		_door_frame(D_RECORDS, 2.0, COR_Z, y0, DOOR_H, FH)
+		_door_frame(D_C2, 2.7, COR_Z, y0, DOOR_H, FH)
+		var c1 := 1 + f * 2
+		_label(interior, "COURTROOM %d" % c1, Vector3(D_C1, y0 + 3.22, COR_Z + 0.155), 0.0, 38, 0.0042)
+		_label(interior, "COURTROOM %d" % (c1 + 1), Vector3(D_C2, y0 + 3.22, COR_Z + 0.155), 0.0, 38, 0.0042)
+		_label(interior, "JUDGE'S CHAMBER", Vector3(D_JUDGE, y0 + 3.22, COR_Z + 0.155), 0.0, 28, 0.0042)
+		_label(interior, "CLERK'S OFFICE", Vector3(D_CLERK, y0 + 3.22, COR_Z + 0.155), 0.0, 28, 0.0042)
+		_label(interior, "RECORDS ROOM", Vector3(D_RECORDS, y0 + 3.22, COR_Z + 0.155), 0.0, 28, 0.0042)
+		# Floor title + wayfinding signs (stairs are west / left of the entrance).
+		var floor_title := "GROUND FLOOR" if f == 0 else ("TOP FLOOR" if f == NF - 1 else "%s FLOOR" % ["FIRST", "SECOND"][f - 1])
+		_label(interior, floor_title, Vector3(0.0, y0 + 3.3, COR_Z + 0.155), 0.0, 44, 0.005)
+		var stair_txt := "<-- STAIRS TO UPPER FLOORS" if f < NF - 1 else "<-- STAIRS DOWN"
+		_label(interior, stair_txt, Vector3(0.0, y0 + 2.62, COR_Z + 0.155), 0.0, 30, 0.0045, Color(0.3, 0.12, 0.08))
+		_label(interior, "<-- STAIRS", Vector3(-10.0, y0 + 2.8, COR_Z + 0.155), 0.0, 26, 0.0042, Color(0.3, 0.12, 0.08))
+		_label(interior, "COURTROOMS -->", Vector3(19.0, y0 + 2.8, COR_Z + 0.155), 0.0, 26, 0.0042, Color(0.3, 0.12, 0.08))
+		# Corridor runner carpet, notice boards, ceiling beams.
+		_box("carpet", Vector3((SW1 + HX) * 0.5, y0 + 0.015, 3.15), Vector3(HX - SW1 - 1.0, 0.03, 1.0))
+		_notice_board(-9.5, y0, COR_Z + 0.155)
+		_notice_board(8.0, y0, COR_Z + 0.155)
+		_notice_board(18.0, y0, COR_Z + 0.155)
+		for bx in [-20.0, -12.0, -4.0, 4.0, 12.0, 20.0, 28.0]:
+			_box("wood", Vector3(bx, y0 + FH - 0.14, 3.15), Vector3(0.22, 0.28, 2.6))
+		# Corridor benches on the veranda side.
+		_bench(-12.0, 3.95, 2.0, y0)
+		_bench(12.0, 3.95, 2.0, y0)
+
+		# --- Rooms (furniture at the right floor height!) ---
+		_courtroom(-16.2, (ZN + COR_Z) * 0.5, 16.4, COR_Z - ZN, y0, true, D_C1)
+		_courtroom(23.5, (ZN + COR_Z) * 0.5, 15.0, COR_Z - ZN, y0, true, D_C2)
 		# Judge / magistrate chamber (x -8..0)
-		_box("wood", Vector3(-5.5, y0 + 0.76, -3.6), Vector3(2.0, 0.08, 0.9))
-		_box("wood", Vector3(-5.5, y0 + 0.38, -3.6), Vector3(1.84, 0.76, 0.08))
-		_box("fabric_maroon", Vector3(-5.5, y0 + 1.15, -4.15), Vector3(0.5, 0.9, 0.12))
+		_box("wood", Vector3(-5.5, y0 + 0.76, -3.4), Vector3(2.2, 0.08, 0.9))
+		_box("wood", Vector3(-5.5, y0 + 0.38, -3.4), Vector3(2.0, 0.76, 0.08))
+		_box("fabric_maroon", Vector3(-5.5, y0 + 1.18, -4.0), Vector3(0.52, 0.95, 0.12))
+		_chair(-5.5, -4.05, "+z", "fabric_maroon", y0)
 		_box("wood", Vector3(-7.4, y0 + 1.0, -2.2), Vector3(0.4, 2.0, 2.2))
-		_box("wood", Vector3(-2.5, y0 + 0.76, -1.6), Vector3(1.8, 0.08, 0.9))
+		_table(-2.7, -1.4, 1.8, 0.9, 0.78, y0)
+		_chair(-2.7, -2.0, "-z", "fabric_dark", y0)
+		_chair(-2.7, -0.8, "+z", "fabric_dark", y0)
+		_window_frame(-4.0, y0, ZN + 0.19, 1.5, 1.9)
 		# Clerk office (x 0..8)
-		_box("wood", Vector3(2.0, y0 + 0.76, -3.6), Vector3(2.0, 0.08, 0.8))
-		_box("wood", Vector3(2.0, y0 + 0.38, -3.6), Vector3(1.84, 0.76, 0.08))
-		_box("wood", Vector3(5.0, y0 + 0.76, -3.6), Vector3(2.0, 0.08, 0.8))
-		_box("wood", Vector3(5.0, y0 + 0.38, -3.6), Vector3(1.84, 0.76, 0.08))
+		_table(2.0, -3.4, 2.0, 0.8, 0.78, y0)
+		_chair(2.0, -4.0, "+z", "fabric_dark", y0)
+		_table(5.2, -3.4, 2.0, 0.8, 0.78, y0)
+		_chair(5.2, -4.0, "+z", "fabric_dark", y0)
 		_box("wood", Vector3(7.4, y0 + 1.0, -2.6), Vector3(0.4, 2.0, 1.6))
+		_box("fabric_blue", Vector3(7.38, y0 + 1.35, -2.6), Vector3(0.42, 0.28, 1.4))
+		_window_frame(4.0, y0, ZN + 0.19, 1.5, 1.9)
 		# Records (x 8..16)
-		for sx in [9.6, 11.8, 14.0]:
+		for sx in [9.4, 11.2, 14.6]:
 			_box("wood", Vector3(sx, y0 + 1.0, -4.3), Vector3(0.4, 2.0, 1.2))
 			_box("fabric_maroon", Vector3(sx, y0 + 0.6, -4.28), Vector3(0.42, 0.25, 1.18))
 			_box("fabric_blue", Vector3(sx, y0 + 1.15, -4.28), Vector3(0.42, 0.25, 1.18))
-		_box("wood", Vector3(12.0, y0 + 0.76, -1.8), Vector3(2.2, 0.08, 0.9))
-		# Corridor benches + notice boards.
-		_box("wood", Vector3(-12.0, y0 + 0.42, 3.9), Vector3(2.0, 0.1, 0.42))
-		_box("wood", Vector3(-12.0, y0 + 0.72, 4.1), Vector3(2.0, 0.45, 0.07))
-		_box("wood", Vector3(12.0, y0 + 0.42, 3.9), Vector3(2.0, 0.1, 0.42))
-		_box("wood", Vector3(12.0, y0 + 0.72, 4.1), Vector3(2.0, 0.45, 0.07))
+			_box("fabric_mustard", Vector3(sx, y0 + 1.6, -4.28), Vector3(0.42, 0.22, 1.18))
+		_table(12.0, -1.6, 2.2, 0.9, 0.78, y0)
+		_chair(12.0, -2.2, "+z", "fabric_dark", y0)
+
+	# Stairwell signage: east wall facing the stairs + landing floor numbers.
+	for f in NF:
+		var y0 := float(f) * FH
+		_label(interior, "STAIRS", Vector3(SW1 - 0.17, y0 + 2.7, -0.8), -PI * 0.5, 40, 0.0045, Color(0.3, 0.12, 0.08))
+	for f in range(1, NF):
+		_label(interior, "FLOOR %d" % (f + 1), Vector3((SW0 + SW1) * 0.5, float(f) * FH + 2.5, ZN + 0.18), 0.0, 44, 0.005)
 
 	# Entrance hall markers etc.
 	_marker(interior, "RoomEntranceHall", Vector3(0, 0.2, 3.2))
@@ -971,4 +1106,3 @@ func _build_main_court_interior() -> void:
 	_commit_meshes(interior)
 	_save("res://scenes/interiors/main_court_interior.tscn")
 	_st = st_saved
-

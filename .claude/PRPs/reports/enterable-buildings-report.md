@@ -88,3 +88,26 @@
   floors 3.8 / 7.66 / 11.4 and veranda rays to the street hit nothing);
   `test_enterable_buildings.gd` updated (no teleport, marker + position checks);
   `test_stairs.gd` uses the new stairwell; checkers updated.
+
+## Fix: stuck in doorways, stair wayfinding + realistic interior design
+
+- Root cause of "stuck between door": the player capsule is 1.0 m across and
+  office doorways were exactly 1.0 m (zero clearance); the courtrooms' gallery
+  benches also ran full-width right behind the doorway. Fixed: widened every
+  doorway (2.0 m offices, 2.7-3.0 m courtrooms), added wood door frames with
+  open leaves, and split gallery benches into two blocks with a centre aisle.
+- Furniture on upper floors was invisible: `_table/_chair/_bench` were
+  hardcoded to y=0. They now take a floor Y offset, so all 4 floors are
+  furnished.
+- Stairs wayfinding: Label3D signs on every floor ("GROUND/FIRST/SECOND/TOP
+  FLOOR", "<-- STAIRS TO UPPER FLOORS", "<-- STAIRS" along the corridor,
+  "<-- STAIRS" + "FLOOR n" in the stairwell, room names over every door).
+- Interior realism: wood-panelled courtroom walls + emblem, raised dais + high
+  back judge chair, clerk desk, lawyer tables/chairs, bar rail, gallery benches
+  with maroon cushions, ceiling beams, corridor runner carpet, notice boards,
+  interior corridor windows, records shelves.
+- Fixed grass ground z-fighting the court floor in-world (compound grass now
+  only covers the front yard, outside the building footprint).
+- New regression test `tools/test_interior_doors.gd`: walks through all 20
+  doorways (5 rooms x 4 floors) with a 0.15 m offset — RED before (20 failures),
+  GREEN after.
