@@ -30,3 +30,6 @@ user://logs/
 
 # Local render previews
 .shots/
+
+# E2E test artifacts
+test-results/
