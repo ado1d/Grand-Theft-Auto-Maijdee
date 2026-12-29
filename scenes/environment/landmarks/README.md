@@ -91,3 +91,16 @@ All four vehicle types are drivable `VehicleBody3D` scenes using
   chunks no longer overlap the road.
 - Tests: `tools/test_driving.gd` (headless physics), `tools/check-driving-feature.js`,
   `tools/check-vehicle-wheels.js`.
+
+## Enterable buildings
+
+- **Judge Court** (`judge_court.tscn`): 2-storey brick landmark with a full
+  interior at y=-90 (entrance hall, corridor, courtroom, judge's chamber,
+  records room, clerk office, toilets, staircase + mezzanine balcony).
+  Walk into the front door trigger to enter; the interior exit returns you.
+- **Houses**: `scenes/interiors/house_interior_a..d.tscn` — 4 unique residential
+  layouts (beds, TV, kitchen, shower, ...). The residential chunk's 4 houses each
+  have a door trigger to their own interior.
+- **Roads**: `scenes/environment/zone/world_roads.tscn` links city centre →
+  Shaheed Minar Road, the residential area and the institutional campus.
+- Rebuild interiors with `godot --headless --path . --script tools/build_interiors.gd`.

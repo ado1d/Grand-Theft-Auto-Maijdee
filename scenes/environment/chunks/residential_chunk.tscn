@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 id="uid://residential-chunk-scene"]
+[gd_scene load_steps=11 format=3 id="uid://residential-chunk-scene"]
 
 [ext_resource type="PackedScene" id="uid://residential-building-scene" path="res://scenes/environment/buildings/residential_building.tscn"]
 
@@ -7,6 +7,15 @@
 [ext_resource type="PackedScene" id="uid://electric-pole-scene" path="res://scenes/environment/urban_assets/electric_pole.tscn"]
 
 [ext_resource type="PackedScene" id="uid://npc-scene" path="res://scenes/npc/npc.tscn"]
+
+[ext_resource type="Script" id="uid://door-interaction-script" path="res://scripts/door_interaction.gd"]
+[ext_resource type="PackedScene" id="uid://house-interior-a" path="res://scenes/interiors/house_interior_a.tscn"]
+[ext_resource type="PackedScene" id="uid://house-interior-b" path="res://scenes/interiors/house_interior_b.tscn"]
+[ext_resource type="PackedScene" id="uid://house-interior-c" path="res://scenes/interiors/house_interior_c.tscn"]
+[ext_resource type="PackedScene" id="uid://house-interior-d" path="res://scenes/interiors/house_interior_d.tscn"]
+
+[sub_resource type="BoxShape3D" id="entrance_shape"]
+size = Vector3(2.4, 2.4, 0.9)
 
 [node name="ResidentialChunk" type="Node3D"]
 
@@ -36,3 +45,55 @@ position = Vector3(2, 0, 0)
 
 [node name="NpcResident2" parent="." instance=ExtResource("uid://npc-scene")]
 position = Vector3(-3, 0, 8)
+
+[node name="HouseInteriorA" parent="." instance=ExtResource("uid://house-interior-a")]
+position = Vector3(0, -100, 0)
+
+[node name="HouseInteriorB" parent="." instance=ExtResource("uid://house-interior-b")]
+position = Vector3(40, -100, 0)
+
+[node name="HouseInteriorC" parent="." instance=ExtResource("uid://house-interior-c")]
+position = Vector3(80, -100, 0)
+
+[node name="HouseInteriorD" parent="." instance=ExtResource("uid://house-interior-d")]
+position = Vector3(120, -100, 0)
+
+[node name="HouseEntrance1" type="Area3D" parent="."]
+position = Vector3(5, 1.2, 8.4)
+script = ExtResource("uid://door-interaction-script")
+use_relative = true
+relative_offset = Vector3(-3.5, -101, -5.9)
+cooldown_seconds = 1.2
+
+[node name="Shape" type="CollisionShape3D" parent="HouseEntrance1"]
+shape = SubResource("entrance_shape")
+
+[node name="HouseEntrance2" type="Area3D" parent="."]
+position = Vector3(-5, 1.2, 8.4)
+script = ExtResource("uid://door-interaction-script")
+use_relative = true
+relative_offset = Vector3(46.5, -101, -5.9)
+cooldown_seconds = 1.2
+
+[node name="Shape" type="CollisionShape3D" parent="HouseEntrance2"]
+shape = SubResource("entrance_shape")
+
+[node name="HouseEntrance3" type="Area3D" parent="."]
+position = Vector3(5, 1.2, -1.6)
+script = ExtResource("uid://door-interaction-script")
+use_relative = true
+relative_offset = Vector3(76.5, -101, 4.1)
+cooldown_seconds = 1.2
+
+[node name="Shape" type="CollisionShape3D" parent="HouseEntrance3"]
+shape = SubResource("entrance_shape")
+
+[node name="HouseEntrance4" type="Area3D" parent="."]
+position = Vector3(-5, 1.2, -1.6)
+script = ExtResource("uid://door-interaction-script")
+use_relative = true
+relative_offset = Vector3(126.5, -101, 4.1)
+cooldown_seconds = 1.2
+
+[node name="Shape" type="CollisionShape3D" parent="HouseEntrance4"]
+shape = SubResource("entrance_shape")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 id="uid://open-world-scene"]
+[gd_scene load_steps=8 format=3 id="uid://open-world-scene"]
 
 [ext_resource type="PackedScene" id="uid://city-center-scene" path="res://scenes/environment/zone/city_center.tscn"]
 
@@ -9,16 +9,26 @@
 [ext_resource type="PackedScene" id="uid://institutional-chunk-scene" path="res://scenes/environment/chunks/institutional_chunk.tscn"]
 
 [ext_resource type="PackedScene" id="uid://shaheed-minar-road-scene" path="res://scenes/environment/landmarks/shaheed_minar_road.tscn"]
+[ext_resource type="PackedScene" id="uid://judge-court-scene" path="res://scenes/environment/landmarks/judge_court.tscn"]
+[ext_resource type="PackedScene" id="uid://world-roads-scene" path="res://scenes/environment/zone/world_roads.tscn"]
 
 [node name="OpenWorld" type="Node3D"]
 
 [node name="CityCenter" parent="." instance=ExtResource("uid://city-center-scene")]
 
 [node name="Outskirts" parent="." instance=ExtResource("uid://outskirts-zone-scene")]
+position = Vector3(-70, 0, 30)
 
 [node name="ResidentialChunk" parent="." instance=ExtResource("uid://residential-chunk-scene")]
+position = Vector3(-34, 0, 55)
 
 [node name="InstitutionalChunk" parent="." instance=ExtResource("uid://institutional-chunk-scene")]
+position = Vector3(70, 0, 56)
 
 [node name="ShaheedMinarRoad" parent="." instance=ExtResource("uid://shaheed-minar-road-scene")]
 position = Vector3(120, 0, 0)
+
+[node name="JudgeCourt" parent="." instance=ExtResource("uid://judge-court-scene")]
+position = Vector3(40, 0, -15)
+
+[node name="WorldRoads" parent="." instance=ExtResource("uid://world-roads-scene")]

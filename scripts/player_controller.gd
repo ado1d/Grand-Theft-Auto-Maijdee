@@ -19,7 +19,7 @@ class_name PlayerController
 
 # Fall recovery
 @export var spawn_point: Vector3 = Vector3(0, 1.2, 0)
-@export var respawn_height: float = -10.0
+@export var respawn_height: float = -250.0  # interiors are placed underground (y ~ -100)
 
 # Physics polish (built-in CharacterBody3D properties set in _ready)
 var step_height: float = 0.3

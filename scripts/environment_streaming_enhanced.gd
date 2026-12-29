@@ -11,7 +11,7 @@ class_name EnvironmentStreaming
 
 ## Area reserved for the hand-built Shaheed Minar Road landmark (x, z, w, h).
 ## Streamed city chunks must not spawn here or they overlap its buildings/road.
-const LANDMARK_BOX := Rect2(84, -36, 74, 56)
+const LANDMARK_BOX := Rect2(-45, -30, 205, 115)
 
 var chunks: Dictionary = {}
 var player_position: Vector3 = Vector3.ZERO

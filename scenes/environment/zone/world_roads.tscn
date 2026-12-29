@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3 id="uid://world-roads-scene"]
+[ext_resource type="PackedScene" id="uid://road-wide-scene" path="res://scenes/environment/road_network/road_wide.tscn"]
+
+[node name="WorldRoads" type="Node3D"]
+
+[node name="AvenueEast0" parent="." instance=ExtResource("uid://road-wide-scene")]
+position = Vector3(15, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AvenueEast1" parent="." instance=ExtResource("uid://road-wide-scene")]
+position = Vector3(35, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AvenueEast2" parent="." instance=ExtResource("uid://road-wide-scene")]
+position = Vector3(55, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AvenueEast3" parent="." instance=ExtResource("uid://road-wide-scene")]
+position = Vector3(75, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AvenueJoin" parent="." instance=ExtResource("uid://road-wide-scene")]
+position = Vector3(90, -0.004, 0)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="SouthRoad0" parent="." instance=ExtResource("uid://road-wide-scene")]
+position = Vector3(0, 0, 20)
+
+[node name="SouthRoad1" parent="." instance=ExtResource("uid://road-wide-scene")]
+position = Vector3(0, 0, 40)
+
+[node name="SouthRoad2" parent="." instance=ExtResource("uid://road-wide-scene")]
+position = Vector3(0, 0, 60)
+
+[node name="ResidentialAccess" parent="." instance=ExtResource("uid://road-wide-scene")]
+position = Vector3(-14, 0, 55)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="InstitutionRoad0" parent="." instance=ExtResource("uid://road-wide-scene")]
+position = Vector3(70, 0, 20)
+
+[node name="InstitutionRoad1" parent="." instance=ExtResource("uid://road-wide-scene")]
+position = Vector3(70, 0, 40)

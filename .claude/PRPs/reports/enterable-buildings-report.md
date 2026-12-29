@@ -1,0 +1,41 @@
+# Implementation Report: Enterable Buildings + Judge Court + Road Network
+
+## Summary
+
+- **Door mechanic** (`scripts/door_interaction.gd`): added `use_relative` teleport
+  (trigger position + offset, so a building + underground interior can be instanced
+  anywhere) and `return_to_entry` (interior exits return to the door the player
+  used, remembering `last_entry_position`).
+- **Judge Court** (`scenes/environment/landmarks/judge_court.tscn`): large 2-storey
+  brick landmark with portico, windows, sign, entrance trigger and a full interior
+  at y = -90: entrance hall, corridor, courtroom (judge bench + high chair, national
+  emblem, witness box, lawyer tables, bar rail, 3-row public gallery, red carpet),
+  judge's chamber (desk, chair, bookshelf, cabinet, meeting table), records room,
+  clerk office, toilets, staircase to a mezzanine balcony with railings, lights,
+  spawn + exit trigger. Room markers: RoomCourtroom, RoomJudgeChamber, RoomRecords,
+  RoomClerkOffice, RoomToilets, RoomCorridor, RoomEntranceHall, RoomBalcony.
+- **Residential houses**: 4 unique interior scenes `scenes/interiors/house_interior_a..d.tscn`
+  (different layouts: 1-bed compact, 2-bed family, open-plan + study, 3-room family)
+  with beds, wardrobes, sofa, TV, dining/coffee tables, kitchen counters, stove,
+  sink, fridge, shower, toilet, basin, ceilings + lights. Each residential chunk
+  has 4 entrance triggers (HouseEntrance1..4) using relative teleports to its
+  own interior; exits return to the door.
+- **Roads**: new `scenes/environment/zone/world_roads.tscn` connects the city
+  centre to Shaheed Minar Road (east-west avenue), south to the residential
+  neighbourhood (with access road), and the institutional branch to the campus.
+  Districts repositioned in `open_world.tscn` (residential (-34,0,55), institutional
+  (70,0,56), court (40,0,-15), outskirts (-70,0,30)) with the Judge Court beside
+  the avenue. Environment streaming now reserves the whole hand-built town box.
+- **Fix**: player `respawn_height` lowered to -250 so underground interiors don't
+  trigger the fall respawn.
+- Generator: `tools/build_interiors.gd` (merged meshes per material + colliders + lights).
+
+## Validation
+
+| Check | Result |
+|---|---|
+| `tools/test_enterable_buildings.gd` | PASS (court enter→interior→exit→return; house enter→interior→exit→return; all room markers) |
+| `check-interiors.js` | PASS |
+| All other checkers | PASS |
+| Headless game run | clean |
+| Interior captures | court courtroom/chamber/hall/balcony + 4 houses reviewed |
