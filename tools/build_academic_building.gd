@@ -18,7 +18,7 @@ const FLOORS := 4
 const TOTAL_H := FLOOR_H * FLOORS
 const DEPTH := 9.0
 const FRONT_Z := 4.5
-const CORE_FRONT_Z := 2.9
+const CORE_FRONT_Z := 1.8
 const PIER_W := 0.6
 const BAY_INNER_W := BAY_W - PIER_W
 const WALL_T := 0.35
@@ -59,7 +59,6 @@ func _initialize() -> void:
 	_build_porch()
 	_build_side_walls()
 	_build_corner_pilasters()
-	_build_internal_stairs()
 
 	_save_scene()
 
@@ -129,10 +128,13 @@ func _bay_center(i: int) -> float:
 # ---------------------------------------------------------------- pieces
 
 func _build_core() -> void:
-	# Main brick block. Its front face (z = CORE_FRONT_Z) is the back wall of
-	# the verandas.
-	_box(brick, Vector3(0, TOTAL_H * 0.5, (CORE_FRONT_Z - 4.5) * 0.5),
-		Vector3(L, TOTAL_H, CORE_FRONT_Z + 4.5))
+	# Hollow brick shell: side walls only. A solid core block would fill the
+	# walk-in court interior (its brick material is double-sided) — the rooms'
+	# own walls come from main_court_interior.tscn. The back wall is the
+	# interior's north wall (the interior is 0.5 m deeper than the hull).
+	for sx in [-1.0, 1.0]:
+		_box(brick, Vector3(sx * (L * 0.5 - 0.2), TOTAL_H * 0.5, 0.0),
+			Vector3(0.4, TOTAL_H, DEPTH))
 
 
 func _build_piers() -> void:
@@ -229,17 +231,7 @@ func _build_veranda_floors() -> void:
 			_box(trim, Vector3(cx, y0 + 3.12, z + 0.01), Vector3(BAY_INNER_W, 0.34, WALL_T + 0.06))
 			# White balustrade.
 			_railing(cx, y0, BAY_INNER_W)
-			# East end bays hold the staircase, visible from the street.
-			if i >= BAYS - 2:
-				continue
-			# Veranda back wall: dark shadow, doorway in every third bay,
-			# otherwise a pair of tall white-framed windows like the reference.
-			_box(recess, Vector3(cx, y0 + 1.85, CORE_FRONT_Z + 0.03), Vector3(BAY_INNER_W, 3.5, 0.04))
-			if i % 3 == 1:
-				_window_at(cx, y0 + 1.5, 1.45, 2.6, CORE_FRONT_Z + 0.14, 1)
-			else:
-				_window_at(cx - 0.64, y0 + 2.0, 0.98, 2.15, CORE_FRONT_Z + 0.14, 1)
-				_window_at(cx + 0.64, y0 + 2.0, 0.98, 2.15, CORE_FRONT_Z + 0.14, 1)
+			# Back wall of the veranda is the interior corridor wall (real rooms).
 
 
 
@@ -281,11 +273,7 @@ func _build_arched_floor() -> void:
 			_box(trim, Vector3(cx + sx * (r_in + 0.12), spring_y, z - 0.02), Vector3(0.34, 0.24, 0.46))
 		# Balustrade.
 		_railing(cx, y0, BAY_INNER_W)
-		# Dark veranda interior with framed windows (or stairs at the east end).
-		if i < BAYS - 2:
-			_box(recess, Vector3(cx, y0 + 1.85, CORE_FRONT_Z + 0.03), Vector3(BAY_INNER_W, 3.5, 0.04))
-			_window_at(cx - 0.64, y0 + 2.0, 0.98, 2.15, CORE_FRONT_Z + 0.14, 1)
-			_window_at(cx + 0.64, y0 + 2.0, 0.98, 2.15, CORE_FRONT_Z + 0.14, 1)
+		# Back wall of the loggia is the interior corridor wall.
 
 
 func _arch_ring(cx: float, cy: float, z_front: float, z_back: float, r_in: float, r_out: float, segs: int) -> void:
@@ -333,7 +321,8 @@ func _build_roof() -> void:
 	# Floor slabs / string courses: one white band at each floor line.
 	for f in range(1, FLOORS):
 		var y := float(f) * FLOOR_H
-		_box(trim, Vector3(0, y - 0.12, 3.74), Vector3(L, 0.24, 1.68))
+		_box(trim, Vector3(0, y - 0.12, (CORE_FRONT_Z + FRONT_Z) * 0.5),
+			Vector3(L, 0.24, FRONT_Z - CORE_FRONT_Z + 0.2))
 	# Roof deck.
 	_box(trim, Vector3(0, TOTAL_H + 0.1, -0.1), Vector3(L + 0.4, 0.3, DEPTH + 0.6))
 	# Cornice (stepped white moulding).
@@ -396,7 +385,7 @@ func _build_corner_pilasters() -> void:
 	# White vertical strips framing both ends of the facade.
 	for sx in [-1.0, 1.0]:
 		_box(trim, Vector3(sx * (L * 0.5 - 0.32), TOTAL_H * 0.5, 4.54), Vector3(0.64, TOTAL_H, 0.12))
-		_box(trim, Vector3(sx * (L * 0.5 - 0.32), TOTAL_H * 0.5, 2.86), Vector3(0.64, TOTAL_H, 0.12))
+		_box(trim, Vector3(sx * (L * 0.5 - 0.32), TOTAL_H * 0.5, CORE_FRONT_Z - 0.04), Vector3(0.64, TOTAL_H, 0.12))
 
 
 func _build_internal_stairs() -> void:
@@ -453,8 +442,8 @@ func _add_sloped_rail(x: float, y_floor: float, z0: float, dir: float, rail_len:
 func _build_side_walls() -> void:
 	# Close the veranda ends.
 	for sx in [-1.0, 1.0]:
-		_box(brick, Vector3(sx * (L * 0.5 - 0.15), (TOTAL_H + FLOOR_H) * 0.5, 3.7),
-			Vector3(0.32, TOTAL_H - FLOOR_H, 1.75))
+		_box(brick, Vector3(sx * (L * 0.5 - 0.15), (TOTAL_H + FLOOR_H) * 0.5, (CORE_FRONT_Z + FRONT_Z) * 0.5),
+			Vector3(0.32, TOTAL_H - FLOOR_H, FRONT_Z - CORE_FRONT_Z))
 
 
 # ---------------------------------------------------------------- scene
@@ -498,14 +487,8 @@ func _save_scene() -> void:
 		mi.position = Vector3(entry[1], TOTAL_H + 1.86, -1.4)
 		root.add_child(mi)
 
-	# Collision.
-	var shape := BoxShape3D.new()
-	shape.size = Vector3(L, TOTAL_H + 2.0, DEPTH)
-	var col := CollisionShape3D.new()
-	col.name = "CollisionShape3D"
-	col.shape = shape
-	col.position = Vector3(0, (TOTAL_H + 2.0) * 0.5, 0)
-	root.add_child(col)
+	# No solid collision box: the building is walk-in and its rooms/walls are
+	# the colliders from the interior scene (main_court_interior.tscn).
 
 	var marker := Marker3D.new()
 	marker.name = "EntranceMarker"

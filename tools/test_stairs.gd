@@ -38,9 +38,8 @@ func _physics_process(_d: float) -> bool:
 		root.add_child(_scene)
 		_player = load("res://scenes/player/player.tscn").instantiate()
 		root.add_child(_player)
-		# Bottom of the staircase (x 25..30, z runs from 6.5 up to -1.5).
-		_player.global_position = Vector3(27.5, 0.4, 7.1)
-		_player.rotation.y = 0.0  # facing -Z (towards the stairs)
+		# Bottom of the main court staircase (east lane x=-25.95, z 1.8 -> -3.4).
+		_player.global_position = Vector3(-25.95, 0.4, 2.6)
 		_stage = 1
 		_t = 0
 	elif _stage == 1 and _t >= 10:
@@ -52,9 +51,9 @@ func _physics_process(_d: float) -> bool:
 		_key(KEY_S, false)
 		var p: Vector3 = _player.global_position
 		print("stairs walk: start y=%.2f -> end=%s" % [_y0, str(p)])
-		if p.y < 4.15:
+		if p.y < 3.7:
 			_fail_msg("player could not climb to the first floor (y=%.2f)" % p.y)
-		if p.z > -2.0:
+		if p.z > -3.6:
 			_fail_msg("player did not reach the top landing (z=%.2f)" % p.z)
 		print("STAIRS TEST %s" % ("OK" if _fail == 0 else "FAILED"))
 		quit(0 if _fail == 0 else 1)

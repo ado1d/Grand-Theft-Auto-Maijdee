@@ -826,164 +826,149 @@ func _courtroom(cx: float, cz: float, w: float, d: float, y0: float = 0.0, carpe
 
 
 func _build_main_court_interior() -> void:
+	# Sits INSIDE the 4-storey Judge Court building (same footprint/storeys) so the
+	# upper-floor verandas look out over the real street.
 	_begin("MainCourtInterior")
 	var interior := Node3D.new()
 	interior.name = "Interior"
 	_root.add_child(interior)
 	var st_saved := _st.duplicate()
-	# Footprint: 58 x 16, two storeys 4.3 + 4.3.
-	_box("floor_tile", Vector3(0, -0.1, 0), Vector3(58, 0.2, 16))
-	_collider(Vector3(0, -0.1, 0), Vector3(58, 0.2, 16))
-	_box("plaster_white", Vector3(0, 8.7, 0), Vector3(58, 0.2, 16))
-	var H2 := 8.6
-	_solid("wall_cream", Vector3(0, H2 * 0.5, -8), Vector3(58, H2, 0.3))
-	_solid("wall_cream", Vector3(-29, H2 * 0.5, 0), Vector3(0.3, H2, 16))
-	_solid("wall_cream", Vector3(29, H2 * 0.5, 0), Vector3(0.3, H2, 16))
-	_solid("wall_cream", Vector3(-15.1, H2 * 0.5, 8), Vector3(27.8, H2, 0.3))
-	_solid("wall_cream", Vector3(15.1, H2 * 0.5, 8), Vector3(27.8, H2, 0.3))
-	_box("wall_cream", Vector3(0, 8.0, 8), Vector3(2.6, 1.2, 0.3))
 
-	# First-floor slab pieces (with stairwell + balcony openings).
-	var SLAB := 0.16
-	var sy := 4.3 - SLAB * 0.5
-	for piece in [[Vector3(-18, sy, 0), Vector3(24, SLAB, 16)],
-			[Vector3(15.5, sy, 0), Vector3(19, SLAB, 16)],
-			[Vector3(27.5, sy, -5.0), Vector3(5, SLAB, 6.0)],
-			[Vector3(27.5, sy, 7.25), Vector3(5, SLAB, 1.5)],
-			[Vector3(0, sy, 1.1), Vector3(12, SLAB, 8.2)]]:
-		_box("floor_tile", piece[0], piece[1])
-		_collider(piece[0], piece[1])
+	const HX := 31.0       # half width  (x -31..31)
+	const ZN := -5.0       # north wall z
+	const ZS := 4.5        # south facade z (door line)
+	const FH := 3.8        # storey height
+	const NF := 4          # ground + 3 upper floors
+	const TOP := 15.2
+	const COR_Z := 1.8     # corridor / veranda wall
+	const SW0 := -30.8     # stairwell x range
+	const SW1 := -24.4
+	const HOL0 := -3.4     # stairwell open hole z range
+	const HOL1 := 1.8
+	const ROOM_X := [-8.0, 0.0, 8.0, 16.0]
 
-	var G := 4.3
-	# Ground floor partitions.
-	_wall_x(-1.5, -29, 29, 0, G, [[-24.0, -22.0], [-9.0, -7.5], [-1.0, 1.0], [7.5, 9.0], [20.0, 22.0], [25.0, 30.0]])
-	_wall_z(-12, -8, -1.5, 0, G, [])
-	_wall_z(-5, -8, -1.5, 0, G, [])
-	_wall_z(5, -8, -1.5, 0, G, [])
-	_wall_z(12, -8, -1.5, 0, G, [])
-	_wall_x(1.0, -29, 29, 0, G, [[-18.0, -16.0], [-1.6, 1.6], [13.0, 15.0], [25.0, 30.0]])
-	_wall_z(-8, 1.0, 8, 0, G, [])
-	_wall_z(8, 1.0, 8, 0, G, [])
-	_wall_z(-24, 1.0, 8, 0, G, [])
+	var zc := (ZN + ZS) * 0.5
+	var depth := ZS - ZN
 
-	# Ground floor furniture.
-	_courtroom(-20.5, -4.75, 17, 6.5, 0.0)
-	_courtroom(20.5, -4.75, 17, 6.5, 0.0)
-	_desk(-8.5, -6.2, 2.0, 0.9)
-	_chair(-8.5, -7.0, "+z", "fabric_maroon")
-	_bookshelf(-6.0, -6.5, 2.6, 2.2, false)
-	_table(-9.0, -3.2, 2.0, 1.0)
-	_chair(-9.0, -2.6, "+z")
-	_desk(-2.5, -5.8, 2.0, 0.8)
-	_chair(-2.5, -6.35, "+z")
-	_desk(1.0, -5.8, 2.0, 0.8)
-	_chair(1.0, -6.35, "+z")
-	_wardrobe(4.4, -4.6, 1.6, "wood", false)
-	_bookshelf(-1.0, -7.4, 3.0, 2.0)
-	_bookshelf(6.0, -6.0, 3.0, 2.2, false)
-	_bookshelf(11.4, -5.0, 3.6, 2.2, false)
-	_table(8.6, -3.4, 2.0, 1.0)
-	_chair(8.6, -2.8, "+z")
-	_bench(-4.6, 4.6, 1.4)
-	_bench(4.6, 4.6, 1.4)
-	_bench(-4.6, 6.4, 1.4)
-	_bench(4.6, 6.4, 1.4)
-	_box("dark", Vector3(-5.94, 2.0, 5.0), Vector3(0.06, 1.2, 2.4))
-	_box("dark", Vector3(0, 2.2, 7.84), Vector3(1.8, 1.0, 0.06))
-	_wall_x(4.5, -29, -24, 0, G, [[-27.0, -26.0]])
-	_toilet(-25.4, 2.4, "+z")
-	_basin(-28.2, 2.4)
-	_shower(-27.6, 6.6)
-	_toilet(-25.4, 6.8, "+z")
-	_sofa(-19.0, 2.6, 2.2, "-z", "fabric_dark")
-	_sofa(-15.5, 2.6, 2.2, "-z", "fabric_dark")
-	_table(-17.2, 5.0, 2.4, 1.2)
-	_chair(-17.2, 5.9, "-z")
-	_chair(-17.2, 4.1, "+z")
-	_bookshelf(-9.0, 2.6, 2.6, 2.0, false)
-	_bookshelf(11.0, 2.3, 3.0, 2.2)
-	_bookshelf(16.0, 2.3, 3.0, 2.2)
-	_table(12.0, 5.4, 2.2, 1.0)
-	_chair(12.0, 6.0, "-z")
-	_table(18.0, 5.4, 2.2, 1.0)
-	_chair(18.0, 6.0, "-z")
+	# Ground floor slab + roof ceiling.
+	_box("floor_tile", Vector3(0, -0.1, zc), Vector3(HX * 2, 0.2, depth))
+	_collider(Vector3(0, -0.1, zc), Vector3(HX * 2, 0.2, depth))
+	_box("plaster_white", Vector3(0, TOP + 0.1, zc), Vector3(HX * 2, 0.2, depth))
 
-	# Staircase (x 25..30, z -1.5..6.5) rising north.
-	var steps := 16
-	var rise := 4.3 / float(steps)
-	for i in steps:
-		var swap := 6.35 - i * 0.47
-		_box("floor_tile", Vector3(27.5, (i + 1) * rise * 0.5, swap), Vector3(4.6, (i + 1) * rise, 0.5))
-	# Smooth ramp collider from z=6.6 (y=0) to z=-2.0 (y=4.3) so the player can walk up.
-	var mr_run := 8.6
-	var mr_len := sqrt(mr_run * mr_run + 4.3 * 4.3)
-	_ramp_collider(Vector3(27.5, 2.15, (6.6 - 2.0) * 0.5), Vector3(4.6, 0.2, mr_len), atan2(4.3, mr_run), 0.0)
+	# Outer walls (north, east, west full height).
+	_solid("wall_cream", Vector3(0, TOP * 0.5, ZN), Vector3(HX * 2, TOP, 0.3))
+	_solid("wall_cream", Vector3(HX, TOP * 0.5, zc), Vector3(0.3, TOP, depth))
+	_solid("wall_cream", Vector3(-HX, TOP * 0.5, zc), Vector3(0.3, TOP, depth))
+	# South wall only on the ground floor (door opening x -1.3..1.3), upper floors
+	# are open verandas (piers + parapet).
+	_solid("wall_cream", Vector3((-HX - 1.3) * 0.5, FH * 0.5, ZS), Vector3(HX - 1.3, FH, 0.3))
+	_solid("wall_cream", Vector3((1.3 + HX) * 0.5, FH * 0.5, ZS), Vector3(HX - 1.3, FH, 0.3))
+	_box("wall_cream", Vector3(0, FH - 0.4, ZS), Vector3(2.6, 0.8, 0.3))
 
-	# First floor.
-	var F := 4.3
-	_wall_x(1.0, -29, 29, F, G, [[-24.0, -22.0], [-9.0, -7.5], [-1.0, 1.0], [7.5, 9.0], [20.0, 22.0], [25.0, 30.0]])
-	_wall_z(-12, -8, 1.0, F, G, [])
-	_wall_z(-4, -8, 1.0, F, G, [])
-	_wall_z(8, -8, 1.0, F, G, [])
-	_wall_z(12, -8, 1.0, F, G, [])
-	_wall_x(5.2, -29, 29, F, G, [[-18.0, -16.0], [-6.0, 6.0], [13.0, 15.0], [25.0, 30.0]])
-	_wall_z(-8, 5.2, 8, F, G, [])
-	_wall_z(24, 5.2, 8, F, G, [])
-	_courtroom(-20.5, -3.5, 17, 9.0, F, true)
-	_courtroom(20.5, -3.5, 17, 9.0, F, true)
-	_desk(-8.0, -5.6, 2.0, 0.9)
-	_chair(-8.0, -6.2, "+z", "fabric_maroon")
-	_bookshelf(-5.0, -6.0, 2.4, 2.2, false)
-	_table(-8.5, -3.0, 2.0, 1.0)
-	_chair(-8.5, -2.4, "+z")
-	_bookshelf(-3.0, -7.4, 3.0, 2.2)
-	_bookshelf(1.0, -7.4, 3.0, 2.2)
-	_bookshelf(5.0, -7.4, 3.0, 2.2)
-	_table(1.0, -4.0, 2.6, 1.1)
-	_chair(1.0, -3.4, "+z")
-	_chair(1.0, -4.6, "-z")
-	_sofa(-25.0, 6.6, 2.2, "-z", "fabric_dark")
-	_sofa(-21.0, 6.6, 2.2, "-z", "fabric_dark")
-	_table(-23.0, 7.0, 1.6, 0.6, 0.45)
-	_bookshelf(10.0, 5.7, 2.6, 2.2)
-	_bookshelf(14.0, 5.7, 2.6, 2.2)
-	_bookshelf(18.0, 5.7, 2.6, 2.2)
-	# Balcony railings around the double-height hall opening.
-	_box("wood", Vector3(0, F + 0.55, 5.2), Vector3(12, 1.1, 0.1))
-	_box("wood", Vector3(-6, F + 0.55, 6.6), Vector3(0.1, 1.1, 2.8))
-	_box("wood", Vector3(6, F + 0.55, 6.6), Vector3(0.1, 1.1, 2.8))
-	_box("wood", Vector3(25, F + 0.55, 2.5), Vector3(0.1, 1.1, 8.0))
-	_box("wood", Vector3(27.5, F + 0.55, 6.5), Vector3(5.0, 1.1, 0.1))
+	# ---- Upper floor slabs (with the stairwell hole) ----
+	for f in range(1, NF):
+		var sy := float(f) * FH - 0.08
+		# A: east of the stairwell (full depth)
+		_box("floor_tile", Vector3((-24.4 + HX) * 0.5, sy, zc), Vector3(HX + 24.4, 0.16, depth))
+		_collider(Vector3((-24.4 + HX) * 0.5, sy, zc), Vector3(HX + 24.4, 0.16, depth))
+		# C: north landing strip of the stairwell
+		_box("floor_tile", Vector3((SW0 + SW1) * 0.5, sy, (ZN + HOL0) * 0.5), Vector3(SW1 - SW0, 0.16, HOL0 - ZN))
+		_collider(Vector3((SW0 + SW1) * 0.5, sy, (ZN + HOL0) * 0.5), Vector3(SW1 - SW0, 0.16, HOL0 - ZN))
+		# D: corridor in front of the stairs
+		_box("floor_tile", Vector3((SW0 + SW1) * 0.5, sy, (HOL1 + ZS) * 0.5), Vector3(SW1 - SW0, 0.16, ZS - HOL1))
+		_collider(Vector3((SW0 + SW1) * 0.5, sy, (HOL1 + ZS) * 0.5), Vector3(SW1 - SW0, 0.16, ZS - HOL1))
+		# thin west strip
+		_box("floor_tile", Vector3(-31.0, sy, zc), Vector3(0.4, 0.16, depth))
+		_collider(Vector3(-31.0, sy, zc), Vector3(0.4, 0.16, depth))
 
-	# Markers.
-	_marker(interior, "RoomEntranceHall", Vector3(0, 0.2, 5.5))
-	_marker(interior, "RoomCorridor", Vector3(0, 0.2, 0.0))
-	_marker(interior, "RoomCourtroom1", Vector3(-20.5, 0.2, -4.7))
-	_marker(interior, "RoomCourtroom2", Vector3(20.5, 0.2, -4.7))
-	_marker(interior, "RoomJudgeChamber", Vector3(-8.5, 0.2, -4.5))
-	_marker(interior, "RoomClerkOffice", Vector3(0, 0.2, -4.5))
-	_marker(interior, "RoomRecords", Vector3(8.5, 0.2, -4.5))
-	_marker(interior, "RoomToilets", Vector3(-26.5, 0.2, 2.5))
-	_marker(interior, "RoomBarRoom", Vector3(-16.0, 0.2, 4.5))
-	_marker(interior, "RoomStairs", Vector3(27.5, 0.2, 4.5))
-	_marker(interior, "RoomCourtroom3", Vector3(-20.5, 4.5, -3.5))
-	_marker(interior, "RoomCourtroom4", Vector3(20.5, 4.5, -3.5))
-	_marker(interior, "RoomChiefMagistrate", Vector3(-8.0, 4.5, -4.5))
-	_marker(interior, "RoomLibrary", Vector3(1.0, 4.5, -4.5))
-	_marker(interior, "RoomBalcony", Vector3(0, 4.5, 6.6))
-	_marker(interior, "RoomBarLounge", Vector3(-23.0, 4.5, 6.6))
-	_marker(interior, "RoomUpperRecords", Vector3(15.0, 4.5, 6.6))
+	# ---- Per-floor walls, verandas, stairs, furniture ----
+	for f in NF:
+		var y0 := float(f) * FH
+		# Corridor north wall (z = COR_Z) with doorways into the rooms + stair opening.
+		_wall_x(COR_Z, SW1, HX, y0, FH, [[-16.5, -14.5], [-4.5, -3.5], [3.5, 4.5], [11.5, 12.5], [23.0, 24.5]])
+		# Room dividers along x.
+		for rx in ROOM_X:
+			_wall_z(rx, ZN, COR_Z, y0, FH, [])
+		# Stairwell east wall (x = SW1) from north to corridor.
+		_wall_z(SW1, ZN, COR_Z, y0, FH, [])
+		# South veranda (upper floors): the building facade (brick piers + white
+		# balustrades) is the visible front; add an invisible edge barrier so the
+		# player cannot fall off the open veranda.
+		if f >= 1:
+			for i in 12:
+				var ax := -HX + (float(i) + 0.5) * (2.0 * HX / 12.0)
+				_collider(Vector3(ax, y0 + 0.47, ZS), Vector3(5.0, 0.95, 0.3))
+		# Stairs: even floor -> east lane ascending north; odd -> west lane ascending south.
+		if f < NF - 1:
+			var lane_x := -25.95 if f % 2 == 0 else -29.25
+			var steps := 14
+			var rise := FH / float(steps)
+			for i in steps:
+				var z := (HOL1 - (float(i) + 0.5) * (HOL1 - HOL0) / float(steps)) if f % 2 == 0 else (HOL0 + (float(i) + 0.5) * (HOL1 - HOL0) / float(steps))
+				_box("wood", Vector3(lane_x, y0 + (float(i) + 1) * rise * 0.5, z), Vector3(2.9, (float(i) + 1) * rise, 0.38))
+			var run := HOL1 - HOL0
+			var rlen := sqrt(run * run + FH * FH)
+			var ang := atan2(FH, run) * (1.0 if f % 2 == 0 else -1.0)
+			_ramp_collider(Vector3(lane_x, y0 + FH * 0.5, (HOL0 + HOL1) * 0.5), Vector3(2.9, 0.2, rlen), ang, 0.0)
 
-	# Lights.
-	for lx in [-24.0, -12.0, 0.0, 12.0, 24.0]:
-		_light(interior, Vector3(lx, 3.6, 0.0), 1.3, 11.0)
-		_light(interior, Vector3(lx, 7.6, 0.0), 1.2, 11.0)
-	_light(interior, Vector3(0, 6.5, 5.8), 1.5, 13.0)
+		# --- Room furniture (absolute Y via y0) ---
+		_courtroom(-16.2, (ZN + COR_Z) * 0.5, 16.4, COR_Z - ZN, y0, true)
+		_courtroom(23.5, (ZN + COR_Z) * 0.5, 15.0, COR_Z - ZN, y0, true)
+		# Judge / magistrate chamber (x -8..0)
+		_box("wood", Vector3(-5.5, y0 + 0.76, -3.6), Vector3(2.0, 0.08, 0.9))
+		_box("wood", Vector3(-5.5, y0 + 0.38, -3.6), Vector3(1.84, 0.76, 0.08))
+		_box("fabric_maroon", Vector3(-5.5, y0 + 1.15, -4.15), Vector3(0.5, 0.9, 0.12))
+		_box("wood", Vector3(-7.4, y0 + 1.0, -2.2), Vector3(0.4, 2.0, 2.2))
+		_box("wood", Vector3(-2.5, y0 + 0.76, -1.6), Vector3(1.8, 0.08, 0.9))
+		# Clerk office (x 0..8)
+		_box("wood", Vector3(2.0, y0 + 0.76, -3.6), Vector3(2.0, 0.08, 0.8))
+		_box("wood", Vector3(2.0, y0 + 0.38, -3.6), Vector3(1.84, 0.76, 0.08))
+		_box("wood", Vector3(5.0, y0 + 0.76, -3.6), Vector3(2.0, 0.08, 0.8))
+		_box("wood", Vector3(5.0, y0 + 0.38, -3.6), Vector3(1.84, 0.76, 0.08))
+		_box("wood", Vector3(7.4, y0 + 1.0, -2.6), Vector3(0.4, 2.0, 1.6))
+		# Records (x 8..16)
+		for sx in [9.6, 11.8, 14.0]:
+			_box("wood", Vector3(sx, y0 + 1.0, -4.3), Vector3(0.4, 2.0, 1.2))
+			_box("fabric_maroon", Vector3(sx, y0 + 0.6, -4.28), Vector3(0.42, 0.25, 1.18))
+			_box("fabric_blue", Vector3(sx, y0 + 1.15, -4.28), Vector3(0.42, 0.25, 1.18))
+		_box("wood", Vector3(12.0, y0 + 0.76, -1.8), Vector3(2.2, 0.08, 0.9))
+		# Corridor benches + notice boards.
+		_box("wood", Vector3(-12.0, y0 + 0.42, 3.9), Vector3(2.0, 0.1, 0.42))
+		_box("wood", Vector3(-12.0, y0 + 0.72, 4.1), Vector3(2.0, 0.45, 0.07))
+		_box("wood", Vector3(12.0, y0 + 0.42, 3.9), Vector3(2.0, 0.1, 0.42))
+		_box("wood", Vector3(12.0, y0 + 0.72, 4.1), Vector3(2.0, 0.45, 0.07))
 
-	# Entrance spawn + exit trigger (returns to the porch).
-	_marker(interior, "Spawn", Vector3(0, 0.2, 6.6))
-	_trigger(interior, "Exit", Vector3(0, 1.2, 7.6), Vector3(2.6, 2.4, 0.7), {
-		"return_to_entry": true, "cooldown_seconds": 1.2})
+	# Entrance hall markers etc.
+	_marker(interior, "RoomEntranceHall", Vector3(0, 0.2, 3.2))
+	_marker(interior, "RoomCorridor", Vector3(10, 0.2, 3.0))
+	_marker(interior, "RoomCourtroom1", Vector3(-16.2, 0.2, -1.5))
+	_marker(interior, "RoomCourtroom2", Vector3(23.5, 0.2, -1.5))
+	_marker(interior, "RoomJudgeChamber", Vector3(-4.0, 0.2, -2.5))
+	_marker(interior, "RoomClerkOffice", Vector3(4.0, 0.2, -2.5))
+	_marker(interior, "RoomRecords", Vector3(12.0, 0.2, -2.5))
+	_marker(interior, "RoomStairs", Vector3(-27.6, 0.2, -0.8))
+	_marker(interior, "RoomCourtroom3", Vector3(-16.2, 4.0, -1.5))
+	_marker(interior, "RoomCourtroom4", Vector3(23.5, 4.0, -1.5))
+	_marker(interior, "RoomBalcony", Vector3(0, 4.0, 3.4))
+	_marker(interior, "RoomFloor3", Vector3(0, 7.8, 3.2))
+	_marker(interior, "RoomFloor4", Vector3(0, 11.6, 3.2))
+	_marker(interior, "Spawn", Vector3(0, 0.2, 3.4))
+
+	# Veranda benches on upper floors.
+	for f in range(1, NF):
+		var y0 := float(f) * FH
+		_box("wood", Vector3(-20.0, y0 + 0.42, 3.95), Vector3(2.2, 0.1, 0.42))
+		_box("wood", Vector3(20.0, y0 + 0.42, 3.95), Vector3(2.2, 0.1, 0.42))
+
+	# Lights per floor.
+	for f in NF:
+		var ly := float(f) * FH + 3.1
+		for lx in [-20.0, -10.0, 0.0, 10.0, 20.0, 27.0]:
+			_light(interior, Vector3(lx, ly, -2.0), 1.1, 10.0)
+		_light(interior, Vector3(0, ly, 3.3), 1.3, 11.0)
+		_light(interior, Vector3(-27.0, ly, 0.0), 1.1, 8.0)
+
 	_commit_meshes(interior)
 	_save("res://scenes/interiors/main_court_interior.tscn")
 	_st = st_saved
+

@@ -36,9 +36,11 @@ if (fs.existsSync('scenes/environment/landmarks/academic_building.tscn')) {
   if (!/plaster_trim\.tres/.test(b)) fail('academic_building.tscn: missing plaster_trim material');
   if (!/window_dark\.tres/.test(b)) fail('academic_building.tscn: missing window_dark material');
   if (!/veranda_shadow\.tres|recess_dark\.tres/.test(b)) fail('academic_building.tscn: missing veranda recess material');
-  for (const name of ['BrickWork', 'Trims', 'Windows', 'Recess', 'StairBoxL', 'StairBoxR', 'CollisionShape3D']) {
+  for (const name of ['BrickWork', 'Trims', 'Windows', 'Recess', 'StairBoxL', 'StairBoxR']) {
     if (!new RegExp('\\[node name="' + name + '"').test(b)) fail('academic_building.tscn: missing node ' + name);
   }
+  // Walk-in building: the solid collision block is gone; the court interior provides the colliders.
+  if (/CollisionShape3D/.test(b)) fail('academic_building.tscn: building collision block should be removed (walk-in)');
   if (!/ArrayMesh/.test(b)) fail('academic_building.tscn: geometry was not baked into meshes');
   if (b.length < 200000) fail('academic_building.tscn: mesh payload suspiciously small');
 }

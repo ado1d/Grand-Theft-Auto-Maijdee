@@ -11,10 +11,13 @@ const SHOTS := [
 	["house_b", "res://scenes/interiors/house_interior_b.tscn", Vector3(1.5, 1.7, 3.1), Vector3(-2.0, 1.1, -1.0)],
 	["house_c", "res://scenes/interiors/house_interior_c.tscn", Vector3(1.5, 1.7, 2.6), Vector3(-1.4, 1.1, -0.8)],
 	["house_d", "res://scenes/interiors/house_interior_d.tscn", Vector3(1.5, 1.7, 3.1), Vector3(-2.2, 1.1, -0.8)],
-	["main_court_hall", "res://scenes/interiors/main_court_interior.tscn", Vector3(0, 1.7, 6.8), Vector3(-4, 2.0, -1)],
-	["main_court_room1", "res://scenes/interiors/main_court_interior.tscn", Vector3(-12.5, 1.8, 0.4), Vector3(-20.5, 1.3, -7)],
-	["main_court_balcony", "res://scenes/interiors/main_court_interior.tscn", Vector3(4.5, 5.8, 4.6), Vector3(-3, 1.0, 6.6)],
-	["main_court_upper", "res://scenes/interiors/main_court_interior.tscn", Vector3(-12.5, 6.0, 0.0), Vector3(-20.5, 5.2, -7)],
+	["main_court_hall", "res://scenes/interiors/main_court_interior.tscn", Vector3(0, 1.7, 4.2), Vector3(-6, 1.4, -2)],
+	["main_court_room1", "res://scenes/interiors/main_court_interior.tscn", Vector3(-9.5, 1.8, 0.8), Vector3(-18, 1.2, -3)],
+	["main_court_room1_world", "res://scenes/environment/landmarks/shaheed_minar_road.tscn", Vector3(-10.0, 1.7, -23.2), Vector3(-19.0, 1.2, -26.2)],
+	["main_court_stairs", "res://scenes/interiors/main_court_interior.tscn", Vector3(-21.5, 1.8, 3.2), Vector3(-27.5, 1.5, -1.5)],
+	["main_court_balcony", "res://scenes/environment/landmarks/shaheed_minar_road.tscn", Vector3(1.6, 5.4, -19.2), Vector3(1.6, 4.5, 0.0)],
+	["main_court_upper", "res://scenes/environment/landmarks/shaheed_minar_road.tscn", Vector3(6.0, 9.4, -19.3), Vector3(-10.0, 8.4, -20.5)],
+	["main_court_top", "res://scenes/environment/landmarks/shaheed_minar_road.tscn", Vector3(1.6, 13.0, -19.2), Vector3(1.6, 12.1, 0.0)],
 ]
 
 var _idx := 0

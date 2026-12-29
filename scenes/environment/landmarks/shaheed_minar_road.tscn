@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 id="uid://shaheed-minar-road-scene"]
+[gd_scene load_steps=22 format=3 id="uid://shaheed-minar-road-scene"]
 
 [ext_resource type="PackedScene" id="uid://road-wide-scene" path="res://scenes/environment/road_network/road_wide.tscn"]
 [ext_resource type="PackedScene" id="uid://academic-building-scene" path="res://scenes/environment/landmarks/academic_building.tscn"]
@@ -15,7 +15,6 @@
 [ext_resource type="StandardMaterial3D" id="grass_material" path="res://assets/materials/grass.tres"]
 [ext_resource type="StandardMaterial3D" id="plaster_white_material" path="res://assets/materials/plaster_white.tres"]
 [ext_resource type="PackedScene" id="uid://main-court-interior" path="res://scenes/interiors/main_court_interior.tscn"]
-[ext_resource type="Script" id="uid://door-interaction-script" path="res://scripts/door_interaction.gd"]
 
 [sub_resource type="BoxMesh" id="compound_ground_mesh"]
 size = Vector3(64, 0.1, 18)
@@ -38,9 +37,6 @@ size = Vector3(0.045, 1.3, 0.045)
 
 [sub_resource type="BoxMesh" id="gate_rail_mesh"]
 size = Vector3(0.06, 0.06, 1.75)
-
-[sub_resource type="BoxShape3D" id="court_entrance_shape"]
-size = Vector3(2.6, 2.6, 0.9)
 
 [node name="ShaheedMinarRoad" type="Node3D"]
 
@@ -316,17 +312,7 @@ mesh = SubResource("gate_bar_mesh")
 position = Vector3(0, 0, 1.65)
 
 [node name="MainCourtInterior" parent="." instance=ExtResource("uid://main-court-interior")]
-position = Vector3(0, -90, 0)
-
-[node name="CourtEntrance" type="Area3D" parent="."]
-position = Vector3(0, 1.3, -15.4)
-script = ExtResource("uid://door-interaction-script")
-use_relative = true
-relative_offset = Vector3(0, -91.1, 22)
-cooldown_seconds = 1.2
-
-[node name="Shape" type="CollisionShape3D" parent="CourtEntrance"]
-shape = SubResource("court_entrance_shape")
+position = Vector3(0, 0, -22.5)
 
 [node name="ScreenshotCamera" type="Marker3D" parent="."]
 position = Vector3(4, 2.6, 11)

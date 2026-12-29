@@ -47,18 +47,23 @@ if (!rm || parseFloat(rm[1]) > -150) fail('player_controller.gd: respawn_height 
 
 
 // --- Main Judge Court (Shaheed Minar Road building) ---
+// Walk-in 4-storey building: interior sits inside the building hull, stairs to
+// every floor, open verandas on the upper floors.
 const mc = read('scenes/interiors/main_court_interior.tscn');
 for (const n of ['RoomCourtroom1', 'RoomCourtroom2', 'RoomCourtroom3', 'RoomCourtroom4',
   'RoomJudgeChamber', 'RoomClerkOffice', 'RoomRecords', 'RoomCorridor', 'RoomEntranceHall',
-  'RoomStairs', 'RoomBalcony', 'Exit', 'Spawn']) {
+  'RoomStairs', 'RoomBalcony', 'RoomFloor3', 'RoomFloor4', 'Spawn']) {
   if (!mc.includes('[node name="' + n + '"')) fail('main_court_interior.tscn: missing ' + n);
 }
 const sm = read('scenes/environment/landmarks/shaheed_minar_road.tscn');
 if (!/main_court_interior\.tscn/.test(sm)) fail('shaheed_minar_road.tscn: missing main court interior');
-if (!/CourtEntrance/.test(sm)) fail('shaheed_minar_road.tscn: missing CourtEntrance trigger');
+if (/CourtEntrance/.test(sm)) fail('shaheed_minar_road.tscn: CourtEntrance teleport should be removed');
+if (!/name="MainCourtInterior"[^\n]*\nposition = Vector3\(0, 0, -22\.5\)/.test(sm))
+  fail('shaheed_minar_road.tscn: MainCourtInterior must sit inside the building at (0,0,-22.5)');
 if (!/GatePillarL/.test(sm) || !/GateLeafL/.test(sm)) fail('shaheed_minar_road.tscn: missing compound gate');
 const ab = read('scenes/environment/landmarks/academic_building.tscn');
 if (!/\[node name="Door"/.test(ab)) fail('academic_building.tscn: missing entrance door mesh');
+if (/CollisionShape3D|BoxShape3D/.test(ab)) fail('academic_building.tscn: building collision must be removed (walk-in)');
 
 if (bad === 0) console.log('INTERIORS CHECK OK');
 process.exit(bad === 0 ? 0 : 1);

@@ -69,3 +69,22 @@
   returning so it cannot immediately re-fire.
 - New tests: `tools/test_stairs.gd` (player walks up to y=4.3 first floor) and
   `tools/test_exit_fall.gd` (exit returns outside and player stays on ground).
+
+## Fix: 4-storey walk-in Main Judge Court + open verandas to the street
+
+- Rebuilt `main_court_interior.tscn` INSIDE the Shaheed Minar Road building
+  (same footprint, 4 storeys x 3.8 m = 15.2 m): ground entrance hall, corridor,
+  4 courtrooms (one per floor pair), judge's chamber, clerk office, records,
+  stairwell with 3 switchback flights (east lane up, west lane up, east lane up)
+  reaching the top floor (y = 11.4), open verandas on floors 2-4.
+- Building is now walk-in: removed `CourtEntrance` teleport + the building's
+  solid collision block; interior at (0,0,-22.5) inside the hull.
+- Building facade aligned to the deeper interior verandas: hollow brick shell
+  (no more solid core filling the rooms), building brick piers + white
+  balustrades + arches are the visible veranda front, interior corridor wall is
+  the veranda back wall. Decorative fake stairs removed from the generator.
+- Tests: new `tools/test_top_floor.gd` (RED before wiring: interior underground
+  + CourtEntrance present; GREEN after: player walks from porch up to all 4
+  floors 3.8 / 7.66 / 11.4 and veranda rays to the street hit nothing);
+  `test_enterable_buildings.gd` updated (no teleport, marker + position checks);
+  `test_stairs.gd` uses the new stairwell; checkers updated.
