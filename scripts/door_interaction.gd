@@ -14,6 +14,7 @@ class_name DoorTeleporter
 @export var return_to_entry: bool = false
 
 static var last_entry_position: Vector3 = Vector3.ZERO
+static var last_entry_trigger: Vector3 = Vector3.ZERO
 static var has_entry_position: bool = false
 
 var _cooldown: float = 0.0
@@ -33,9 +34,16 @@ func _on_body_entered(body: Node3D) -> void:
 	if return_to_entry:
 		if not has_entry_position:
 			return
-		body.global_position = last_entry_position + Vector3(0.0, 0.2, 0.0)
+		# Step back out of the entrance trigger so it cannot immediately re-fire.
+		var back := last_entry_position
+		var away := Vector3(back.x - last_entry_trigger.x, 0.0, back.z - last_entry_trigger.z)
+		if away.length() < 0.05:
+			away = Vector3(0.0, 0.0, 1.0)
+		back += away.normalized() * 1.2
+		body.global_position = back + Vector3(0.0, 0.2, 0.0)
 	else:
 		last_entry_position = body.global_position
+		last_entry_trigger = global_position
 		has_entry_position = true
 		if use_relative:
 			body.global_position = global_position + relative_offset

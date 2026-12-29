@@ -70,7 +70,7 @@ func _physics_process(_d: float) -> bool:
 		else:
 			exit_node.call("_on_body_entered", _player)
 			print("court exit -> ", _player.global_position, " (entry ", _entry_pos, ")")
-			if not _near(_player.global_position, _entry_pos + Vector3(0, 0.2, 0), 0.8):
+			if not _near(_player.global_position, _entry_pos + Vector3(0, 0.2, 0), 2.2):
 				_fail_msg("court exit did not return to the entrance")
 		# --- Houses ---
 		_chunk = load("res://scenes/environment/chunks/residential_chunk.tscn").instantiate()
@@ -107,7 +107,7 @@ func _physics_process(_d: float) -> bool:
 					ex.call("_on_body_entered", _player)
 					found = true
 					print("house exit -> ", _player.global_position, " (entry ", _house_entry, ")")
-					if not _near(_player.global_position, _house_entry + Vector3(0, 0.2, 0), 0.8):
+					if not _near(_player.global_position, _house_entry + Vector3(0, 0.2, 0), 2.2):
 						_fail_msg("house exit did not return to the door (got %s)" % str(_player.global_position))
 		if not found:
 			_fail_msg("house interior containing the player was not found")
@@ -149,7 +149,7 @@ func _physics_process(_d: float) -> bool:
 		else:
 			ex.call("_on_body_entered", _player)
 			print("main court exit -> ", _player.global_position, " (entry ", _court_entry, ")")
-			if not _near(_player.global_position, _court_entry + Vector3(0, 0.2, 0), 0.8):
+			if not _near(_player.global_position, _court_entry + Vector3(0, 0.2, 0), 2.2):
 				_fail_msg("main court exit did not return to the porch")
 		print("ENTERABLE BUILDINGS TEST %s" % ("OK" if _fail == 0 else "FAILED"))
 		quit(0 if _fail == 0 else 1)

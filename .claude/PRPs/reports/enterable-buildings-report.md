@@ -57,3 +57,15 @@
 - Verified: tools/test_enterable_buildings.gd covers the main court entry/exit and
   all room markers; check-interiors.js PASS; captures of the courtroom, balcony
   and hall reviewed; porch door visible in landmark captures.
+
+## Fix: stairs climbable + safe exit
+
+- Staircases were vertical box steps with no walkable slope and walls crossing
+  the stairwell; added invisible ramp colliders (`_ramp_collider`) to the main
+  court staircase (and the judge court staircase) and opened the ground/first
+  floor corridor walls at the stairwell (x 25..30) so the player can walk to
+  the first floor.
+- DoorTeleporter now pushes the player 1.2 m out of the entrance trigger when
+  returning so it cannot immediately re-fire.
+- New tests: `tools/test_stairs.gd` (player walks up to y=4.3 first floor) and
+  `tools/test_exit_fall.gd` (exit returns outside and player stays on ground).

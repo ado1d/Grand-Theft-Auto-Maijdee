@@ -111,6 +111,18 @@ func _collider(c: Vector3, s: Vector3) -> void:
 	_body.add_child(cs)
 
 
+
+func _ramp_collider(center: Vector3, size: Vector3, rot_x: float = 0.0, rot_z: float = 0.0) -> void:
+	# Invisible inclined collider so the player can walk up a staircase.
+	var shape := BoxShape3D.new()
+	shape.size = size
+	var cs := CollisionShape3D.new()
+	cs.shape = shape
+	cs.position = center
+	cs.rotation = Vector3(rot_x, 0.0, rot_z)
+	_body.add_child(cs)
+
+
 func _commit_meshes(parent: Node) -> void:
 	for key in _st.keys():
 		var mesh: ArrayMesh = _st[key].commit()
@@ -523,7 +535,8 @@ func _build_court_rooms(interior: Node3D) -> void:
 		var x := -8.6 - i * 0.28
 		var y := 2.3 * float(i + 1) / float(steps) * 0.5
 		_box("wood", Vector3(x, y, 0.9), Vector3(0.3, 0.14, 1.3))
-		_collider(Vector3(x, y, 0.9), Vector3(0.3, 0.14, 1.3))
+	# Ramp collider over the steps (x -8.5 at y=0 -> x -11.5 at y=2.3).
+	_ramp_collider(Vector3(-9.95, 1.15, 0.9), Vector3(1.3, 0.2, 3.86), 0.0, -atan2(2.3, 3.1))
 
 	_marker(interior, "RoomCourtroom", Vector3(-5.5, 0.2, -4.2))
 	_marker(interior, "RoomJudgeChamber", Vector3(6.5, 0.2, -4.2))
@@ -843,12 +856,12 @@ func _build_main_court_interior() -> void:
 
 	var G := 4.3
 	# Ground floor partitions.
-	_wall_x(-1.5, -29, 29, 0, G, [[-24.0, -22.0], [-9.0, -7.5], [-1.0, 1.0], [7.5, 9.0], [20.0, 22.0]])
+	_wall_x(-1.5, -29, 29, 0, G, [[-24.0, -22.0], [-9.0, -7.5], [-1.0, 1.0], [7.5, 9.0], [20.0, 22.0], [25.0, 30.0]])
 	_wall_z(-12, -8, -1.5, 0, G, [])
 	_wall_z(-5, -8, -1.5, 0, G, [])
 	_wall_z(5, -8, -1.5, 0, G, [])
 	_wall_z(12, -8, -1.5, 0, G, [])
-	_wall_x(1.0, -29, 29, 0, G, [[-18.0, -16.0], [-1.6, 1.6], [13.0, 15.0], [25.5, 27.0]])
+	_wall_x(1.0, -29, 29, 0, G, [[-18.0, -16.0], [-1.6, 1.6], [13.0, 15.0], [25.0, 30.0]])
 	_wall_z(-8, 1.0, 8, 0, G, [])
 	_wall_z(8, 1.0, 8, 0, G, [])
 	_wall_z(-24, 1.0, 8, 0, G, [])
@@ -901,11 +914,14 @@ func _build_main_court_interior() -> void:
 	for i in steps:
 		var swap := 6.35 - i * 0.47
 		_box("floor_tile", Vector3(27.5, (i + 1) * rise * 0.5, swap), Vector3(4.6, (i + 1) * rise, 0.5))
-		_collider(Vector3(27.5, (i + 1) * rise * 0.5, swap), Vector3(4.6, (i + 1) * rise, 0.5))
+	# Smooth ramp collider from z=6.6 (y=0) to z=-2.0 (y=4.3) so the player can walk up.
+	var mr_run := 8.6
+	var mr_len := sqrt(mr_run * mr_run + 4.3 * 4.3)
+	_ramp_collider(Vector3(27.5, 2.15, (6.6 - 2.0) * 0.5), Vector3(4.6, 0.2, mr_len), atan2(4.3, mr_run), 0.0)
 
 	# First floor.
 	var F := 4.3
-	_wall_x(1.0, -29, 29, F, G, [[-24.0, -22.0], [-9.0, -7.5], [-1.0, 1.0], [7.5, 9.0], [20.0, 22.0]])
+	_wall_x(1.0, -29, 29, F, G, [[-24.0, -22.0], [-9.0, -7.5], [-1.0, 1.0], [7.5, 9.0], [20.0, 22.0], [25.0, 30.0]])
 	_wall_z(-12, -8, 1.0, F, G, [])
 	_wall_z(-4, -8, 1.0, F, G, [])
 	_wall_z(8, -8, 1.0, F, G, [])
