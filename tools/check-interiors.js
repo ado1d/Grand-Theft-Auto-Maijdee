@@ -45,5 +45,20 @@ const pc = read('scripts/player_controller.gd');
 const rm = pc.match(/respawn_height: float = (-?[\d.]+)/);
 if (!rm || parseFloat(rm[1]) > -150) fail('player_controller.gd: respawn_height must be below the interiors (<= -150)');
 
+
+// --- Main Judge Court (Shaheed Minar Road building) ---
+const mc = read('scenes/interiors/main_court_interior.tscn');
+for (const n of ['RoomCourtroom1', 'RoomCourtroom2', 'RoomCourtroom3', 'RoomCourtroom4',
+  'RoomJudgeChamber', 'RoomClerkOffice', 'RoomRecords', 'RoomCorridor', 'RoomEntranceHall',
+  'RoomStairs', 'RoomBalcony', 'Exit', 'Spawn']) {
+  if (!mc.includes('[node name="' + n + '"')) fail('main_court_interior.tscn: missing ' + n);
+}
+const sm = read('scenes/environment/landmarks/shaheed_minar_road.tscn');
+if (!/main_court_interior\.tscn/.test(sm)) fail('shaheed_minar_road.tscn: missing main court interior');
+if (!/CourtEntrance/.test(sm)) fail('shaheed_minar_road.tscn: missing CourtEntrance trigger');
+if (!/GatePillarL/.test(sm) || !/GateLeafL/.test(sm)) fail('shaheed_minar_road.tscn: missing compound gate');
+const ab = read('scenes/environment/landmarks/academic_building.tscn');
+if (!/\[node name="Door"/.test(ab)) fail('academic_building.tscn: missing entrance door mesh');
+
 if (bad === 0) console.log('INTERIORS CHECK OK');
 process.exit(bad === 0 ? 0 : 1);

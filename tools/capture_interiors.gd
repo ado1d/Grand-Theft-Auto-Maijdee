@@ -11,6 +11,10 @@ const SHOTS := [
 	["house_b", "res://scenes/interiors/house_interior_b.tscn", Vector3(1.5, 1.7, 3.1), Vector3(-2.0, 1.1, -1.0)],
 	["house_c", "res://scenes/interiors/house_interior_c.tscn", Vector3(1.5, 1.7, 2.6), Vector3(-1.4, 1.1, -0.8)],
 	["house_d", "res://scenes/interiors/house_interior_d.tscn", Vector3(1.5, 1.7, 3.1), Vector3(-2.2, 1.1, -0.8)],
+	["main_court_hall", "res://scenes/interiors/main_court_interior.tscn", Vector3(0, 1.7, 6.8), Vector3(-4, 2.0, -1)],
+	["main_court_room1", "res://scenes/interiors/main_court_interior.tscn", Vector3(-12.5, 1.8, 0.4), Vector3(-20.5, 1.3, -7)],
+	["main_court_balcony", "res://scenes/interiors/main_court_interior.tscn", Vector3(4.5, 5.8, 4.6), Vector3(-3, 1.0, 6.6)],
+	["main_court_upper", "res://scenes/interiors/main_court_interior.tscn", Vector3(-12.5, 6.0, 0.0), Vector3(-20.5, 5.2, -7)],
 ]
 
 var _idx := 0

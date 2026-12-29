@@ -16,6 +16,9 @@ var _spawn_expect := Vector3.ZERO
 var _entry_pos := Vector3.ZERO
 var _chunk: Node
 var _house_entry := Vector3.ZERO
+var _main_court: Node
+var _court_entry := Vector3.ZERO
+var _court_spawn := Vector3.ZERO
 
 
 func _fail_msg(m: String) -> void:
@@ -108,6 +111,46 @@ func _physics_process(_d: float) -> bool:
 						_fail_msg("house exit did not return to the door (got %s)" % str(_player.global_position))
 		if not found:
 			_fail_msg("house interior containing the player was not found")
+		_stage = 4
+		_t = 0
+	elif _stage == 4 and _t >= 2:
+		# --- Main Judge Court (the big Shaheed Minar Road building) ---
+		_main_court = load("res://scenes/environment/landmarks/shaheed_minar_road.tscn").instantiate()
+		root.add_child(_main_court)
+		var mci: Node3D = _main_court.get_node_or_null("MainCourtInterior")
+		if mci == null:
+			_fail_msg("shaheed_minar_road: missing MainCourtInterior")
+		else:
+			for room in ["RoomCourtroom1", "RoomCourtroom2", "RoomCourtroom3", "RoomCourtroom4",
+					"RoomEntranceHall", "RoomCorridor", "RoomJudgeChamber", "RoomStairs", "RoomBalcony"]:
+				if _main_court.find_child(room, true, false) == null:
+					_fail_msg("main court: missing " + room)
+			_court_spawn = mci.global_position + Vector3(0, 0.2, 6.6)
+		_court_entry = Vector3(0, 0.6, -14.2)
+		_player.global_position = _court_entry
+		_stage = 5
+		_t = 0
+	elif _stage == 5 and _t >= 2:
+		var ce: Node = _main_court.get_node_or_null("CourtEntrance")
+		if ce == null:
+			_fail_msg("shaheed_minar_road: missing CourtEntrance trigger")
+		else:
+			ce.call("_on_body_entered", _player)
+			print("main court enter -> ", _player.global_position, " (expected ~", _court_spawn, ")")
+			if not _near(_player.global_position, _court_spawn, 1.0):
+				_fail_msg("main court entrance did not teleport inside")
+		_stage = 6
+		_t = 0
+	elif _stage == 6 and _t >= 80:
+		var mci: Node = _main_court.get_node_or_null("MainCourtInterior")
+		var ex: Node = mci.find_child("Exit", true, false) if mci else null
+		if ex == null:
+			_fail_msg("main court: missing interior Exit trigger")
+		else:
+			ex.call("_on_body_entered", _player)
+			print("main court exit -> ", _player.global_position, " (entry ", _court_entry, ")")
+			if not _near(_player.global_position, _court_entry + Vector3(0, 0.2, 0), 0.8):
+				_fail_msg("main court exit did not return to the porch")
 		print("ENTERABLE BUILDINGS TEST %s" % ("OK" if _fail == 0 else "FAILED"))
 		quit(0 if _fail == 0 else 1)
 		return true

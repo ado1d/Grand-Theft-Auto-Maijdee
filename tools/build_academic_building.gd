@@ -27,11 +27,13 @@ var brick: SurfaceTool
 var trim: SurfaceTool
 var glass: SurfaceTool
 var recess: SurfaceTool
+var door: SurfaceTool
 
 var brick_material: StandardMaterial3D
 var trim_material: StandardMaterial3D
 var glass_material: StandardMaterial3D
 var recess_material: StandardMaterial3D
+var door_material: StandardMaterial3D
 
 
 func _initialize() -> void:
@@ -39,15 +41,18 @@ func _initialize() -> void:
 	trim_material = load("res://assets/materials/plaster_trim.tres")
 	glass_material = load("res://assets/materials/window_dark.tres")
 	recess_material = load("res://assets/materials/veranda_shadow.tres")
+	door_material = load("res://assets/materials/wood.tres")
 
 	brick = SurfaceTool.new(); brick.begin(Mesh.PRIMITIVE_TRIANGLES)
 	trim = SurfaceTool.new(); trim.begin(Mesh.PRIMITIVE_TRIANGLES)
 	glass = SurfaceTool.new(); glass.begin(Mesh.PRIMITIVE_TRIANGLES)
 	recess = SurfaceTool.new(); recess.begin(Mesh.PRIMITIVE_TRIANGLES)
+	door = SurfaceTool.new(); door.begin(Mesh.PRIMITIVE_TRIANGLES)
 
 	_build_core()
 	_build_piers()
 	_build_ground_floor()
+	_build_entrance_door()
 	_build_veranda_floors()
 	_build_arched_floor()
 	_build_roof()
@@ -180,6 +185,26 @@ func _build_ground_floor() -> void:
 		_box(trim, Vector3(cx, 0.16, FRONT_Z + 0.02), Vector3(BAY_INNER_W, 0.28, 0.16))
 		# Keep dashes deterministic per bay.
 		assert(half_inner > 0.0)
+
+
+func _build_entrance_door() -> void:
+	# Main entrance: white-framed double wooden door behind the porch, replacing
+	# the central ground-floor windows.
+	var z := FRONT_Z + 0.06
+	# White surround.
+	_box(trim, Vector3(0, 3.25, z - 0.02), Vector3(3.9, 0.3, 0.22))
+	_box(trim, Vector3(-1.85, 1.55, z - 0.02), Vector3(0.3, 3.1, 0.22))
+	_box(trim, Vector3(1.85, 1.55, z - 0.02), Vector3(0.3, 3.1, 0.22))
+	_box(trim, Vector3(0, 0.08, z), Vector3(3.9, 0.16, 0.36))   # step/threshold
+	# Two wooden door leaves with a seam and handles.
+	_box(door, Vector3(-0.8, 1.55, z), Vector3(1.56, 2.95, 0.1))
+	_box(door, Vector3(0.8, 1.55, z), Vector3(1.56, 2.95, 0.1))
+	_box(trim, Vector3(0, 1.55, z + 0.02), Vector3(0.07, 2.95, 0.14))
+	_box(trim, Vector3(0, 3.12, z + 0.02), Vector3(3.3, 0.12, 0.14))
+	_box(trim, Vector3(0, 0.5, z + 0.02), Vector3(3.3, 0.12, 0.14))
+	for sx in [-1.0, 1.0]:
+		_box(trim, Vector3(sx * 0.76, 1.5, z + 0.08), Vector3(0.08, 0.42, 0.06))
+		_box(trim, Vector3(sx * 0.76, 1.5, z + 0.1), Vector3(0.18, 0.05, 0.05))
 
 
 func _railing(cx: float, y0: float, width: float) -> void:
@@ -460,6 +485,7 @@ func _save_scene() -> void:
 	_make_mesh(trim, trim_material, "Trims", root)
 	_make_mesh(glass, glass_material, "Windows", root)
 	_make_mesh(recess, recess_material, "Recess", root)
+	_make_mesh(door, door_material, "Door", root)
 
 	# Named roof features (kept as separate nodes for clarity).
 	for entry in [["StairBoxL", -16.0], ["StairBoxR", 14.0]]:

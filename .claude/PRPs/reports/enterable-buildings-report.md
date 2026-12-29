@@ -39,3 +39,21 @@
 | All other checkers | PASS |
 | Headless game run | clean |
 | Interior captures | court courtroom/chamber/hall/balcony + 4 houses reviewed |
+
+## Follow-up: Main Judge Court (Shaheed Minar Road building)
+
+- The big Shaheed Minar Road building is the main Judge Court: added a real
+  double wooden entrance door behind the porch (generator `_build_entrance_door`),
+  a `CourtEntrance` trigger (→ interior at y=-90) and an open iron compound gate
+  (white pillars + pyramid caps + two open barred leaves) in the fence gap.
+- New 2-floor interior `scenes/interiors/main_court_interior.tscn` (58 x 16 m):
+  ground floor entrance hall (double height), corridor, Courtroom 1 & 2 (bench,
+  high chair, emblem, witness box, lawyer tables, bar rail, gallery), judge's
+  chamber, clerk office, records room, bar room, toilets, staircase;
+  first floor: Courtroom 3 & 4, Chief Magistrate office, library, bar lounge,
+  records room, balcony railings around the hall opening.
+- Interior exit returns to the porch. The earlier judge_court landmark stays in
+  the world as a second court.
+- Verified: tools/test_enterable_buildings.gd covers the main court entry/exit and
+  all room markers; check-interiors.js PASS; captures of the courtroom, balcony
+  and hall reviewed; porch door visible in landmark captures.
